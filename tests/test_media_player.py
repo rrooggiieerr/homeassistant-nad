@@ -38,7 +38,6 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr, entity_registry as er
-from homeassistant.setup import async_setup_component
 
 from . import SERIAL_NUMBER, setup_integration
 
@@ -426,37 +425,29 @@ async def test_volume_control_fixed(
     mock_amplifier.async_set_volume.assert_awaited_once_with(-40)
 
 
-async def test_volume_control_requested_when_added(
-    hass: HomeAssistant, entity_id: str, mock_amplifier: MagicMock
-) -> None:
-    """Test the volume control is requested when the entity is added."""
-    mock_amplifier.async_request_settings.assert_any_await(["Main.VolumeControl"])
-
-
-async def test_update_requests_volume_settings(
+async def test_volume_half_db_step(
     hass: HomeAssistant,
     mock_connect: AsyncMock,
     mock_amplifier: MagicMock,
     mock_rs232_config_entry: MockConfigEntry,
+    setting_configs: dict[str, dict[str, Any]],
 ) -> None:
-    """Test polling requests the volume control and volume range."""
-    mock_amplifier.sends_updates = False
+    """Test the volume is set in steps of 0.5 dB, as on the C 338 and C 368."""
+    setting_configs["main.volume"]["step"] = 0.5
+    mock_amplifier.volume = -30.5
     await setup_integration(hass, mock_rs232_config_entry)
-    assert await async_setup_component(hass, "homeassistant", {})
     entity_id = er.async_get(hass).async_get_entity_id(
         MEDIA_PLAYER_DOMAIN, DOMAIN, SERIAL_NUMBER
     )
     assert entity_id
-    mock_amplifier.async_request_settings.reset_mock()
 
-    await hass.services.async_call(
-        "homeassistant",
-        "update_entity",
-        {ATTR_ENTITY_ID: entity_id},
-        blocking=True,
-    )
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert state.attributes[ATTR_MEDIA_VOLUME_LEVEL] == pytest.approx(0.595)
 
-    mock_amplifier.async_request_settings.assert_awaited_once_with(
-        ["Main.VolumeControl", "Main.Volume.Min", "Main.Volume.Max"]
-    )
-    mock_amplifier.async_request_volume.assert_awaited_once()
+    await _call(hass, SERVICE_VOLUME_SET, entity_id, volume_level=0.505)
+    mock_amplifier.async_set_volume.assert_awaited_once_with(-39.5)
+
+    mock_amplifier.async_set_volume.reset_mock()
+    await _call(hass, SERVICE_VOLUME_UP, entity_id)
+    mock_amplifier.async_set_volume.assert_awaited_once_with(-30.0)

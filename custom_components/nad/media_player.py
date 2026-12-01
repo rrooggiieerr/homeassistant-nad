@@ -186,7 +186,9 @@ class NADMediaPlayer(NADEntity, MediaPlayerEntity):
     @callback
     def _async_nad_callback(self, setting: str, value: Any) -> None:
         """Handle settings pushed by the device."""
-        if setting.lower().startswith((f"{self._zone.lower()}.", "source")):
+        if setting.lower().startswith(
+            (f"{self._zone.lower()}.", "source", "tuner.", "ui.", "ipod.")
+        ):
             _LOGGER.debug("%s changed to %s", setting, value)
             self.async_write_ha_state()
 
@@ -257,6 +259,30 @@ class NADMediaPlayer(NADEntity, MediaPlayerEntity):
 
         min_db, max_db, step_db = volume_range
         return step_db / (max_db - min_db)
+
+    @property
+    @override
+    def media_title(self) -> str | None:
+        """Title of current playing media."""
+        return self._device.title
+
+    @property
+    @override
+    def media_artist(self) -> str | None:
+        """Artist of current playing media, music track only."""
+        return self._device.artist
+
+    @property
+    @override
+    def media_album_name(self) -> str | None:
+        """Album name of current playing media, music track only."""
+        return self._device.album
+
+    @property
+    @override
+    def media_channel(self) -> str | None:
+        """Channel currently playing."""
+        return self._device.channel
 
     @property
     @override

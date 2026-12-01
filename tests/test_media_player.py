@@ -13,6 +13,10 @@ from custom_components.nad.const import DOMAIN
 from homeassistant.components.media_player import (
     ATTR_INPUT_SOURCE,
     ATTR_INPUT_SOURCE_LIST,
+    ATTR_MEDIA_ALBUM_NAME,
+    ATTR_MEDIA_ARTIST,
+    ATTR_MEDIA_CHANNEL,
+    ATTR_MEDIA_TITLE,
     ATTR_MEDIA_VOLUME_LEVEL,
     ATTR_MEDIA_VOLUME_MUTED,
     ATTR_SOUND_MODE,
@@ -98,6 +102,10 @@ def _configure_amplifier(
     device.muted = False
     device.source_names = SOURCE_NAMES
     device.source_name = "CD"
+    device.title = None
+    device.artist = None
+    device.album = None
+    device.channel = None
     for method in (
         "async_change_setting",
         "async_decrement",
@@ -423,6 +431,28 @@ async def test_volume_control_fixed(
 
     await _call(hass, SERVICE_VOLUME_SET, entity_id, volume_level=0.5)
     mock_amplifier.async_set_volume.assert_awaited_once_with(-40)
+
+
+async def test_media_info(
+    hass: HomeAssistant, entity_id: str, mock_amplifier: MagicMock
+) -> None:
+    """Test what is playing is shown, and updated when the device reports it."""
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert ATTR_MEDIA_TITLE not in state.attributes
+
+    mock_amplifier.title = "Title"
+    mock_amplifier.artist = "Artist"
+    mock_amplifier.album = "Album"
+    mock_amplifier.channel = "Channel"
+    await _push_update(hass, mock_amplifier, "UI.Title", "Title")
+
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert state.attributes[ATTR_MEDIA_TITLE] == "Title"
+    assert state.attributes[ATTR_MEDIA_ARTIST] == "Artist"
+    assert state.attributes[ATTR_MEDIA_ALBUM_NAME] == "Album"
+    assert state.attributes[ATTR_MEDIA_CHANNEL] == "Channel"
 
 
 async def test_volume_half_db_step(

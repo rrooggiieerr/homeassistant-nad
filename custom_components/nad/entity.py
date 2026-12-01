@@ -108,10 +108,22 @@ class NADEntity(CoordinatorEntity[NADCoordinator]):
         return self._attr_available and self.coordinator.last_update_success
 
     @property
+    def _poll_setting(self) -> bool:
+        """Return True if the entity's setting is configured to be polled.
+
+        The device doesn't report changes to such a setting, e.g. the FM RDS name,
+        also when it reports changes to other settings on its own.
+        """
+        if not hasattr(self, "entity_description"):
+            return False
+        config = self._device.get_setting_config(self.entity_description.key)
+        return bool(config and config.get("poll"))
+
+    @property
     @override
     def should_poll(self) -> bool:
         """Return True if entity has to be polled for state."""
-        return not self.coordinator.device.sends_updates
+        return not self.coordinator.device.sends_updates or self._poll_setting
 
     @override
     async def async_added_to_hass(self) -> None:
@@ -139,9 +151,9 @@ class NADEntity(CoordinatorEntity[NADCoordinator]):
     async def async_update(self) -> None:
         """Update the entity."""
         if (
-            self._device.sends_updates
+            not hasattr(self, "entity_description")
+            or (self._device.sends_updates and not self._poll_setting)
             or not self._device.is_on
-            or not hasattr(self, "entity_description")
         ):
             return
 

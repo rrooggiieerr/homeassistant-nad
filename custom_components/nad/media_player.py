@@ -1,12 +1,10 @@
 """Creates Media Player entities for the NAD Home Assistant integration."""
 
-import contextlib
 from datetime import timedelta
 import logging
 from typing import Any, override
 
 from nad_serial import NADAmplifier, NADMultiZoneAmplifier, NADZone
-from nad_serial.exceptions import NADConnectionError
 import probatio
 
 from homeassistant.components.media_player import (
@@ -37,7 +35,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from .const import CONF_SERIAL_PORT, DOMAIN
 from .coordinator import NADCoordinator
-from .entity import NADEntity, handle_nad_action_errors, handle_nad_update_errors
+from .entity import NADEntity, handle_nad_action_errors
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -178,12 +176,11 @@ class NADMediaPlayer(NADEntity, MediaPlayerEntity):
         if self._device.source_names:
             self._attr_supported_features |= MediaPlayerEntityFeature.SELECT_SOURCE
 
+    @property
     @override
-    async def async_added_to_hass(self) -> None:
-        """Run when the entity has been added to hass."""
-        await super().async_added_to_hass()
-        with contextlib.suppress(NADConnectionError):
-            await self._device.async_request_settings([f"{self._zone}.VolumeControl"])
+    def should_poll(self) -> bool:
+        """Return False, the coordinator updates the device's state."""
+        return False
 
     @override
     @callback
@@ -193,40 +190,8 @@ class NADMediaPlayer(NADEntity, MediaPlayerEntity):
             _LOGGER.debug("%s changed to %s", setting, value)
             self.async_write_ha_state()
 
-    @override
-    @handle_nad_update_errors
-    async def async_update(self) -> None:
-        """Update the media player."""
-        if self._device.sends_updates:
-            return
-
-        if self._zone != "Main":
-            await self._device.async_request_is_on()
-        if not self._device.is_on:
-            return
-
-        await self._device.async_request_settings(
-            [
-                f"{self._zone}.VolumeControl",
-                f"{self._zone}.Volume.Min",
-                f"{self._zone}.Volume.Max",
-            ]
-        )
-
-        if self.supported_features & MediaPlayerEntityFeature.VOLUME_SET:
-            await self._device.async_request_volume()
-
-        if self.supported_features & MediaPlayerEntityFeature.VOLUME_MUTE:
-            await self._device.async_request_mute()
-
-        if self.supported_features & MediaPlayerEntityFeature.SELECT_SOURCE:
-            await self._device.async_request_source_name()
-
-        if self.supported_features & MediaPlayerEntityFeature.SELECT_SOUND_MODE:
-            await self._device.async_request_setting(f"{self._zone}.ListeningMode")
-
     @property
-    def _volume_range(self) -> tuple[int, int, float] | None:
+    def _volume_range(self) -> tuple[float, float, float] | None:
         """Return the current volume minimum, maximum and step in dB.
 
         The volume range can change at runtime, so it's read from the setting
@@ -243,11 +208,12 @@ class NADMediaPlayer(NADEntity, MediaPlayerEntity):
             or not isinstance(max_db, int | float)
             or not isinstance(step_db, int | float)
             or min_db >= max_db
+            or step_db <= 0
         ):
             return None
-        return int(min_db), int(max_db), step_db
+        return min_db, max_db, step_db
 
-    def calc_volume(self, decibel: int | None) -> float | None:
+    def calc_volume(self, decibel: float | None) -> float | None:
         """Calculate the volume given the decibel.
 
         Return the volume (0..1).
@@ -259,16 +225,16 @@ class NADMediaPlayer(NADEntity, MediaPlayerEntity):
         level = (decibel - min_db) / (max_db - min_db)
         return max(0.0, min(1.0, level))
 
-    def calc_db(self, volume: float) -> int | None:
+    def calc_db(self, volume: float) -> float | None:
         """Calculate the decibel given the volume.
 
-        Return the dB.
+        Return the dB, rounded to the volume step, e.g. 0.5 dB.
         """
         if (volume_range := self._volume_range) is None:
             return None
 
-        min_db, max_db, _ = volume_range
-        return min_db + round((max_db - min_db) * volume)
+        min_db, max_db, step_db = volume_range
+        return min_db + round((max_db - min_db) * volume / step_db) * step_db
 
     @property
     @override

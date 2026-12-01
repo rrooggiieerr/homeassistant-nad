@@ -79,6 +79,9 @@ class NADCoordinator(DataUpdateCoordinator[None]):
                 await self.device.async_reconnect()
             else:
                 await self.device.async_request_is_on()
+            # The settings of Main, the zones and the tuner, as far as they need
+            # polling. Changed values reach the entities through the device callbacks.
+            await self.device.async_update_state()
         except NADBaseError as ex:
             raise UpdateFailed(
                 translation_domain=DOMAIN,

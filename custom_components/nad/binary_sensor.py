@@ -21,6 +21,12 @@ PARALLEL_UPDATES = 1
 
 _ENTITY_DESCRIPTIONS = [
     BinarySensorEntityDescription(
+        key="Main.Amp.Overheat",
+        translation_key="main_amp_overheat",
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    BinarySensorEntityDescription(
         key="Main.Audio.Lock",
         translation_key="main_audio_lock",
         entity_registry_enabled_default=False,

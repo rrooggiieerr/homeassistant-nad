@@ -40,6 +40,9 @@
     },
     "entity": {
         "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Amplifier overheated"
+            },
             "main_audio_lock": {
                 "name": "Audio lock"
             },

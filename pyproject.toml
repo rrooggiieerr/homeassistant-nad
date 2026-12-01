@@ -358,6 +358,8 @@ explicit_package_bases = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
 # Import custom_components.nad from the project without installing it first.
 pythonpath = ["."]
 testpaths = ["tests"]

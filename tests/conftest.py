@@ -4,18 +4,13 @@ from collections.abc import Generator
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.nad.const import CONF_BUILD, CONF_SERIAL_PORT, DOMAIN
 from homeassistant.const import CONF_MAC, CONF_MODEL
 from homeassistant.core import HomeAssistant
 
 from . import BUILD, MAC_ADDRESS, MODEL, SERIAL_NUMBER, SERIAL_PORT, URL
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Enable custom integrations."""
 
 
 @pytest.fixture(autouse=True)

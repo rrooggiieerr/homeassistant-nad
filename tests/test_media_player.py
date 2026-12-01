@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from nad_serial import NADAmplifier, NADMultiZoneAmplifier, NADZone
 from nad_serial.exceptions import NADTimeoutError
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.nad.const import DOMAIN
 from homeassistant.components.media_player import (

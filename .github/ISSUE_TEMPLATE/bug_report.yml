@@ -217,12 +217,6 @@ body:
     id: donation
     attributes:
       label: Supporting this project
-      description: |
-        For other ways to contribute, see
-        [Contributing and supporting this project](https://github.com/rrooggiieerr/homeassistant-nad#contributing-and-supporting-this-project).
-
-        [![GitHub Sponsors](https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors&logoColor=%23EA4AAA)](https://github.com/sponsors/rrooggiieerr)
-        [![BuyMeCoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/rrooggiieerr)
       options:
         - label: >-
             I understand that a lot of time and effort goes into developing
@@ -230,3 +224,11 @@ body:
             continued development by
             [sponsoring on GitHub](https://github.com/sponsors/rrooggiieerr) or
             [buying a coffee ☕️](https://www.buymeacoffee.com/rrooggiieerr).
+  - type: markdown
+    attributes:
+      value: |
+        [![GitHub Sponsors](https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors&logoColor=%23EA4AAA)](https://github.com/sponsors/rrooggiieerr)
+        [![BuyMeCoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/rrooggiieerr)
+
+        For other ways to contribute, see
+        [Contributing and supporting this project](https://github.com/rrooggiieerr/homeassistant-nad#contributing-and-supporting-this-project).

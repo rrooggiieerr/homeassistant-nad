@@ -63,3 +63,45 @@ async def test_tuner_sensors(
         )
         is not None
     ) is tuner_sensors
+
+
+@pytest.mark.usefixtures("mock_connect")
+async def test_leftover_entities_removed(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_nad_device: MagicMock,
+) -> None:
+    """Test entities that are no longer added are removed.
+
+    Only those of the platforms that were set up.
+    """
+    mock_nad_device.__class__ = NADReceiver
+    mock_nad_device.get_setting_config.side_effect = lambda setting: (
+        SETTING_CONFIGS.get(setting.lower())
+    )
+    mock_nad_device.get_setting_value.return_value = None
+    mock_nad_device.sends_updates = True
+    mock_nad_device.async_request_settings = AsyncMock()
+    mock_rs232_config_entry.add_to_hass(hass)
+    leftover = entity_registry.async_get_or_create(
+        SENSOR_DOMAIN,
+        DOMAIN,
+        f"{SERIAL_NUMBER}-tuner.fm.rdsname",
+        config_entry=mock_rs232_config_entry,
+    )
+    other_platform = entity_registry.async_get_or_create(
+        "switch",
+        DOMAIN,
+        f"{SERIAL_NUMBER}-main.speakera",
+        config_entry=mock_rs232_config_entry,
+    )
+
+    assert await hass.config_entries.async_setup(mock_rs232_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entity_registry.async_get(leftover.entity_id) is None
+    assert entity_registry.async_get(other_platform.entity_id) is not None
+    assert entity_registry.async_get_entity_id(
+        SENSOR_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-dsp.version"
+    )

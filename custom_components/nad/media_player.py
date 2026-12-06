@@ -17,7 +17,7 @@ from homeassistant.components.media_player.const import (
     MediaPlayerState,
 )
 from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry
-from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT, CONF_TYPE
+from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT, CONF_TYPE, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import HomeAssistantError
@@ -35,7 +35,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from .const import CONF_SERIAL_PORT, DOMAIN
 from .coordinator import NADCoordinator
-from .entity import NADEntity, handle_nad_action_errors
+from .entity import NADEntity, async_add_nad_entities, handle_nad_action_errors
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -149,7 +149,9 @@ async def async_setup_entry(
             )
             entities.append(NADZoneMediaPlayer(coordinator, zone, device_info))
 
-    async_add_entities(entities)
+    async_add_nad_entities(
+        coordinator, Platform.MEDIA_PLAYER, async_add_entities, entities
+    )
 
 
 class NADMediaPlayer(NADEntity, MediaPlayerEntity):

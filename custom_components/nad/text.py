@@ -5,12 +5,12 @@ from typing import override
 
 from homeassistant.components.text import TextEntity, TextEntityDescription
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EntityCategory
+from homeassistant.const import EntityCategory, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import NADCoordinator
-from .entity import NADEntity, handle_nad_action_errors
+from .entity import NADEntity, async_add_nad_entities, handle_nad_action_errors
 
 SCAN_INTERVAL = timedelta(seconds=5)
 PARALLEL_UPDATES = 1
@@ -93,7 +93,10 @@ async def async_setup_entry(
     """Set up the NAD Text entities."""
     coordinator: NADCoordinator = config_entry.runtime_data
 
-    async_add_entities(
+    async_add_nad_entities(
+        coordinator,
+        Platform.TEXT,
+        async_add_entities,
         [
             NADText(coordinator, entity_description)
             for entity_description in _ENTITY_DESCRIPTIONS
@@ -101,7 +104,7 @@ async def async_setup_entry(
             and config["type"] == "string"
             and "?" in config["operators"]
             and "=" in config["operators"]
-        ]
+        ],
     )
 
 

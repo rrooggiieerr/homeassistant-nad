@@ -12,12 +12,17 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EntityCategory, UnitOfFrequency, UnitOfTemperature
+from homeassistant.const import (
+    EntityCategory,
+    Platform,
+    UnitOfFrequency,
+    UnitOfTemperature,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import NADCoordinator
-from .entity import NADEntity
+from .entity import NADEntity, async_add_nad_entities
 
 SCAN_INTERVAL = timedelta(seconds=5)
 PARALLEL_UPDATES = 1
@@ -200,7 +205,10 @@ async def async_setup_entry(
     # tuner plays. A tuner on its own has no media player.
     has_media_player = isinstance(device, NADAmplifier)
 
-    async_add_entities(
+    async_add_nad_entities(
+        coordinator,
+        Platform.SENSOR,
+        async_add_entities,
         [
             NADSensor(coordinator, entity_description, config)
             for entity_description in _ENTITY_DESCRIPTIONS
@@ -209,7 +217,7 @@ async def async_setup_entry(
             and config["type"] in ("number", "string")
             and "?" in config["operators"]
             and "=" not in config["operators"]
-        ]
+        ],
     )
 
 

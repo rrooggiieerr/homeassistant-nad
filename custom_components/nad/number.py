@@ -13,6 +13,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     PERCENTAGE,
     EntityCategory,
+    Platform,
     UnitOfFrequency,
     UnitOfLength,
     UnitOfSoundPressure,
@@ -22,7 +23,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import NADCoordinator
-from .entity import NADEntity, handle_nad_action_errors
+from .entity import NADEntity, async_add_nad_entities, handle_nad_action_errors
 
 SCAN_INTERVAL = timedelta(seconds=5)
 PARALLEL_UPDATES = 1
@@ -425,7 +426,10 @@ async def async_setup_entry(
     """Set up the NAD Number entities."""
     coordinator: NADCoordinator = config_entry.runtime_data
 
-    async_add_entities(
+    async_add_nad_entities(
+        coordinator,
+        Platform.NUMBER,
+        async_add_entities,
         [
             NADNumber(coordinator, entity_description, config)
             for entity_description in _ENTITY_DESCRIPTIONS
@@ -433,7 +437,7 @@ async def async_setup_entry(
             and config["type"] == "number"
             and "?" in config["operators"]
             and "=" in config["operators"]
-        ]
+        ],
     )
 
 

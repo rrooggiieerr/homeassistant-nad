@@ -1,5 +1,6 @@
 """The NAD Device component."""
 
+import logging
 from typing import Any
 
 from nad_serial import NADDevice
@@ -21,6 +22,8 @@ from homeassistant.util import slugify
 from .const import CONF_BUILD, CONF_SERIAL_PORT, DOMAIN
 from .coordinator import NADConfigEntry, NADCoordinator
 from .services import async_setup_services
+
+_LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -149,7 +152,29 @@ async def async_setup_entry(hass: HomeAssistant, entry: NADConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
+    _async_remove_leftover_entities(hass, entry)
+
     return True
+
+
+@callback
+def _async_remove_leftover_entities(hass: HomeAssistant, entry: NADConfigEntry) -> None:
+    """Remove the entities that the platforms no longer add.
+
+    E.g. when an entity is no longer created for the device model. Only entities of
+    the platforms that were set up are removed: a platform that failed doesn't add
+    its entities, which shouldn't be removed for that.
+    """
+    added_unique_ids = entry.runtime_data.added_unique_ids
+    entity_registry = er.async_get(hass)
+    for entity in er.async_entries_for_config_entry(entity_registry, entry.entry_id):
+        if (
+            entity.platform == DOMAIN
+            and entity.domain in added_unique_ids
+            and entity.unique_id not in added_unique_ids[entity.domain]
+        ):
+            _LOGGER.debug("Removing %s, which is no longer provided", entity.entity_id)
+            entity_registry.async_remove(entity.entity_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: NADConfigEntry) -> bool:

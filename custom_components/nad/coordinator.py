@@ -47,6 +47,8 @@ class NADCoordinator(DataUpdateCoordinator[None]):
 
         self.device = device
         self.unique_id = config_entry.unique_id or config_entry.entry_id
+        # The unique ids of the entities the platforms added, by platform
+        self.added_unique_ids: dict[str, set[str]] = {}
         mac = config_entry.data.get(CONF_MAC)
 
         self.device_info = DeviceInfo(

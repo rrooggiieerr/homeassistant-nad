@@ -1,6 +1,6 @@
 """NAD Entity."""
 
-from collections.abc import Callable, Coroutine
+from collections.abc import Callable, Coroutine, Sequence
 import contextlib
 import functools
 import logging
@@ -9,14 +9,34 @@ from typing import Any, cast, override
 from nad_serial import NADDevice
 from nad_serial.exceptions import NADBaseError, NADConnectionError, NADTimeoutError
 
+from homeassistant.const import Platform
 from homeassistant.core import callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.entity import Entity
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import NADCoordinator
 
 _LOGGER = logging.getLogger(__name__)
+
+
+@callback
+def async_add_nad_entities(
+    coordinator: NADCoordinator,
+    platform: Platform,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+    entities: Sequence[Entity],
+) -> None:
+    """Add the entities of a platform, and remember them.
+
+    After setup, the entities of the platform that weren't added are removed.
+    """
+    coordinator.added_unique_ids.setdefault(platform, set()).update(
+        entity.unique_id for entity in entities if entity.unique_id
+    )
+    async_add_entities(entities)
 
 
 def handle_nad_action_errors[**P](

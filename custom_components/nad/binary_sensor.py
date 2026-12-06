@@ -9,12 +9,12 @@ from homeassistant.components.binary_sensor import (
 )
 from homeassistant.components.binary_sensor.const import BinarySensorDeviceClass
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EntityCategory
+from homeassistant.const import EntityCategory, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import NADCoordinator
-from .entity import NADEntity
+from .entity import NADEntity, async_add_nad_entities
 
 SCAN_INTERVAL = timedelta(seconds=5)
 PARALLEL_UPDATES = 1
@@ -148,7 +148,10 @@ async def async_setup_entry(
     """Set up the NAD Sensor entities."""
     coordinator: NADCoordinator = config_entry.runtime_data
 
-    async_add_entities(
+    async_add_nad_entities(
+        coordinator,
+        Platform.BINARY_SENSOR,
+        async_add_entities,
         [
             NADBinarySensor(coordinator, entity_description, config)
             for entity_description in _ENTITY_DESCRIPTIONS
@@ -156,7 +159,7 @@ async def async_setup_entry(
             and config["type"] == "boolean"
             and "?" in config["operators"]
             and "=" not in config["operators"]
-        ]
+        ],
     )
 
 

@@ -196,7 +196,9 @@ async def async_migrate_entry(hass: HomeAssistant, entry: NADConfigEntry) -> boo
 
         # Drop the (nad, serial_port) identifier, keep (nad, entry_id)
         device_registry = dr.async_get(hass)
-        if device := device_registry.async_get_device({(DOMAIN, entry_id)}):
+        if device := device_registry.async_get_device_by_identifier(
+            (DOMAIN, entry_id), entry_id
+        ):
             device_registry.async_update_device(
                 device.id, new_identifiers={(DOMAIN, entry_id)}
             )

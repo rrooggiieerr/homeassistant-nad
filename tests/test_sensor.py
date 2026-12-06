@@ -1,0 +1,65 @@
+"""Tests for the NAD sensors."""
+
+from collections.abc import Generator
+from unittest.mock import AsyncMock, MagicMock, patch
+
+from nad_serial import NADReceiver, NADTuner
+import pytest
+from pytest_homeassistant.common import MockConfigEntry
+
+from custom_components.nad.const import DOMAIN
+from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
+
+from . import SERIAL_NUMBER, setup_integration
+
+SETTING_CONFIGS = {
+    "dsp.version": {"operators": "?", "type": "string"},
+    "tuner.fm.rdsname": {"operators": "?", "poll": True, "type": "string"},
+}
+
+
+@pytest.fixture(autouse=True)
+def mock_sensor_platform() -> Generator[None]:
+    """Only set up the sensor platform."""
+    with patch("custom_components.nad.PLATFORMS", [Platform.SENSOR]):
+        yield
+
+
+@pytest.mark.usefixtures("mock_connect")
+@pytest.mark.parametrize(
+    ("device_class", "tuner_sensors"), [(NADReceiver, False), (NADTuner, True)]
+)
+async def test_tuner_sensors(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_nad_device: MagicMock,
+    device_class: type,
+    tuner_sensors: bool,
+) -> None:
+    """Test the tuner sensors are only created for a tuner without media player.
+
+    On a receiver the media player shows what the tuner plays.
+    """
+    mock_nad_device.__class__ = device_class
+    mock_nad_device.get_setting_config.side_effect = lambda setting: (
+        SETTING_CONFIGS.get(setting.lower())
+    )
+    mock_nad_device.get_setting_value.return_value = None
+    mock_nad_device.sends_updates = True
+    mock_nad_device.async_request_settings = AsyncMock()
+
+    await setup_integration(hass, mock_rs232_config_entry)
+
+    assert entity_registry.async_get_entity_id(
+        SENSOR_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-dsp.version"
+    )
+    assert (
+        entity_registry.async_get_entity_id(
+            SENSOR_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-tuner.fm.rdsname"
+        )
+        is not None
+    ) is tuner_sensors

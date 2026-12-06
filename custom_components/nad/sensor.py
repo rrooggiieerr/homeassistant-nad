@@ -3,6 +3,8 @@
 from datetime import timedelta
 from typing import Any, override
 
+from nad_serial import NADAmplifier
+
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
@@ -193,12 +195,17 @@ async def async_setup_entry(
 ) -> None:
     """Set up the NAD Sensor entities."""
     coordinator: NADCoordinator = config_entry.runtime_data
+    device = coordinator.device
+    # On an amplifier with a tuner, i.e. a receiver, the media player shows what the
+    # tuner plays. A tuner on its own has no media player.
+    has_media_player = isinstance(device, NADAmplifier)
 
     async_add_entities(
         [
             NADSensor(coordinator, entity_description, config)
             for entity_description in _ENTITY_DESCRIPTIONS
-            if (config := coordinator.device.get_setting_config(entity_description.key))
+            if not (has_media_player and entity_description.key.startswith("Tuner."))
+            and (config := device.get_setting_config(entity_description.key))
             and config["type"] in ("number", "string")
             and "?" in config["operators"]
             and "=" not in config["operators"]

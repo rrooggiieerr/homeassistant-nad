@@ -181,3 +181,38 @@ async def test_migrate_future_version(hass: HomeAssistant) -> None:
     await hass.async_block_till_done()
 
     assert entry.state is ConfigEntryState.MIGRATION_ERROR
+
+
+@pytest.mark.usefixtures("mock_connect", "mock_no_platforms")
+async def test_migrate_to_serial_number_with_zones(
+    hass: HomeAssistant, device_registry: dr.DeviceRegistry
+) -> None:
+    """Test the zone devices move to the serial number with the main device."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        version=2,
+        title=f"NAD {MODEL}",
+        unique_id=None,
+        data={CONF_SERIAL_PORT: SERIAL_PORT, CONF_BUILD: BUILD, CONF_MODEL: MODEL},
+    )
+    entry.add_to_hass(hass)
+    parent = device_registry.async_get_or_create(
+        config_entry_id=entry.entry_id, identifiers={(DOMAIN, entry.entry_id)}
+    )
+    zone = device_registry.async_get_or_create_child(
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, f"{entry.entry_id}_zone2")},
+        parent_device_id=parent.id,
+        name="Zone 2",
+    )
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.unique_id == SERIAL_NUMBER
+    assert device_registry.async_get(parent.id).identifiers == {(DOMAIN, SERIAL_NUMBER)}
+    migrated_zone = device_registry.async_get_child_device_by_identifier(
+        (DOMAIN, f"{SERIAL_NUMBER}_zone2"), entry.entry_id
+    )
+    assert migrated_zone is not None
+    assert migrated_zone.id == zone.id

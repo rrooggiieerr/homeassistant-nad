@@ -64,17 +64,28 @@ def _async_migrate_to_serial_number(
                 entity.entity_id, new_unique_id=serial + entity.unique_id[len(old) :]
             )
 
-    device_registry = dr.async_get(hass)
-    for device in dr.async_entries_for_config_entry(device_registry, old):
-        new_identifiers = {
+    def _new_identifiers(identifiers: set[tuple[str, str]]) -> set[tuple[str, str]]:
+        """Return the identifiers with the entry_id replaced by the serial number."""
+        return {
             (domain, serial + ident[len(old) :])
             if domain == DOMAIN and ident.startswith(old)
             else (domain, ident)
-            for domain, ident in device.identifiers
+            for domain, ident in identifiers
         }
+
+    device_registry = dr.async_get(hass)
+    for device in dr.async_entries_for_config_entry(device_registry, old):
+        new_identifiers = _new_identifiers(device.identifiers)
         if new_identifiers != device.identifiers:
             device_registry.async_update_device(
                 device.id, new_identifiers=new_identifiers
+            )
+    # The zones are child devices, which aren't among the entries above
+    for child in dr.async_child_entries_for_config_entry(device_registry, old):
+        new_identifiers = _new_identifiers(child.identifiers)
+        if new_identifiers != child.identifiers:
+            device_registry.async_update_child_device(
+                child.id, new_identifiers=new_identifiers
             )
 
     hass.config_entries.async_update_entry(entry, unique_id=serial)

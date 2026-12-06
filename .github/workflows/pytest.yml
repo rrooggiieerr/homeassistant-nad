@@ -25,3 +25,6 @@ jobs:
       - name: Install pytest-action dependencies
         run: pip install pytest-md pytest-emoji
       - uses: pavelzw/pytest-action@v2
+        with:
+          # Fails when the test coverage is below fail_under in pyproject.toml
+          custom-arguments: --cov

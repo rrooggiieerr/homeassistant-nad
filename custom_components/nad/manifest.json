@@ -1,6 +1,7 @@
 {
   "domain": "nad",
   "name": "NAD",
+  "after_dependencies": ["dhcp", "zeroconf"],
   "categories": ["media_entertainment.speakers_audio"],
   "codeowners": ["@rrooggiieerr"],
   "config_flow": true,

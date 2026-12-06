@@ -211,6 +211,22 @@ NAD devices with an Ethernet port are discovered automatically on your network. 
 When your connection is right a new NAD integration and device will now be added to your Integrations
 view. If your connection is not right you will get a *Failed to connect* error message.
 
+## Removing the integration
+
+This integration follows standard integration removal, no extra steps are required.
+
+- Go to [**Settings > Devices & services**](https://my.home-assistant.io/redirect/integrations) and
+  select **NAD**.
+- Next to the entry of the NAD device you want to remove, select the three dots menu and select
+  **Delete**.
+
+If your NAD device is still configured in YAML, remove it from your YAML configuration first.
+Otherwise it's imported again when Home Assistant restarts.
+
+To also uninstall the custom integration, remove all NAD entries, then go to
+**Settings > Marketplace**, open the *NAD* repository page, select **Remove** and restart Home
+Assistant.
+
 ## Actions
 
 ### Send command

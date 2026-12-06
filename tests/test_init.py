@@ -162,9 +162,11 @@ async def test_migrate_v1_tcp(
     mock_connect.assert_not_awaited()
 
     issue_id = f"binary_protocol_not_supported_{entry.entry_id}"
-    assert issue_registry.async_get_issue(DOMAIN, issue_id)
+    issue = issue_registry.async_get_issue(DOMAIN, issue_id)
+    assert issue
+    assert issue.config_entry_id == entry.entry_id
 
-    # Removing the entry removes the issue
+    # Removing the entry removes the issue, as it belongs to the entry
     assert await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
     assert not issue_registry.async_get_issue(DOMAIN, issue_id)

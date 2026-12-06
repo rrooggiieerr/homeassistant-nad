@@ -94,7 +94,7 @@ def _async_migrate_to_serial_number(
     hass.config_entries.async_update_entry(entry, unique_id=serial)
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: NADConfigEntry) -> bool:
+async def async_setup_entry(hass: HomeAssistant, entry: NADConfigEntry) -> None:
     """Set up NAD device from a config entry."""
     if entry.version == 1:
         raise ConfigEntryError(
@@ -154,8 +154,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: NADConfigEntry) -> bool:
 
     _async_remove_leftover_entities(hass, entry)
 
-    return True
-
 
 @callback
 def _async_remove_leftover_entities(hass: HomeAssistant, entry: NADConfigEntry) -> None:
@@ -177,16 +175,19 @@ def _async_remove_leftover_entities(hass: HomeAssistant, entry: NADConfigEntry) 
             entity_registry.async_remove(entity.entity_id)
 
 
-async def async_unload_entry(hass: HomeAssistant, entry: NADConfigEntry) -> bool:
+async def async_unload_entry(hass: HomeAssistant, entry: NADConfigEntry) -> None:
     """Unload a config entry."""
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
 
 
-async def async_migrate_entry(hass: HomeAssistant, entry: NADConfigEntry) -> bool:
+async def async_migrate_entry(hass: HomeAssistant, entry: NADConfigEntry) -> None:
     """Migrate old config entries."""
     if entry.version > 2:
         # Downgrade from a future version
-        return False
+        raise ConfigEntryError(
+            translation_domain=DOMAIN,
+            translation_key="downgrade_not_supported",
+        )
 
     if entry.version == 1:
         conf_type = entry.data.get(CONF_TYPE)
@@ -197,18 +198,19 @@ async def async_migrate_entry(hass: HomeAssistant, entry: NADConfigEntry) -> boo
                 hass,
                 DOMAIN,
                 f"binary_protocol_not_supported_{entry.entry_id}",
+                config_entry_id=entry.entry_id,
                 is_fixable=False,
                 issue_domain=DOMAIN,
                 severity=ir.IssueSeverity.ERROR,
                 translation_key="binary_protocol_not_supported",
                 translation_placeholders={"title": entry.title},
             )
-            return True
+            return
 
         if conf_type is None:
             # Data is already in the current format
             hass.config_entries.async_update_entry(entry, version=2, minor_version=1)
-            return True
+            return
 
         entry_id = entry.entry_id
 
@@ -247,12 +249,3 @@ async def async_migrate_entry(hass: HomeAssistant, entry: NADConfigEntry) -> boo
             version=2,
             minor_version=1,
         )
-
-    return True
-
-
-async def async_remove_entry(hass: HomeAssistant, entry: NADConfigEntry) -> None:
-    """Clean up when a config entry is removed."""
-    ir.async_delete_issue(
-        hass, DOMAIN, f"binary_protocol_not_supported_{entry.entry_id}"
-    )

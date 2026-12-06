@@ -5,14 +5,18 @@ import logging
 from typing import Final, override
 
 from nad_serial import NADDevice
-from nad_serial.exceptions import NADBaseError
+from nad_serial.exceptions import NADBaseError, NADConnectionError, NADTimeoutError
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_MAC
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 
 from .const import DOMAIN
 
@@ -62,9 +66,8 @@ class NADCoordinator(DataUpdateCoordinator[None]):
         )
 
         device_registry = dr.async_get(hass)
-        device_registry.async_get_or_create(
-            config_entry_id=config_entry.entry_id,
-            **self.device_info,
+        device_registry.async_get_or_create_from_info(
+            config_entry_id=config_entry.entry_id, device_info=self.device_info
         )
 
     @override
@@ -84,6 +87,13 @@ class NADCoordinator(DataUpdateCoordinator[None]):
             # The settings of Main, the zones and the tuner, as far as they need
             # polling. Changed values reach the entities through the device callbacks.
             await self.device.async_update_state()
+        except (NADConnectionError, NADTimeoutError) as ex:
+            # E.g. the device is turned off at the mains or the network is down
+            raise UpdateFailedUnreachable(
+                translation_domain=DOMAIN,
+                translation_key="unreachable",
+                translation_placeholders={"name": self.device.name},
+            ) from ex
         except NADBaseError as ex:
             raise UpdateFailed(
                 translation_domain=DOMAIN,

@@ -156,6 +156,17 @@ class NADEntity(CoordinatorEntity[NADCoordinator]):
             with contextlib.suppress(NADConnectionError):
                 await self._device.async_request_settings([self.entity_description.key])
 
+    @override
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Run when the entity_id has been changed in the entity registry.
+
+        Nothing of the entity depends on its entity_id. Defining this lets Home
+        Assistant change the entity_id in place, instead of removing and adding the
+        entity again.
+        """
+        super().async_entity_id_changed(old_entity_id)
+
     @callback
     def _async_nad_callback(self, setting: str, value: Any) -> None:
         """Handle settings pushed by the device."""

@@ -2,8 +2,7 @@
     "config": {
         "abort": {
             "already_configured": "Device is already configured",
-            "cannot_connect": "Failed to connect",
-            "reconfigure_successful": "Re-configuration was successful"
+            "cannot_connect": "Failed to connect"
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -801,6 +800,9 @@
         "device_not_found": {
             "message": "Device {device_id} not found."
         },
+        "downgrade_not_supported": {
+            "message": "This configuration was made by a newer version of the NAD integration and can't be used by this version."
+        },
         "invalid_command": {
             "message": "Invalid command: {error}"
         },
@@ -818,6 +820,9 @@
         },
         "unknown_source": {
             "message": "Unknown source {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} is unreachable."
         },
         "volume_range_unknown": {
             "message": "The volume range of the device is unknown, the volume can't be set."

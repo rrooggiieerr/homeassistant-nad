@@ -135,17 +135,20 @@ async def async_setup_entry(
             hass, (DOMAIN, coordinator.unique_id), config_entry_id=config_entry.entry_id
         )
         for zone in coordinator.device.zones:
+            identifiers = {(DOMAIN, f"{coordinator.unique_id}_zone{zone.zone_number}")}
             device_info = ChildDeviceInfo(
                 parent_device_id=parent_device_id,
-                identifiers={
-                    (DOMAIN, f"{coordinator.unique_id}_zone{zone.zone_number}")
-                },
+                identifiers=identifiers,
                 name=zone.name,
             )
+            # Created with the separate fields: only async_get_or_create_child can
+            # create the zone disabled
             device_registry.async_get_or_create_child(
                 config_entry_id=config_entry.entry_id,
                 disabled_by=dr.DeviceEntryDisabler.INTEGRATION,
-                **device_info,
+                identifiers=identifiers,
+                name=zone.name,
+                parent_device_id=parent_device_id,
             )
             entities.append(NADZoneMediaPlayer(coordinator, zone, device_info))
 

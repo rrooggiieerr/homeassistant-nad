@@ -14,8 +14,9 @@
 Home Assistant integration to control **[NAD](https://nadelectronics.com/)** amplifiers, tuners and
 receivers over serial (RS-232) or Ethernet (telnet).
 
-⚠️ This custom integration replaces the NAD integration that comes with Home Assistant Core. If your
-NAD device does not follow the v2.x NAD protocol this integration will not work.
+> [!IMPORTANT]
+> This custom integration replaces the NAD integration that comes with Home Assistant Core. If
+> your NAD device does not follow the v2.x NAD protocol this integration will not work.
 
 ## Features
 
@@ -29,7 +30,17 @@ NAD device does not follow the v2.x NAD protocol this integration will not work.
 - Detects the device type (amplifier, tuner, receiver) for models without configuration.
 - Read, set, increment and decrement any supported setting.
 - Reads the source names on supported devices.
-- Supports zones on multi-zone amplifiers and receivers.
+- Supports zones on multi-zone amplifiers and receivers. Each zone is a separate device with its
+  own media player, disabled by default.
+- Media player with a volume slider that follows the volume limits of the device, in steps of the
+  device, e.g. 0.5 dB. Volume control is disabled while a zone is set to a fixed volume.
+- Shows what is playing: title, artist and album, and for the tuner the channel and title, e.g. the
+  FM RDS name and text.
+- Entities for the settings the device model supports, like speaker levels, tone controls, the
+  listening mode and the tuner. Most are disabled by default.
+- Entities that are no longer provided, e.g. after an update of the integration, are removed.
+- Devices that report changes on their own are updated immediately, other devices are polled for
+  what is relevant at the moment.
 - Reconfigure the serial port or URL without removing the device.
 - Send any command to the device with the *Send command* action.
 - Send IR codes to the device with the *Send IR code* action.
@@ -40,8 +51,9 @@ If your device follows the second generation NAD protocol (v2.x), it is supporte
 integration. This protocol is used by NAD amplifiers, tuners and receivers with a serial (RS-232)
 or Ethernet port.
 
-⚠️ The binary protocol that some NAD devices, like the D-series, use on TCP port 50001 is not
-supported.
+> [!WARNING]
+> The binary protocol that some NAD devices, like the D-series, use on TCP port 50001 is not
+> supported.
 
 Commands for the second generation NAD protocol have the following format:
 
@@ -55,15 +67,19 @@ The following devices are known to work:
 
 **Receivers:**
 
+- T748
 - T755
 - T757
+
+**Amplifiers:**
+
+- C399
 
 Additionally, the integration includes untested configuration files for the following devices:
 
 **Receivers:**
 
-- T175
-- T187
+- C725BEE
 - T758
 - T765
 - T775
@@ -87,6 +103,7 @@ Additionally, the integration includes untested configuration files for the foll
 - C356
 - C368
 - C388
+- C390DD
 
 **Tuners:**
 
@@ -125,8 +142,10 @@ Example Serial Proxy using a Wemos C3 Mini:
 
 <img src="https://raw.githubusercontent.com/rrooggiieerr/homeassistant-nad/main/serial_proxy.png" style="width: 25%;"/>
 
-⚠️ Unlike this image you need a male connector on the serial to TTL converter
+> [!WARNING]
+> Unlike this image you need a male connector on the serial to TTL converter
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace
@@ -156,6 +175,8 @@ integration is used instead of the built-in one.
 `config/custom_components/` directory of your Home Assistant installation
 - Restart Home Assistant
 
+<!-- ha-marketplace:exclude-end -->
+
 ## Adding a new NAD device
 
 ### YAML import
@@ -184,7 +205,8 @@ NAD devices with an Ethernet port are discovered automatically on your network. 
 - From the list, select **NAD**.
 - Select the serial port or provide the URL.
 
-ⓘ To connect to the Ethernet (telnet) interface of your device use `socket://<ip address>:23`
+> [!TIP]
+> To connect to the Ethernet (telnet) interface of your device use `socket://<ip address>:23`
 
 When your connection is right a new NAD integration and device will now be added to your Integrations
 view. If your connection is not right you will get a *Failed to connect* error message.

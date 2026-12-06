@@ -4,6 +4,7 @@
   "categories": ["media_entertainment.speakers_audio"],
   "codeowners": ["@rrooggiieerr"],
   "config_flow": true,
+  "connectivity": ["network", "serial"],
   "dependencies": ["usb"],
   "dhcp": [
     {

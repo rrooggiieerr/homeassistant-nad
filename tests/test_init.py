@@ -1,12 +1,13 @@
-"""Tests for the NAD config entry migration."""
+"""Tests for the NAD config entry setup and migration."""
 
 from unittest.mock import AsyncMock, MagicMock
 
+from nad_serial.exceptions import NADConnectionError
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.nad.const import CONF_BUILD, CONF_SERIAL_PORT, DOMAIN
-from homeassistant.config_entries import ConfigEntryState
+from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntryState
 from homeassistant.const import CONF_MODEL
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import (
@@ -218,3 +219,137 @@ async def test_migrate_to_serial_number_with_zones(
     )
     assert migrated_zone is not None
     assert migrated_zone.id == zone.id
+
+
+@pytest.mark.usefixtures("mock_no_platforms")
+async def test_setup_cannot_connect(
+    hass: HomeAssistant,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_connect: AsyncMock,
+) -> None:
+    """Test setup is retried when the device can't be reached."""
+    mock_connect.side_effect = NADConnectionError
+    mock_rs232_config_entry.add_to_hass(hass)
+
+    assert not await hass.config_entries.async_setup(mock_rs232_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert mock_rs232_config_entry.state is ConfigEntryState.SETUP_RETRY
+
+
+@pytest.mark.usefixtures("mock_connect", "mock_no_platforms")
+@pytest.mark.parametrize(
+    ("attribute", "value"),
+    [("serial_number", "K25T757A99999"), ("build", "T757_OTHER"), ("model", "T758")],
+)
+async def test_setup_not_same_device(
+    hass: HomeAssistant,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_nad_device: MagicMock,
+    attribute: str,
+    value: str,
+) -> None:
+    """Test setup is retried when another device answers on the port."""
+    setattr(mock_nad_device, attribute, value)
+    mock_rs232_config_entry.add_to_hass(hass)
+
+    assert not await hass.config_entries.async_setup(mock_rs232_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert mock_rs232_config_entry.state is ConfigEntryState.SETUP_RETRY
+    mock_nad_device.async_disconnect.assert_awaited_once()
+
+
+@pytest.mark.usefixtures("mock_connect", "mock_no_platforms")
+async def test_setup_import_keeps_entity_id(
+    hass: HomeAssistant, entity_registry: er.EntityRegistry
+) -> None:
+    """Test the media player of an imported entry gets an entity_id from the title.
+
+    Like the entity_id it had in the YAML configuration.
+    """
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        version=2,
+        title="Living room",
+        source=SOURCE_IMPORT,
+        unique_id=SERIAL_NUMBER,
+        data={CONF_SERIAL_PORT: SERIAL_PORT, CONF_BUILD: BUILD, CONF_MODEL: MODEL},
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert (
+        entity_registry.async_get_entity_id("media_player", DOMAIN, SERIAL_NUMBER)
+        == "media_player.living_room"
+    )
+
+
+@pytest.mark.usefixtures("mock_connect", "mock_no_platforms")
+async def test_migrate_to_serial_number_already_used(
+    hass: HomeAssistant, mock_network_config_entry: MockConfigEntry
+) -> None:
+    """Test an entry isn't moved to a serial number another entry already has."""
+    mock_network_config_entry.add_to_hass(hass)
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        version=2,
+        title=f"NAD {MODEL}",
+        unique_id=None,
+        data={CONF_SERIAL_PORT: SERIAL_PORT, CONF_BUILD: BUILD, CONF_MODEL: MODEL},
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.unique_id is None
+
+
+@pytest.mark.usefixtures("mock_connect", "mock_no_platforms")
+async def test_migrate_v1_current_format(hass: HomeAssistant) -> None:
+    """Test a v1 config entry that already has the current data only gets v2."""
+    data = {CONF_SERIAL_PORT: SERIAL_PORT, CONF_BUILD: BUILD, CONF_MODEL: MODEL}
+    entry = MockConfigEntry(
+        domain=DOMAIN, version=1, minor_version=1, unique_id=SERIAL_NUMBER, data=data
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.version == 2
+    assert entry.minor_version == 1
+    assert entry.data == data
+
+
+@pytest.mark.usefixtures("mock_connect", "mock_no_platforms")
+async def test_migrate_v1_zones(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """Test migrating the unique ids of the zone media players of a v1 entry."""
+    entry, _, _ = _add_v1_config_entry(
+        hass,
+        device_registry,
+        entity_registry,
+        {"type": "RS232", "serial_port": SERIAL_PORT},
+        SERIAL_PORT,
+    )
+    zone = entity_registry.async_get_or_create(
+        "media_player",
+        DOMAIN,
+        f"{entry.entry_id}-mediaplayer-zone2",
+        config_entry=entry,
+    )
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entity_registry.async_get(zone.entity_id).unique_id == (
+        f"{SERIAL_NUMBER}_zone2"
+    )

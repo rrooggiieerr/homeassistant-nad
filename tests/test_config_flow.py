@@ -8,7 +8,7 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.nad.const import CONF_BUILD, CONF_SERIAL_PORT, DOMAIN
-from homeassistant.config_entries import SOURCE_DHCP, SOURCE_ZEROCONF
+from homeassistant.config_entries import SOURCE_DHCP, SOURCE_USER, SOURCE_ZEROCONF
 from homeassistant.const import CONF_MAC, CONF_MODEL
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -275,3 +275,138 @@ async def test_reconfigure_without_serial_number(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
     assert mock_rs232_config_entry.data[CONF_SERIAL_PORT] == URL
+
+
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_user(
+    hass: HomeAssistant, mock_connect: AsyncMock, mock_nad_device: MagicMock
+) -> None:
+    """Test adding a device manually."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    assert result["errors"] == {}
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SERIAL_PORT: SERIAL_PORT}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == f"NAD {MODEL}"
+    assert result["data"] == {
+        CONF_SERIAL_PORT: SERIAL_PORT,
+        CONF_BUILD: BUILD,
+        CONF_MODEL: MODEL,
+    }
+    assert result["result"].unique_id == SERIAL_NUMBER
+    mock_connect.assert_awaited_once_with(SERIAL_PORT)
+    mock_nad_device.async_disconnect.assert_awaited_once()
+
+
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_user_without_serial_number(
+    hass: HomeAssistant, mock_connect: AsyncMock, mock_nad_device: MagicMock
+) -> None:
+    """Test adding a device that doesn't report a serial number."""
+    mock_nad_device.serial_number = None
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SERIAL_PORT: SERIAL_PORT}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id is None
+
+
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_user_cannot_connect_recovers(
+    hass: HomeAssistant, mock_connect: AsyncMock
+) -> None:
+    """Test a connection error shows an error, and the flow can be retried."""
+    mock_connect.side_effect = NADConnectionError
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SERIAL_PORT: SERIAL_PORT}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "cannot_connect"}
+
+    mock_connect.side_effect = None
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SERIAL_PORT: SERIAL_PORT}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_user_already_configured_port(
+    hass: HomeAssistant,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_connect: AsyncMock,
+) -> None:
+    """Test a serial port that is already configured aborts without connecting."""
+    mock_rs232_config_entry.add_to_hass(hass)
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SERIAL_PORT: SERIAL_PORT}
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    mock_connect.assert_not_awaited()
+
+
+async def test_user_already_configured_device(
+    hass: HomeAssistant,
+    mock_network_config_entry: MockConfigEntry,
+    mock_connect: AsyncMock,
+    mock_nad_device: MagicMock,
+) -> None:
+    """Test a device that is already configured on another port aborts."""
+    mock_network_config_entry.add_to_hass(hass)
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SERIAL_PORT: SERIAL_PORT}
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    mock_nad_device.async_disconnect.assert_awaited_once()
+
+
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_zeroconf_ipv6(hass: HomeAssistant, mock_connect: AsyncMock) -> None:
+    """Test an IPv6 address from zeroconf discovery is put in brackets."""
+    ipv6 = ip_address("2001:db8::1")
+    discovery_info = ZeroconfServiceInfo(
+        ip_address=ipv6,
+        ip_addresses=[ipv6],
+        port=23,
+        hostname="nad.local.",
+        type="_telnet._tcp.local.",
+        name="NAD T757 (NAD905682aabbcc)._telnet._tcp.local.",
+        properties={},
+    )
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=discovery_info
+    )
+    assert result["step_id"] == "discovery_confirm"
+    mock_connect.assert_awaited_once_with("socket://[2001:db8::1]:23")
+
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_SERIAL_PORT] == "socket://[2001:db8::1]:23"

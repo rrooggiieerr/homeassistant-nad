@@ -24,8 +24,10 @@ from homeassistant.components.media_player import (
     DOMAIN as MEDIA_PLAYER_DOMAIN,
     SERVICE_SELECT_SOUND_MODE,
     SERVICE_SELECT_SOURCE,
+    MediaPlayerEntity,
     MediaPlayerEntityFeature,
 )
+from homeassistant.components.media_player.const import DATA_COMPONENT
 from homeassistant.const import (
     ATTR_ENTITY_ID,
     ATTR_SUPPORTED_FEATURES,
@@ -481,3 +483,38 @@ async def test_volume_half_db_step(
     mock_amplifier.async_set_volume.reset_mock()
     await _call(hass, SERVICE_VOLUME_UP, entity_id)
     mock_amplifier.async_set_volume.assert_awaited_once_with(-30.0)
+
+
+async def test_without_volume(
+    hass: HomeAssistant,
+    mock_connect: AsyncMock,
+    mock_amplifier: MagicMock,
+    mock_rs232_config_entry: MockConfigEntry,
+    setting_configs: dict[str, dict[str, Any]],
+) -> None:
+    """Test a device without a volume setting has no volume control.
+
+    The volume range can change at runtime, so setting the volume also checks it.
+    """
+    del setting_configs["main.volume"]
+    await setup_integration(hass, mock_rs232_config_entry)
+    entity_id = er.async_get(hass).async_get_entity_id(
+        MEDIA_PLAYER_DOMAIN, DOMAIN, SERIAL_NUMBER
+    )
+    assert entity_id
+
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert ATTR_MEDIA_VOLUME_LEVEL not in state.attributes
+    features = state.attributes[ATTR_SUPPORTED_FEATURES]
+    assert not features & MediaPlayerEntityFeature.VOLUME_STEP
+    assert not features & MediaPlayerEntityFeature.VOLUME_SET
+
+    entity = hass.data[DATA_COMPONENT].get_entity(entity_id)
+    assert isinstance(entity, MediaPlayerEntity)
+    # The default step of Home Assistant
+    assert entity.volume_step == 0.1
+    with pytest.raises(HomeAssistantError) as exc_info:
+        await entity.async_set_volume_level(0.5)
+    assert exc_info.value.translation_key == "volume_range_unknown"
+    mock_amplifier.async_set_volume.assert_not_awaited()

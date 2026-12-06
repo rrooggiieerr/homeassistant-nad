@@ -1,13 +1,23 @@
 """Tests for the NAD diagnostics."""
 
-from unittest.mock import MagicMock, patch
+import sys
+from typing import Any
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.components.diagnostics import get_diagnostics_for_config_entry
 from pytest_homeassistant.typing import ClientSessionGenerator
+from zeroconf import BadTypeInNameException
 
 from custom_components.nad.const import CONF_BUILD, CONF_SERIAL_PORT, DOMAIN
+from custom_components.nad.diagnostics import (
+    _async_dhcp_service_infos,
+    _async_get_zeroconf,
+    _async_zeroconf_diagnostics,
+    _dhcp_diagnostics,
+    _redact_mac,
+)
 from homeassistant.components.diagnostics import REDACTED
 from homeassistant.const import CONF_MAC, CONF_MODEL
 from homeassistant.core import HomeAssistant
@@ -139,3 +149,84 @@ async def test_diagnostics_hostname(
             "properties": {"key": "value"},
         }
     ]
+
+
+@pytest.mark.parametrize(
+    ("mac", "expected"),
+    [
+        (None, None),
+        ("", ""),
+        ("90-56-82-AA-BB-CC", "90:56:82:**:**:**"),
+        ("905682aabbcc", "90:56:82:**:**:**"),
+        ("not a MAC address", REDACTED),
+    ],
+)
+def test_redact_mac(mac: Any, expected: Any) -> None:
+    """Test a MAC address is redacted, except for its first 3 bytes."""
+    assert _redact_mac(mac) == expected
+
+
+async def test_dhcp_diagnostics_not_discovered(hass: HomeAssistant) -> None:
+    """Test there are no DHCP diagnostics when DHCP didn't see the device."""
+    hass.config.components.add("dhcp")
+    other = DhcpServiceInfo(ip="192.0.2.2", hostname="other", macaddress="001122334455")
+
+    with patch(
+        "custom_components.nad.diagnostics._async_dhcp_service_infos",
+        return_value=[other],
+    ):
+        assert _dhcp_diagnostics(hass, MAC_ADDRESS) is None
+
+
+async def test_zeroconf_diagnostics_without_host(hass: HomeAssistant) -> None:
+    """Test there are no Zeroconf diagnostics for a URL without a host."""
+    hass.config.components.add("zeroconf")
+
+    assert await _async_zeroconf_diagnostics(hass, "/dev/ttyUSB1") is None
+
+
+async def test_zeroconf_diagnostics_skips_other_services(hass: HomeAssistant) -> None:
+    """Test services that can't be loaded or are of another device are skipped."""
+    hass.config.components.add("zeroconf")
+    aiozc = MagicMock()
+    aiozc.zeroconf.cache.async_all_by_details.return_value = [
+        MagicMock(alias=None),
+        MagicMock(alias="bad"),
+        MagicMock(alias="not cached"),
+        MagicMock(alias="other device"),
+    ]
+
+    def _service_info(type_: str, name: str) -> MagicMock:
+        if name == "bad":
+            raise BadTypeInNameException
+        info = MagicMock()
+        info.load_from_cache.return_value = name != "not cached"
+        info.server = "other.local."
+        info.parsed_addresses.return_value = ["192.0.2.2"]
+        return info
+
+    with (
+        patch(
+            "custom_components.nad.diagnostics._async_get_zeroconf",
+            return_value=aiozc,
+        ),
+        patch("zeroconf.asyncio.AsyncServiceInfo", side_effect=_service_info),
+    ):
+        assert await _async_zeroconf_diagnostics(hass, URL) == []
+
+
+async def test_discovery_imports(hass: HomeAssistant) -> None:
+    """Test the DHCP and Zeroconf helpers import from the loaded integrations."""
+    aiozc = MagicMock()
+    dhcp = MagicMock(async_discovered_service_info=MagicMock(return_value=[]))
+    zeroconf = MagicMock(async_get_async_instance=AsyncMock(return_value=aiozc))
+
+    with patch.dict(
+        sys.modules,
+        {
+            "homeassistant.components.dhcp": dhcp,
+            "homeassistant.components.zeroconf": zeroconf,
+        },
+    ):
+        assert _async_dhcp_service_infos(hass) == []
+        assert await _async_get_zeroconf(hass) is aiozc

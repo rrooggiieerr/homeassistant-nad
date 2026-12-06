@@ -105,3 +105,31 @@ async def test_leftover_entities_removed(
     assert entity_registry.async_get_entity_id(
         SENSOR_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-dsp.version"
     )
+
+
+@pytest.mark.usefixtures("mock_connect", "entity_registry_enabled_by_default")
+async def test_state(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_nad_device: MagicMock,
+) -> None:
+    """Test the sensor shows the value of the setting."""
+    mock_nad_device.__class__ = NADReceiver
+    mock_nad_device.get_setting_config.side_effect = lambda setting: (
+        SETTING_CONFIGS.get(setting.lower())
+    )
+    mock_nad_device.get_setting_value.side_effect = lambda setting: (
+        "1.2.3" if setting.lower() == "dsp.version" else None
+    )
+    mock_nad_device.sends_updates = True
+    mock_nad_device.async_request_settings = AsyncMock()
+
+    await setup_integration(hass, mock_rs232_config_entry)
+
+    entity_id = entity_registry.async_get_entity_id(
+        SENSOR_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-dsp.version"
+    )
+    assert entity_id
+    assert (state := hass.states.get(entity_id))
+    assert state.state == "1.2.3"

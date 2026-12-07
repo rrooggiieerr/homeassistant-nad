@@ -3,9 +3,6 @@ contact_links:
   - name: Troubleshooting
     url: https://github.com/rrooggiieerr/homeassistant-nad#troubleshooting
     about: Check the troubleshooting steps in the README before reporting an issue.
-  - name: Supported devices
-    url: https://github.com/rrooggiieerr/homeassistant-nad#supported-devices
-    about: See which NAD devices are supported and how to contribute your model.
   - name: Home Assistant Community Forum
     url: https://community.home-assistant.io/
     about: Ask questions about using Home Assistant and this integration.

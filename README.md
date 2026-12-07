@@ -386,7 +386,7 @@ There are several ways you can contribute to the project, help other users, or s
 ### Contribute your NAD model
 
 Is your NAD device supported by this Home Assistant integration but not yet listed under [Supported devices](#supported-devices)?
-Let me know which NAD model you have so I can improve the overview of supported devices.
+[Report your supported device](https://github.com/rrooggiieerr/homeassistant-nad/issues/new?template=supported_device.yml) so I can improve the overview of supported devices.
 
 Is your NAD model not fully supported yet?
 You can help by creating a [configuration file](https://github.com/rrooggiieerr/nad_serial.py/blob/main/nad_serial/configs/README.md) for your device and submitting it in a pull request.

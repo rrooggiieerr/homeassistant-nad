@@ -376,7 +376,12 @@ No extra steps are required.
 If your NAD device is still configured in YAML, remove it from your YAML configuration first.
 Otherwise, it's imported again when Home Assistant restarts.
 
-To also uninstall the custom integration, remove all NAD entries, then go to **Settings** > **Marketplace**, open the **NAD** repository page, select **Remove**, and restart Home Assistant.
+If you no longer need the custom integration, also remove its files after you've deleted all NAD devices:
+
+- If you installed it through the Marketplace, go to **Settings** > **Marketplace**, open the **NAD** repository page, select **Remove**, and restart Home Assistant.
+- If you installed it manually, delete the `custom_components/nad` directory and restart Home Assistant.
+
+After the restart, Home Assistant uses its built-in NAD integration again.
 
 ## Contributing and supporting this project
 

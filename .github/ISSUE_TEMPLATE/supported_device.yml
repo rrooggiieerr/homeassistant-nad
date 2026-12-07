@@ -5,11 +5,8 @@ labels: ["documentation"]
 body:
   - type: markdown
     attributes:
-      value: >
-        Thanks for letting me know that your NAD device works with this
-        integration. It will be added to the
-        [Supported devices](https://github.com/rrooggiieerr/homeassistant-nad#supported-devices)
-        in the README. If something doesn't work, report an issue instead.
+      value: |
+        Thanks for letting me know that your NAD device works with this integration. It will be added to the [Supported devices](https://github.com/rrooggiieerr/homeassistant-nad#supported-devices) in the README. If something doesn't work, report an issue instead.
 
   - type: markdown
     attributes:
@@ -75,7 +72,7 @@ body:
       required: false
     attributes:
       label: Which version of the NAD integration are you using?
-      description: >
+      description: |
         Go to [**Settings** > **Devices & services** > **NAD**](https://my.home-assistant.io/redirect/integration/?domain=nad).
 
         [![Open your Home Assistant instance and show the NAD integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=nad)
@@ -85,7 +82,7 @@ body:
       required: false
     attributes:
       label: Which version of Home Assistant are you using?
-      description: >
+      description: |
         Go to [**Settings** > **About**](https://my.home-assistant.io/redirect/info/).
 
         [![Open your Home Assistant instance and show your Home Assistant version information.](https://my.home-assistant.io/badges/info.svg)](https://my.home-assistant.io/redirect/info/)
@@ -96,7 +93,7 @@ body:
       required: false
     attributes:
       label: What type of installation are you running?
-      description: >
+      description: |
         Go to [**Settings** > **System** > **Repairs** > three dots menu > **System information**](https://my.home-assistant.io/redirect/system_health/).
 
         [![Open your Home Assistant instance and show the system information.](https://my.home-assistant.io/badges/system_health.svg)](https://my.home-assistant.io/redirect/system_health/)

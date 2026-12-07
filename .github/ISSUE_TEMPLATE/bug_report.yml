@@ -5,8 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report an issue. The more of the
-        information below you provide, the faster the issue can be solved.
+        Thanks for taking the time to report an issue. The more of the information below you provide, the faster the issue can be solved.
   - type: checkboxes
     id: checks
     attributes:
@@ -117,7 +116,7 @@ body:
       required: true
     attributes:
       label: What version of the NAD integration has the issue?
-      description: >
+      description: |
         Go to [**Settings** > **Devices & services** > **NAD**](https://my.home-assistant.io/redirect/integration/?domain=nad).
 
         [![Open your Home Assistant instance and show the NAD integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=nad)
@@ -134,7 +133,7 @@ body:
       required: true
     attributes:
       label: What version of Home Assistant has the issue?
-      description: >
+      description: |
         Go to [**Settings** > **About**](https://my.home-assistant.io/redirect/info/).
 
         [![Open your Home Assistant instance and show your Home Assistant version information.](https://my.home-assistant.io/badges/info.svg)](https://my.home-assistant.io/redirect/info/)
@@ -152,7 +151,7 @@ body:
       required: true
     attributes:
       label: What type of installation are you running?
-      description: >
+      description: |
         Go to [**Settings** > **System** > **Repairs** > three dots menu > **System information**](https://my.home-assistant.io/redirect/system_health/).
 
         [![Open your Home Assistant instance and show the system information.](https://my.home-assistant.io/badges/system_health.svg)](https://my.home-assistant.io/redirect/system_health/)
@@ -173,12 +172,9 @@ body:
     attributes:
       label: Diagnostics
       description: |
-        Go to [**Settings** > **Devices & services** > **NAD**](https://my.home-assistant.io/redirect/integration/?domain=nad).
-        Next to the entry of your device, select the three dots menu and
-        select **Download diagnostics**. Drag the file into this field.
+        Go to [**Settings** > **Devices & services** > **NAD**](https://my.home-assistant.io/redirect/integration/?domain=nad). Next to the entry of your device, select the three dots menu and select **Download diagnostics**. Drag the file into this field.
 
-        The diagnostics contain the settings of your device. The serial
-        number and part of the MAC address and hostname are redacted.
+        The diagnostics contain the settings of your device. The serial number and part of the MAC address and hostname are redacted.
       placeholder: Drag the diagnostics file here.
   - type: textarea
     id: debug_log
@@ -187,14 +183,9 @@ body:
     attributes:
       label: Debug log
       description: |
-        Go to [**Settings** > **Devices & services** > **NAD**](https://my.home-assistant.io/redirect/integration/?domain=nad)
-        and select **Enable debug logging**. Reproduce the problem, then
-        select **Disable debug logging**. The log file is downloaded. Drag
-        the file into this field.
+        Go to [**Settings** > **Devices & services** > **NAD**](https://my.home-assistant.io/redirect/integration/?domain=nad) and select **Enable debug logging**. Reproduce the problem, then select **Disable debug logging**. The log file is downloaded. Drag the file into this field.
 
-        If the device can't be added, add the following to your
-        `configuration.yaml`, restart Home Assistant, reproduce the problem,
-        and attach the `home-assistant.log` file:
+        If the device can't be added, add the following to your `configuration.yaml`, restart Home Assistant, reproduce the problem, and attach the `home-assistant.log` file:
 
         ```yaml
         logger:

@@ -69,7 +69,7 @@ A command of the second generation NAD protocol consists of a setting, an operat
 
 The following devices are known to work:
 
-- Amplifiers: C399
+- Amplifiers: C356BEE, C399
 - Receivers: T748, T755, and T757
 
 ### Untested devices

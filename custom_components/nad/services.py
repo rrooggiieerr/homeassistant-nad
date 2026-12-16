@@ -19,6 +19,7 @@ from homeassistant.helpers import (
     device_registry as dr,
     service,
 )
+from homeassistant.util.json import JsonValueType
 
 from .const import DOMAIN
 from .coordinator import NADConfigEntry
@@ -84,7 +85,9 @@ async def _async_send_command(call: ServiceCall) -> ServiceResponse:
     if operator != "?":
         entry.runtime_data.async_update_listeners()
 
-    return {"response": response}
+    # A copy, as a list of setting values isn't a list of JSON values to mypy
+    result: JsonValueType = list(response) if isinstance(response, list) else response
+    return {"response": result}
 
 
 async def _async_send_ir(call: ServiceCall) -> None:

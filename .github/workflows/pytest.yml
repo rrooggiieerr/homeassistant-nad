@@ -5,6 +5,10 @@ on:
   push:
   pull_request:
 
+# Permissions for default token (secrets.GITHUB_TOKEN)
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Run tests

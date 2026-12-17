@@ -60,8 +60,8 @@ values) live in that library, not in this repository.
   separate child devices.
 - Catch `nad_serial` errors with the `handle_nad_action_errors` and
   `handle_nad_update_errors` decorators, and raise translated exceptions.
-- Keep the `nad_serial` requirement the same in `manifest.json` and
-  `requirements.txt`.
+- Keep the `nad_serial` requirement the same in `manifest.json`,
+  `requirements.txt`, and `pyproject.toml`.
 
 ## Python syntax notes
 

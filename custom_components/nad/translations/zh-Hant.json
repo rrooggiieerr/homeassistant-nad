@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "裝置已經設定完成",
+            "cannot_connect": "連線失敗"
+        },
+        "error": {
+            "cannot_connect": "連線失敗",
+            "not_same_device": "你連線的裝置與先前設定的 NAD 裝置不是同一台。",
+            "unknown": "未預期錯誤"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "是否要設定 {name}？\n\n我在開發與維護此整合上投入了大量時間與心力。如果您覺得它實用，請考慮透過[在 GitHub 上贊助我]({github_sponsors_url})或[請我喝杯咖啡 ☕️]({buymeacoffee_url})來支持它的持續開發。\n\n非常感謝您的支持，這讓我有動力繼續開發與維護此整合！",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "序列埠"
+                },
+                "data_description": {
+                    "serial_port": "NAD 裝置所連接的序列埠，或 telnet 連線或序列轉網路橋接器的 URL（例如 socket://192.0.2.1:23）。"
+                },
+                "description": "我在開發與維護此整合上投入了大量時間與心力。如果您覺得它實用，請考慮透過[在 GitHub 上贊助我]({github_sponsors_url})或[請我喝杯咖啡 ☕️]({buymeacoffee_url})來支持它的持續開發。\n\n非常感謝您的支持，這讓我有動力繼續開發與維護此整合！",
+                "title": "重新設定 {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "序列埠"
+                },
+                "data_description": {
+                    "serial_port": "NAD 裝置所連接的序列埠，或 telnet 連線或序列轉網路橋接器的 URL（例如 socket://192.0.2.1:23）。"
+                },
+                "description": "我在開發與維護此整合上投入了大量時間與心力。如果您覺得它實用，請考慮透過[在 GitHub 上贊助我]({github_sponsors_url})或[請我喝杯咖啡 ☕️]({buymeacoffee_url})來支持它的持續開發。\n\n非常感謝您的支持，這讓我有動力繼續開發與維護此整合！",
+                "title": "連線至 NAD 裝置"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "擴大機過熱"
+            },
+            "main_audio_lock": {
+                "name": "音訊鎖定"
+            },
+            "main_error_amp": {
+                "name": "擴大機錯誤"
+            },
+            "main_error_misc_left": {
+                "name": "左聲道錯誤"
+            },
+            "main_error_misc_right": {
+                "name": "右聲道錯誤"
+            },
+            "main_error_overload_left": {
+                "name": "左聲道過載"
+            },
+            "main_error_overload_right": {
+                "name": "右聲道過載"
+            },
+            "main_error_temp_left": {
+                "name": "左聲道溫度"
+            },
+            "main_error_temp_right": {
+                "name": "右聲道溫度"
+            },
+            "main_error_voltage": {
+                "name": "電壓錯誤"
+            },
+            "main_fatal_ac_detect": {
+                "name": "交流電偵測故障"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "左擴大機保護"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "右擴大機保護"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "電源供應器故障"
+            },
+            "main_headphone": {
+                "name": "耳機"
+            },
+            "main_video_hdr": {
+                "name": "視訊 HDR"
+            },
+            "main_video_lock": {
+                "name": "視訊鎖定"
+            },
+            "ui_upgrade_available": {
+                "name": "有可用的韌體升級"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ 偏移"
+            },
+            "main_bass": {
+                "name": "低音"
+            },
+            "main_brightness": {
+                "name": "顯示亮度"
+            },
+            "main_center_dialog": {
+                "name": "中置對白"
+            },
+            "main_crossover": {
+                "name": "重低音分頻"
+            },
+            "main_dirac": {
+                "name": "Dirac 濾波器"
+            },
+            "main_distance_back_left": {
+                "name": "距離 後左"
+            },
+            "main_distance_back_right": {
+                "name": "距離 後右"
+            },
+            "main_distance_center": {
+                "name": "距離 中置"
+            },
+            "main_distance_left": {
+                "name": "距離 左"
+            },
+            "main_distance_right": {
+                "name": "距離 右"
+            },
+            "main_distance_sub": {
+                "name": "距離 重低音"
+            },
+            "main_distance_surround_left": {
+                "name": "距離 環繞左"
+            },
+            "main_distance_surround_right": {
+                "name": "距離 環繞右"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby 動態範圍控制"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS 動態範圍控制"
+            },
+            "main_ir_channel": {
+                "name": "紅外線通道"
+            },
+            "main_level_back_left": {
+                "name": "喇叭音量 後左"
+            },
+            "main_level_back_right": {
+                "name": "喇叭音量 後右"
+            },
+            "main_level_center": {
+                "name": "喇叭音量 中置"
+            },
+            "main_level_left": {
+                "name": "喇叭音量 左"
+            },
+            "main_level_right": {
+                "name": "喇叭音量 右"
+            },
+            "main_level_sub": {
+                "name": "喇叭音量 重低音"
+            },
+            "main_level_surround_left": {
+                "name": "喇叭音量 環繞左"
+            },
+            "main_level_surround_right": {
+                "name": "喇叭音量 環繞右"
+            },
+            "main_lip_sync_delay": {
+                "name": "影音同步延遲"
+            },
+            "main_sleep": {
+                "name": "睡眠定時器"
+            },
+            "main_speaker_back_config1": {
+                "name": "後置喇叭數量"
+            },
+            "main_speaker_back_frequency": {
+                "name": "後置喇叭分頻點"
+            },
+            "main_speaker_center_frequency": {
+                "name": "中置喇叭分頻點"
+            },
+            "main_speaker_front_frequency": {
+                "name": "前置喇叭分頻點"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "環繞喇叭分頻點"
+            },
+            "main_subwoofer": {
+                "name": "重低音數量"
+            },
+            "main_treble": {
+                "name": "高音"
+            },
+            "main_trigger1_delay": {
+                "name": "觸發器 1 延遲"
+            },
+            "main_trigger2_delay": {
+                "name": "觸發器 2 延遲"
+            },
+            "main_trigger3_delay": {
+                "name": "觸發器 3 延遲"
+            },
+            "main_trim_center": {
+                "name": "中置微調音量"
+            },
+            "main_trim_sub": {
+                "name": "重低音微調音量"
+            },
+            "main_trim_surround": {
+                "name": "環繞微調音量"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD 溫度行"
+            },
+            "main_video_brightness": {
+                "name": "影片亮度"
+            },
+            "main_video_contrast": {
+                "name": "影片對比度"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "視訊邊緣強化等級"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "視訊邊緣強化臨界值"
+            },
+            "main_video_noise_reduction": {
+                "name": "視訊降噪"
+            },
+            "source_analog_gain": {
+                "name": "訊號源 {source} 類比增益"
+            },
+            "source_volume_fixed": {
+                "name": "訊號源 {source} 固定音量"
+            },
+            "tuner_am_frequency": {
+                "name": "調諧器 AM 頻率"
+            },
+            "tuner_fm_frequency": {
+                "name": "調諧器 FM 頻率"
+            },
+            "tuner_preset": {
+                "name": "調諧器預設"
+            },
+            "tuner_xm_channel": {
+                "name": "調諧器 XM 頻道"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "觸發輸入",
+                "state": {
+                    "all": "全部",
+                    "main": "主要",
+                    "zone2": "區域 2",
+                    "zone3": "區域 3",
+                    "zone4": "區域 4"
+                }
+            },
+            "main_balance": {
+                "name": "平衡",
+                "state": {
+                    "0": "置中",
+                    "1_0l": "左 −1 dB",
+                    "1_0r": "右 −1 dB",
+                    "1l": "左 −1 dB",
+                    "1r": "右 −1 dB",
+                    "2_0l": "左 −2 dB",
+                    "2_0r": "右 −2 dB",
+                    "2l": "左 −2 dB",
+                    "2r": "右 −2 dB",
+                    "3_0l": "左 −3 dB",
+                    "3_0r": "右 −3 dB",
+                    "3l": "左 −3 dB",
+                    "3r": "右 −3 dB",
+                    "4_0l": "左 −4 dB",
+                    "4_0r": "右 −4 dB",
+                    "4l": "左 −4 dB",
+                    "4r": "右 −4 dB",
+                    "5_0l": "左 −5 dB",
+                    "5_0r": "右 −5 dB",
+                    "5l": "左 −5 dB",
+                    "5r": "右 −5 dB",
+                    "6_0l": "左 −6 dB",
+                    "6_0r": "右 −6 dB",
+                    "6l": "左 −6 dB",
+                    "6r": "右 −6 dB",
+                    "7_0l": "左 −7 dB",
+                    "7_0r": "右 −7 dB",
+                    "7l": "左 −7 dB",
+                    "7r": "右 −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "顯示",
+                "state": {
+                    "on": "總是開啟",
+                    "temp": "暫時"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "類比訊號聆聽模式",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby 立體聲聆聽模式",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby 環繞聲聆聽模式",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS 立體聲聆聽模式",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS 環繞聲聆聽模式",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM 立體聲聆聽模式",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM 環繞聲聆聽模式",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "後置喇叭尺寸",
+                "state": {
+                    "large": "大",
+                    "off": "關閉",
+                    "small": "小"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "中置喇叭尺寸",
+                "state": {
+                    "large": "大",
+                    "off": "關閉",
+                    "small": "小"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "前置喇叭尺寸",
+                "state": {
+                    "large": "大",
+                    "off": "關閉",
+                    "small": "小"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "環繞喇叭尺寸",
+                "state": {
+                    "large": "大",
+                    "off": "關閉",
+                    "small": "小"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "觸發器 1",
+                "state": {
+                    "main": "主要",
+                    "source": "來源",
+                    "zone2": "區域 2",
+                    "zone234": "區域 2、3 和 4",
+                    "zone3": "區域 3",
+                    "zone4": "區域 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "觸發器 2",
+                "state": {
+                    "main": "主要",
+                    "source": "來源",
+                    "zone2": "區域 2",
+                    "zone234": "區域 2、3 和 4",
+                    "zone3": "區域 3",
+                    "zone4": "區域 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "觸發器 3",
+                "state": {
+                    "main": "主要",
+                    "source": "來源",
+                    "zone2": "區域 2",
+                    "zone234": "區域 2、3 和 4",
+                    "zone3": "區域 3",
+                    "zone4": "區域 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "主 VFD 顯示器",
+                "state": {
+                    "on": "開啟",
+                    "temp": "暫時"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD 第 1 行",
+                "state": {
+                    "audiocodec": "音訊編解碼器",
+                    "audiosourceformat": "音訊來源格式",
+                    "listeningmode": "聆聽模式",
+                    "mainsource": "主訊號源",
+                    "off": "關閉",
+                    "volume": "音量",
+                    "zone2source": "區域 2 訊號源",
+                    "zone3source": "區域 3 訊號源",
+                    "zone4source": "區域 4 訊號源"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD 第 2 行",
+                "state": {
+                    "audiocodec": "音訊編解碼器",
+                    "audiosourceformat": "音訊來源格式",
+                    "listeningmode": "聆聽模式",
+                    "mainsource": "主訊號源",
+                    "off": "關閉",
+                    "volume": "音量",
+                    "zone2source": "區域 2 訊號源",
+                    "zone3source": "區域 3 訊號源",
+                    "zone4source": "區域 4 訊號源"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "視訊長寬比模式",
+                "state": {
+                    "letterbox": "信箱模式",
+                    "stretch": "伸展",
+                    "zoom": "縮放"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "視訊長寬比",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "顯示模式",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "視訊影格率",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "影片解析度",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "音量顯示模式",
+                "state": {
+                    "decibel": "分貝",
+                    "percent": "百分比"
+                }
+            },
+            "source_volume_control": {
+                "name": "訊號源 {source} 音量控制",
+                "state": {
+                    "fixed": "固定",
+                    "variable": "變數"
+                }
+            },
+            "tuner_band": {
+                "name": "調諧器頻段",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP 版本"
+            },
+            "fpga_version": {
+                "name": "FPGA 版本"
+            },
+            "main_audio_channels": {
+                "name": "音訊聲道"
+            },
+            "main_audio_codec": {
+                "name": "音訊編解碼器"
+            },
+            "main_audio_rate": {
+                "name": "音訊取樣率"
+            },
+            "main_bt_codec": {
+                "name": "藍牙編解碼器"
+            },
+            "main_bt_device": {
+                "name": "藍牙裝置"
+            },
+            "main_bt_sink_device": {
+                "name": "藍牙接收裝置"
+            },
+            "main_bt_status": {
+                "name": "藍牙狀態"
+            },
+            "main_bt_version": {
+                "name": "藍牙版本"
+            },
+            "main_bt_work_mode": {
+                "name": "藍牙工作模式"
+            },
+            "main_temp_amp_left": {
+                "name": "左擴大機溫度"
+            },
+            "main_temp_amp_right": {
+                "name": "右擴大機溫度"
+            },
+            "main_video_bits": {
+                "name": "顯示色彩深度"
+            },
+            "main_video_color": {
+                "name": "視訊色彩格式"
+            },
+            "main_video_resolution": {
+                "name": "影片解析度"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB 服務"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS 名稱"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS 文字"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM 頻道名稱"
+            },
+            "tuner_xm_name": {
+                "name": "XM 名稱"
+            },
+            "tuner_xm_title": {
+                "name": "XM 標題"
+            },
+            "uart_version": {
+                "name": "UART 版本"
+            },
+            "ui_ip": {
+                "name": "IP 位址"
+            },
+            "ui_lcd_version": {
+                "name": "LCD 版本"
+            },
+            "ui_mac_eth0": {
+                "name": "乙太網路 MAC 位址"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC 位址"
+            },
+            "ui_version": {
+                "name": "介面版本"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "自動感應"
+            },
+            "main_auto_standby": {
+                "name": "自動待機"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC 系統音訊"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC 電源控制"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC 輸入切換"
+            },
+            "main_control_standby": {
+                "name": "受控待機"
+            },
+            "main_dimmer": {
+                "name": "前面板 VFD 調光"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "低音強化"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo 後置"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo 中置"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo 前置"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo 環繞"
+            },
+            "main_lcd_display": {
+                "name": "LCD 顯示器"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD 溫度顯示"
+            },
+            "main_speaker": {
+                "name": "喇叭輸出"
+            },
+            "main_speaker_a": {
+                "name": "喇叭 A"
+            },
+            "main_speaker_b": {
+                "name": "喇叭 B"
+            },
+            "main_speaker_sub": {
+                "name": "重低音喇叭"
+            },
+            "main_tape1": {
+                "name": "錄音帶 1"
+            },
+            "main_tone_defeat": {
+                "name": "音調旁路"
+            },
+            "source_analog_bypass": {
+                "name": "訊號源 {source} 類比旁路"
+            },
+            "source_auto_sense": {
+                "name": "訊號源 {source} 自動偵測"
+            },
+            "source_enabled": {
+                "name": "訊號源 {source} 已啟用"
+            },
+            "tuner_fm_mute": {
+                "name": "調諧器 FM 靜音"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "藍牙名稱"
+            },
+            "source10_name": {
+                "name": "訊號源 10 名稱"
+            },
+            "source1_name": {
+                "name": "訊號源 1 名稱"
+            },
+            "source2_name": {
+                "name": "訊號源 2 名稱"
+            },
+            "source3_name": {
+                "name": "訊號源 3 名稱"
+            },
+            "source4_name": {
+                "name": "訊號源 4 名稱"
+            },
+            "source5_name": {
+                "name": "訊號源 5 名稱"
+            },
+            "source6_name": {
+                "name": "訊號源 6 名稱"
+            },
+            "source7_name": {
+                "name": "訊號源 7 名稱"
+            },
+            "source8_name": {
+                "name": "訊號源 8 名稱"
+            },
+            "source9_name": {
+                "name": "訊號源 9 名稱"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "部分 NAD 裝置（例如 D 系列）在 TCP 連接埠 50001 上使用的二進位協定目前不受支援。"
+        },
+        "cannot_connect": {
+            "message": "無法連線至 {url} 上的 NAD 裝置。"
+        },
+        "command_failed": {
+            "message": "傳送命令失敗：{error}"
+        },
+        "communication_error": {
+            "message": "與 NAD {name} 通訊時發生錯誤。"
+        },
+        "device_not_found": {
+            "message": "找不到裝置 {device_id}。"
+        },
+        "downgrade_not_supported": {
+            "message": "此設定是由較新版本的 NAD 整合所建立，此版本無法使用。"
+        },
+        "invalid_command": {
+            "message": "無效的指令：{error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} 不支援以 {setting} 傳送紅外線碼。"
+        },
+        "not_same_device": {
+            "message": "你連線的裝置與先前設定的 NAD 裝置不是同一台。"
+        },
+        "timeout_error": {
+            "message": "與 NAD {name} 通訊逾時。"
+        },
+        "unknown_error": {
+            "message": "未知錯誤：{error}"
+        },
+        "unknown_source": {
+            "message": "未知訊號源 {source}。"
+        },
+        "unreachable": {
+            "message": "無法連線至 NAD {name}。"
+        },
+        "volume_range_unknown": {
+            "message": "裝置的音量範圍未知，無法設定音量。"
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD 裝置 {title} 是以此自訂整合的較舊版本透過二進位 TCP 協定設定的（例如 D 7050）。此自訂整合不支援該協定，因此該裝置無法使用。\n\n請從 NAD 整合中移除此裝置。若要改以內建的 NAD 整合使用該裝置，請解除安裝此自訂整合並在 YAML 中設定該裝置。",
+            "title": "{title} 使用了不受支援的協定"
+        },
+        "deprecated_yaml": {
+            "description": "此自訂整合不支援使用 YAML 設定 NAD。\n\n你現有的 YAML 設定已自動匯入至介面。\n\n請從 configuration.yaml 檔案中移除 `nad` 設定並重新啟動 Home Assistant 以解決此問題。",
+            "title": "不支援 NAD 的 YAML 設定"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "此自訂整合不支援使用 YAML 設定 NAD。匯入你的 YAML 設定時，無法連線至 {url} 上的裝置。\n\n請確認裝置可以連線並重新啟動 Home Assistant 以重試，或從 configuration.yaml 中移除 `nad` 設定並透過介面設定整合。",
+            "title": "不支援 NAD 的 YAML 設定"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "你的 NAD YAML 設定使用了 `type: TCP`，此自訂整合不支援該類型。此自訂整合取代了內建的 NAD 整合，因此該裝置已無法使用。\n\n請解除安裝 NAD 自訂整合並重新啟動 Home Assistant，以再次使用內建整合。",
+            "title": "不支援 NAD TCP 協定"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "通道 0（客戶碼 0x877C）",
+                "1": "通道 1（客戶碼 0x860F）"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "傳送命令至 NAD 裝置並傳回其回應。",
+            "fields": {
+                "config_entry_id": {
+                    "description": "要傳送命令的 NAD 裝置。",
+                    "name": "裝置"
+                },
+                "operator": {
+                    "description": "? 表示查詢，= 表示設定，+ 表示增加，- 表示減少。",
+                    "name": "操作者"
+                },
+                "setting": {
+                    "description": "設定項目，例如 Main.Volume。",
+                    "name": "設定"
+                },
+                "value": {
+                    "description": "數值，僅與 = 運算子一起使用。",
+                    "name": "數值"
+                }
+            },
+            "name": "傳送命令"
+        },
+        "send_ir": {
+            "description": "透過序列或網路連線傳送紅外線碼至 NAD 裝置或區域。",
+            "fields": {
+                "channel": {
+                    "description": "傳送代碼所用的紅外線通道。留空則不選擇通道直接傳送代碼。",
+                    "name": "頻道"
+                },
+                "code": {
+                    "description": "要傳送的紅外線碼，十進位。",
+                    "name": "代碼"
+                },
+                "device_id": {
+                    "description": "要傳送紅外線碼的 NAD 裝置或區域。",
+                    "name": "裝置"
+                }
+            },
+            "name": "傳送紅外線碼"
+        }
+    }
+}

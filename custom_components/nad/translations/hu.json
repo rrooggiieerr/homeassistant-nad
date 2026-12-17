@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Az eszköz már konfigurálva van",
+            "cannot_connect": "Sikertelen csatlakozás"
+        },
+        "error": {
+            "cannot_connect": "Sikertelen csatlakozás",
+            "not_same_device": "Az eszköz, amelyhez csatlakozott, nem ugyanaz a NAD-eszköz, amelyet korábban konfiguráltak.",
+            "unknown": "Váratlan hiba"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Szeretné beállítani: {name}?\n\nSok időt és energiát fektettem ennek az integrációnak a fejlesztésébe és karbantartásába. Ha hasznosnak találod, kérlek, fontold meg a további fejlesztés támogatását úgy, hogy [szponzorálsz a GitHubon]({github_sponsors_url}) vagy [meghívsz egy kávéra ☕️]({buymeacoffee_url}).\n\nNagyra értékelem a támogatásodat, és segít motiváltnak maradni az integráció további fejlesztéséhez és karbantartásához!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Soros port"
+                },
+                "data_description": {
+                    "serial_port": "A soros port, amelyhez a NAD-eszköz csatlakozik, vagy egy URL a telnet-kapcsolathoz vagy soros-hálózati hídhoz (pl. socket://192.0.2.1:23)."
+                },
+                "description": "Sok időt és energiát fektettem ennek az integrációnak a fejlesztésébe és karbantartásába. Ha hasznosnak találod, kérlek, fontold meg a további fejlesztés támogatását úgy, hogy [szponzorálsz a GitHubon]({github_sponsors_url}) vagy [meghívsz egy kávéra ☕️]({buymeacoffee_url}).\n\nNagyra értékelem a támogatásodat, és segít motiváltnak maradni az integráció további fejlesztéséhez és karbantartásához!",
+                "title": "{title} újrakonfigurálása"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Soros port"
+                },
+                "data_description": {
+                    "serial_port": "A soros port, amelyhez a NAD-eszköz csatlakozik, vagy egy URL a telnet-kapcsolathoz vagy soros-hálózati hídhoz (pl. socket://192.0.2.1:23)."
+                },
+                "description": "Sok időt és energiát fektettem ennek az integrációnak a fejlesztésébe és karbantartásába. Ha hasznosnak találod, kérlek, fontold meg a további fejlesztés támogatását úgy, hogy [szponzorálsz a GitHubon]({github_sponsors_url}) vagy [meghívsz egy kávéra ☕️]({buymeacoffee_url}).\n\nNagyra értékelem a támogatásodat, és segít motiváltnak maradni az integráció további fejlesztéséhez és karbantartásához!",
+                "title": "Csatlakozás NAD-eszközhöz"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Erősítő túlmelegedett"
+            },
+            "main_audio_lock": {
+                "name": "Hangzár"
+            },
+            "main_error_amp": {
+                "name": "Erősítőhiba"
+            },
+            "main_error_misc_left": {
+                "name": "Bal csatorna hiba"
+            },
+            "main_error_misc_right": {
+                "name": "Jobb csatorna hiba"
+            },
+            "main_error_overload_left": {
+                "name": "Bal csatorna túlterhelés"
+            },
+            "main_error_overload_right": {
+                "name": "Jobb csatorna túlterhelés"
+            },
+            "main_error_temp_left": {
+                "name": "Bal csatorna hőmérséklet"
+            },
+            "main_error_temp_right": {
+                "name": "Jobb csatorna hőmérséklet"
+            },
+            "main_error_voltage": {
+                "name": "Feszültséghiba"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Hálózati feszültség érzékelési hiba"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Bal erősítő védelem"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Jobb erősítő védelem"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Tápegység hiba"
+            },
+            "main_headphone": {
+                "name": "Fejhallgató"
+            },
+            "main_video_hdr": {
+                "name": "Videó HDR"
+            },
+            "main_video_lock": {
+                "name": "Videózár"
+            },
+            "ui_upgrade_available": {
+                "name": "Firmware-frissítés elérhető"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ eltolás"
+            },
+            "main_bass": {
+                "name": "Mély hangok"
+            },
+            "main_brightness": {
+                "name": "Kijelző fényerő"
+            },
+            "main_center_dialog": {
+                "name": "Középső párbeszéd"
+            },
+            "main_crossover": {
+                "name": "Mélynyomó elválasztási frekvenciája"
+            },
+            "main_dirac": {
+                "name": "Dirac-szűrő"
+            },
+            "main_distance_back_left": {
+                "name": "Távolság hátsó bal"
+            },
+            "main_distance_back_right": {
+                "name": "Távolság hátsó jobb"
+            },
+            "main_distance_center": {
+                "name": "Távolság középső"
+            },
+            "main_distance_left": {
+                "name": "Távolság bal"
+            },
+            "main_distance_right": {
+                "name": "Távolság jobb"
+            },
+            "main_distance_sub": {
+                "name": "Távolság mélysugárzó"
+            },
+            "main_distance_surround_left": {
+                "name": "Távolság térhatású bal"
+            },
+            "main_distance_surround_right": {
+                "name": "Távolság térhatású jobb"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby dinamikatartomány-szabályozás"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS dinamikatartomány-szabályozás"
+            },
+            "main_ir_channel": {
+                "name": "IR-csatorna"
+            },
+            "main_level_back_left": {
+                "name": "Hangszórószint hátsó bal"
+            },
+            "main_level_back_right": {
+                "name": "Hangszórószint hátsó jobb"
+            },
+            "main_level_center": {
+                "name": "Hangszórószint középső"
+            },
+            "main_level_left": {
+                "name": "Hangszórószint bal"
+            },
+            "main_level_right": {
+                "name": "Hangszórószint jobb"
+            },
+            "main_level_sub": {
+                "name": "Mélysugárzó szint"
+            },
+            "main_level_surround_left": {
+                "name": "Hangszórószint térhatású bal"
+            },
+            "main_level_surround_right": {
+                "name": "Hangszórószint térhatású jobb"
+            },
+            "main_lip_sync_delay": {
+                "name": "Ajakszinkron késleltetés"
+            },
+            "main_sleep": {
+                "name": "Elalvási időzítő"
+            },
+            "main_speaker_back_config1": {
+                "name": "Hátsó hangszórók száma"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Hátsó hangszórók keresztezése"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Középső hangszóró keresztezése"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Első hangszórók keresztezése"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Térhatású hangszórók keresztezése"
+            },
+            "main_subwoofer": {
+                "name": "Mélysugárzók száma"
+            },
+            "main_treble": {
+                "name": "Magas hangok"
+            },
+            "main_trigger1_delay": {
+                "name": "Trigger 1 késleltetés"
+            },
+            "main_trigger2_delay": {
+                "name": "Trigger 2 késleltetés"
+            },
+            "main_trigger3_delay": {
+                "name": "Trigger 3 késleltetés"
+            },
+            "main_trim_center": {
+                "name": "Finomhangolási szint középső"
+            },
+            "main_trim_sub": {
+                "name": "Finomhangolási szint mélysugárzó"
+            },
+            "main_trim_surround": {
+                "name": "Finomhangolási szint térhatású"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD hőmérséklet sor"
+            },
+            "main_video_brightness": {
+                "name": "Videó fényereje"
+            },
+            "main_video_contrast": {
+                "name": "Videó kontrasztja"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Videó élkiemelés szintje"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Videó élkiemelés küszöbe"
+            },
+            "main_video_noise_reduction": {
+                "name": "Videó zajcsökkentés"
+            },
+            "source_analog_gain": {
+                "name": "{source} forrás analóg erősítése"
+            },
+            "source_volume_fixed": {
+                "name": "{source} forrás rögzített hangereje"
+            },
+            "tuner_am_frequency": {
+                "name": "Tuner AM-frekvencia"
+            },
+            "tuner_fm_frequency": {
+                "name": "Tuner FM-frekvencia"
+            },
+            "tuner_preset": {
+                "name": "Tuner előre beállított állomás"
+            },
+            "tuner_xm_channel": {
+                "name": "Tuner XM-csatorna"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Trigger bemenet",
+                "state": {
+                    "all": "Összes",
+                    "main": "Fő",
+                    "zone2": "2. zóna",
+                    "zone3": "3. zóna",
+                    "zone4": "4. zóna"
+                }
+            },
+            "main_balance": {
+                "name": "Balansz",
+                "state": {
+                    "0": "Középső",
+                    "1_0l": "Bal −1 dB",
+                    "1_0r": "Jobb −1 dB",
+                    "1l": "Bal −1 dB",
+                    "1r": "Jobb −1 dB",
+                    "2_0l": "Bal −2 dB",
+                    "2_0r": "Jobb −2 dB",
+                    "2l": "Bal −2 dB",
+                    "2r": "Jobb −2 dB",
+                    "3_0l": "Bal −3 dB",
+                    "3_0r": "Jobb −3 dB",
+                    "3l": "Bal −3 dB",
+                    "3r": "Jobb −3 dB",
+                    "4_0l": "Bal −4 dB",
+                    "4_0r": "Jobb −4 dB",
+                    "4l": "Bal −4 dB",
+                    "4r": "Jobb −4 dB",
+                    "5_0l": "Bal −5 dB",
+                    "5_0r": "Jobb −5 dB",
+                    "5l": "Bal −5 dB",
+                    "5r": "Jobb −5 dB",
+                    "6_0l": "Bal −6 dB",
+                    "6_0r": "Jobb −6 dB",
+                    "6l": "Bal −6 dB",
+                    "6r": "Jobb −6 dB",
+                    "7_0l": "Bal −7 dB",
+                    "7_0r": "Jobb −7 dB",
+                    "7l": "Bal −7 dB",
+                    "7r": "Jobb −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Kijelző",
+                "state": {
+                    "on": "Mindig bekapcsolva",
+                    "temp": "Ideiglenes"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Analóg jel hallgatási mód",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby sztereó hallgatási mód",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby térhatású hallgatási mód",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS sztereó hallgatási mód",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS térhatású hallgatási mód",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM sztereó hallgatási mód",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM térhatású hallgatási mód",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Hátsó hangszórók mérete",
+                "state": {
+                    "large": "Nagy",
+                    "off": "Ki",
+                    "small": "Kicsi"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Középső hangszóró mérete",
+                "state": {
+                    "large": "Nagy",
+                    "off": "Ki",
+                    "small": "Kicsi"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Első hangszórók mérete",
+                "state": {
+                    "large": "Nagy",
+                    "off": "Ki",
+                    "small": "Kicsi"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Térhatású hangszórók mérete",
+                "state": {
+                    "large": "Nagy",
+                    "off": "Ki",
+                    "small": "Kicsi"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Trigger 1",
+                "state": {
+                    "main": "Fő",
+                    "source": "Forrás",
+                    "zone2": "2. zóna",
+                    "zone234": "2., 3. és 4. zóna",
+                    "zone3": "3. zóna",
+                    "zone4": "4. zóna"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Trigger 2",
+                "state": {
+                    "main": "Fő",
+                    "source": "Forrás",
+                    "zone2": "2. zóna",
+                    "zone234": "2., 3. és 4. zóna",
+                    "zone3": "3. zóna",
+                    "zone4": "4. zóna"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Trigger 3",
+                "state": {
+                    "main": "Fő",
+                    "source": "Forrás",
+                    "zone2": "2. zóna",
+                    "zone234": "2., 3. és 4. zóna",
+                    "zone3": "3. zóna",
+                    "zone4": "4. zóna"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Fő VFD-kijelző",
+                "state": {
+                    "on": "Be",
+                    "temp": "Ideiglenes"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD 1. sor",
+                "state": {
+                    "audiocodec": "Audio kodek",
+                    "audiosourceformat": "Hangforrás formátuma",
+                    "listeningmode": "Hallgatási mód",
+                    "mainsource": "Fő forrás",
+                    "off": "Ki",
+                    "volume": "Hangerő",
+                    "zone2source": "2. zóna forrása",
+                    "zone3source": "3. zóna forrása",
+                    "zone4source": "4. zóna forrása"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD 2. sor",
+                "state": {
+                    "audiocodec": "Audio kodek",
+                    "audiosourceformat": "Hangforrás formátuma",
+                    "listeningmode": "Hallgatási mód",
+                    "mainsource": "Fő forrás",
+                    "off": "Ki",
+                    "volume": "Hangerő",
+                    "zone2source": "2. zóna forrása",
+                    "zone3source": "3. zóna forrása",
+                    "zone4source": "4. zóna forrása"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Videó képarány mód",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Nyújtás",
+                    "zoom": "Nagyítás"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Videó képarány",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Videó mód",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Videó képkockasebesség",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Videó felbontás",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Hangerő megjelenítési módja",
+                "state": {
+                    "decibel": "Decibel",
+                    "percent": "Százalék"
+                }
+            },
+            "source_volume_control": {
+                "name": "{source} forrás hangerőszabályzása",
+                "state": {
+                    "fixed": "Rögzített",
+                    "variable": "Változó"
+                }
+            },
+            "tuner_band": {
+                "name": "Tuner sáv",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP-verzió"
+            },
+            "fpga_version": {
+                "name": "FPGA-verzió"
+            },
+            "main_audio_channels": {
+                "name": "Hangcsatornák"
+            },
+            "main_audio_codec": {
+                "name": "Audio kodek"
+            },
+            "main_audio_rate": {
+                "name": "Hang mintavételezési frekvenciája"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth-kodek"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth-eszköz"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth-vevőeszköz"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth-állapot"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth-verzió"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth üzemmód"
+            },
+            "main_temp_amp_left": {
+                "name": "Bal erősítő hőmérséklete"
+            },
+            "main_temp_amp_right": {
+                "name": "Jobb erősítő hőmérséklete"
+            },
+            "main_video_bits": {
+                "name": "Videó színmélység"
+            },
+            "main_video_color": {
+                "name": "Videó színformátum"
+            },
+            "main_video_resolution": {
+                "name": "Videó felbontás"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB-szolgáltatás"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS név"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS szöveg"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM-csatorna neve"
+            },
+            "tuner_xm_name": {
+                "name": "XM-név"
+            },
+            "tuner_xm_title": {
+                "name": "XM-cím"
+            },
+            "uart_version": {
+                "name": "UART-verzió"
+            },
+            "ui_ip": {
+                "name": "IP-cím"
+            },
+            "ui_lcd_version": {
+                "name": "LCD-verzió"
+            },
+            "ui_mac_eth0": {
+                "name": "Ethernet MAC-cím"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC-cím"
+            },
+            "ui_version": {
+                "name": "Felhasználói felület verziója"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Automatikus érzékelés"
+            },
+            "main_auto_standby": {
+                "name": "Automatikus készenlét"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC rendszerhang"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC bekapcsolásvezérlés"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC bemenetváltás"
+            },
+            "main_control_standby": {
+                "name": "Vezérelt készenlét"
+            },
+            "main_dimmer": {
+                "name": "Első VFD fényerő-szabályzó"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Kiemelt mély hangok"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo hátsó"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo középső"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo első"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo térhatású"
+            },
+            "main_lcd_display": {
+                "name": "LCD-kijelző"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD hőmérséklet-kijelzés"
+            },
+            "main_speaker": {
+                "name": "Hangszórókimenet"
+            },
+            "main_speaker_a": {
+                "name": "A hangszórók"
+            },
+            "main_speaker_b": {
+                "name": "B hangszórók"
+            },
+            "main_speaker_sub": {
+                "name": "Mélynyomó"
+            },
+            "main_tape1": {
+                "name": "Szalag 1"
+            },
+            "main_tone_defeat": {
+                "name": "Hangszínszabályzás kiiktatása"
+            },
+            "source_analog_bypass": {
+                "name": "{source} forrás analóg megkerülése"
+            },
+            "source_auto_sense": {
+                "name": "{source} forrás automatikus érzékelése"
+            },
+            "source_enabled": {
+                "name": "{source} forrás engedélyezve"
+            },
+            "tuner_fm_mute": {
+                "name": "Tuner FM némítás"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth-név"
+            },
+            "source10_name": {
+                "name": "10. forrás neve"
+            },
+            "source1_name": {
+                "name": "1. forrás neve"
+            },
+            "source2_name": {
+                "name": "2. forrás neve"
+            },
+            "source3_name": {
+                "name": "3. forrás neve"
+            },
+            "source4_name": {
+                "name": "4. forrás neve"
+            },
+            "source5_name": {
+                "name": "5. forrás neve"
+            },
+            "source6_name": {
+                "name": "6. forrás neve"
+            },
+            "source7_name": {
+                "name": "7. forrás neve"
+            },
+            "source8_name": {
+                "name": "8. forrás neve"
+            },
+            "source9_name": {
+                "name": "9. forrás neve"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "A bináris protokoll, amelyet egyes NAD-eszközök, például a D sorozat, a 50001-es TCP-porton használnak, jelenleg nem támogatott."
+        },
+        "cannot_connect": {
+            "message": "Nem lehet csatlakozni a NAD-eszközhöz itt: {url}."
+        },
+        "command_failed": {
+            "message": "A parancs küldése sikertelen: {error}"
+        },
+        "communication_error": {
+            "message": "Hiba a NAD {name} eszközzel való kommunikáció során."
+        },
+        "device_not_found": {
+            "message": "A(z) {device_id} eszköz nem található."
+        },
+        "downgrade_not_supported": {
+            "message": "Ezt a konfigurációt a NAD-integráció egy újabb verziója hozta létre, és ez a verzió nem tudja használni."
+        },
+        "invalid_command": {
+            "message": "Érvénytelen parancs: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} nem támogatja IR-kódok küldését a(z) {setting} beállítással."
+        },
+        "not_same_device": {
+            "message": "Az eszköz, amelyhez csatlakozott, nem ugyanaz a NAD-eszköz, amelyet korábban konfiguráltak."
+        },
+        "timeout_error": {
+            "message": "Időtúllépés a NAD {name} eszközzel való kommunikáció során."
+        },
+        "unknown_error": {
+            "message": "Ismeretlen hiba: {error}"
+        },
+        "unknown_source": {
+            "message": "Ismeretlen forrás: {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} nem érhető el."
+        },
+        "volume_range_unknown": {
+            "message": "Az eszköz hangerőtartománya ismeretlen, a hangerő nem állítható be."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "A(z) {title} NAD-eszközt ennek az egyéni integrációnak egy korábbi verziójával konfigurálták a bináris TCP-protokoll használatával (pl. a D 7050). Ezt a protokollt ez az egyéni integráció nem támogatja, így az eszköz nem érhető el.\n\nTávolítsa el ezt az eszközt a NAD-integrációból. Ha az eszközt inkább a beépített NAD-integrációval szeretné használni, távolítsa el ezt az egyéni integrációt, és konfigurálja az eszközt YAML-ben.",
+            "title": "{title} nem támogatott protokollt használ"
+        },
+        "deprecated_yaml": {
+            "description": "A NAD YAML-lel történő konfigurálását ez az egyéni integráció nem támogatja.\n\nA meglévő YAML-konfigurációja automatikusan importálva lett a felhasználói felületre.\n\nTávolítsa el a `nad` konfigurációt a configuration.yaml fájlból, és indítsa újra a Home Assistantot a probléma megoldásához.",
+            "title": "A NAD YAML-konfiguráció nem támogatott"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "A NAD YAML-lel történő konfigurálását ez az egyéni integráció nem támogatja. A YAML-konfiguráció importálása során a(z) {url} címen lévő eszköz nem volt elérhető.\n\nGyőződjön meg róla, hogy az eszköz elérhető, és indítsa újra a Home Assistantot az újrapróbálkozáshoz, vagy távolítsa el a `nad` konfigurációt a configuration.yaml fájlból, és állítsa be az integrációt a felhasználói felületen.",
+            "title": "A NAD YAML-konfiguráció nem támogatott"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "A NAD YAML-konfigurációja a `type: TCP` beállítást használja, amelyet ez az egyéni integráció nem támogat. Ez az egyéni integráció a beépített NAD-integrációt helyettesíti, így ez az eszköz már nem érhető el.\n\nTávolítsa el a NAD egyéni integrációt, és indítsa újra a Home Assistantot a beépített integráció ismételt használatához.",
+            "title": "A NAD TCP-protokoll nem támogatott"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "0. csatorna (ügyfélkód 0x877C)",
+                "1": "1. csatorna (ügyfélkód 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Parancsot küld a NAD-eszköznek, és visszaadja a válaszát.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "A NAD-eszköz, amelynek a parancsot küldi.",
+                    "name": "Eszköz"
+                },
+                "operator": {
+                    "description": "? lekérdezés, = beállítás, + növelés, - csökkentés.",
+                    "name": "Operátor"
+                },
+                "setting": {
+                    "description": "A beállítás, például Main.Volume.",
+                    "name": "Beállítás"
+                },
+                "value": {
+                    "description": "Az érték, csak az = operátorral használatos.",
+                    "name": "Érték"
+                }
+            },
+            "name": "Parancs küldése"
+        },
+        "send_ir": {
+            "description": "IR-kódot küld a NAD-eszköznek vagy zónának a soros vagy hálózati kapcsolaton keresztül.",
+            "fields": {
+                "channel": {
+                    "description": "Az IR-csatorna, amelyen a kódot küldi. Hagyja üresen, ha csatorna kiválasztása nélkül szeretné küldeni a kódot.",
+                    "name": "Csatorna"
+                },
+                "code": {
+                    "description": "A küldendő IR-kód, decimálisan.",
+                    "name": "Kód"
+                },
+                "device_id": {
+                    "description": "A NAD-eszköz vagy zóna, amelynek az IR-kódot küldi.",
+                    "name": "Eszköz"
+                }
+            },
+            "name": "IR-kód küldése"
+        }
+    }
+}

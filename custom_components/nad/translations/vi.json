@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Thiết bị đã được cấu hình",
+            "cannot_connect": "Kết nối thất bại"
+        },
+        "error": {
+            "cannot_connect": "Kết nối thất bại",
+            "not_same_device": "Thiết bị bạn đã kết nối không phải là thiết bị NAD đã được cấu hình trước đó.",
+            "unknown": "Lỗi không mong đợi"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Bạn có muốn thiết lập {name} không?\n\nTôi đã dành rất nhiều thời gian và công sức để phát triển và duy trì tích hợp này. Nếu bạn thấy nó hữu ích, hãy cân nhắc ủng hộ việc tiếp tục phát triển bằng cách [tài trợ cho tôi trên GitHub]({github_sponsors_url}) hoặc [mời tôi một ly cà phê ☕️]({buymeacoffee_url}).\n\nSự ủng hộ của bạn rất đáng quý và giúp tôi có thêm động lực để tiếp tục phát triển và duy trì tích hợp này!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Cổng nối tiếp"
+                },
+                "data_description": {
+                    "serial_port": "Cổng nối tiếp mà thiết bị NAD được kết nối, hoặc URL cho kết nối telnet hoặc cầu nối tiếp sang mạng (ví dụ: socket://192.0.2.1:23)."
+                },
+                "description": "Tôi đã dành rất nhiều thời gian và công sức để phát triển và duy trì tích hợp này. Nếu bạn thấy nó hữu ích, hãy cân nhắc ủng hộ việc tiếp tục phát triển bằng cách [tài trợ cho tôi trên GitHub]({github_sponsors_url}) hoặc [mời tôi một ly cà phê ☕️]({buymeacoffee_url}).\n\nSự ủng hộ của bạn rất đáng quý và giúp tôi có thêm động lực để tiếp tục phát triển và duy trì tích hợp này!",
+                "title": "Cấu hình lại {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Cổng nối tiếp"
+                },
+                "data_description": {
+                    "serial_port": "Cổng nối tiếp mà thiết bị NAD được kết nối, hoặc URL cho kết nối telnet hoặc cầu nối tiếp sang mạng (ví dụ: socket://192.0.2.1:23)."
+                },
+                "description": "Tôi đã dành rất nhiều thời gian và công sức để phát triển và duy trì tích hợp này. Nếu bạn thấy nó hữu ích, hãy cân nhắc ủng hộ việc tiếp tục phát triển bằng cách [tài trợ cho tôi trên GitHub]({github_sponsors_url}) hoặc [mời tôi một ly cà phê ☕️]({buymeacoffee_url}).\n\nSự ủng hộ của bạn rất đáng quý và giúp tôi có thêm động lực để tiếp tục phát triển và duy trì tích hợp này!",
+                "title": "Kết nối với thiết bị NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Bộ khuếch đại quá nhiệt"
+            },
+            "main_audio_lock": {
+                "name": "Khóa âm thanh"
+            },
+            "main_error_amp": {
+                "name": "Lỗi bộ khuếch đại"
+            },
+            "main_error_misc_left": {
+                "name": "Lỗi kênh trái"
+            },
+            "main_error_misc_right": {
+                "name": "Lỗi kênh phải"
+            },
+            "main_error_overload_left": {
+                "name": "Quá tải kênh trái"
+            },
+            "main_error_overload_right": {
+                "name": "Quá tải kênh phải"
+            },
+            "main_error_temp_left": {
+                "name": "Nhiệt độ kênh trái"
+            },
+            "main_error_temp_right": {
+                "name": "Nhiệt độ kênh phải"
+            },
+            "main_error_voltage": {
+                "name": "Lỗi điện áp"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Lỗi phát hiện nguồn AC"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Bảo vệ bộ khuếch đại trái"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Bảo vệ bộ khuếch đại phải"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Hỏng bộ nguồn"
+            },
+            "main_headphone": {
+                "name": "Tai nghe"
+            },
+            "main_video_hdr": {
+                "name": "HDR video"
+            },
+            "main_video_lock": {
+                "name": "Khóa video"
+            },
+            "ui_upgrade_available": {
+                "name": "Có bản nâng cấp firmware"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Độ lệch Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Âm trầm"
+            },
+            "main_brightness": {
+                "name": "Độ sáng màn hình"
+            },
+            "main_center_dialog": {
+                "name": "Hội thoại trung tâm"
+            },
+            "main_crossover": {
+                "name": "Tần số cắt loa siêu trầm"
+            },
+            "main_dirac": {
+                "name": "Bộ lọc Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Khoảng cách sau trái"
+            },
+            "main_distance_back_right": {
+                "name": "Khoảng cách sau phải"
+            },
+            "main_distance_center": {
+                "name": "Khoảng cách trung tâm"
+            },
+            "main_distance_left": {
+                "name": "Khoảng cách trái"
+            },
+            "main_distance_right": {
+                "name": "Khoảng cách phải"
+            },
+            "main_distance_sub": {
+                "name": "Khoảng cách loa siêu trầm"
+            },
+            "main_distance_surround_left": {
+                "name": "Khoảng cách vòm trái"
+            },
+            "main_distance_surround_right": {
+                "name": "Khoảng cách vòm phải"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Điều khiển dải động Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Điều khiển dải động DTS"
+            },
+            "main_ir_channel": {
+                "name": "Kênh IR"
+            },
+            "main_level_back_left": {
+                "name": "Mức loa sau trái"
+            },
+            "main_level_back_right": {
+                "name": "Mức loa sau phải"
+            },
+            "main_level_center": {
+                "name": "Mức loa trung tâm"
+            },
+            "main_level_left": {
+                "name": "Mức loa trái"
+            },
+            "main_level_right": {
+                "name": "Mức loa phải"
+            },
+            "main_level_sub": {
+                "name": "Mức loa siêu trầm"
+            },
+            "main_level_surround_left": {
+                "name": "Mức loa vòm trái"
+            },
+            "main_level_surround_right": {
+                "name": "Mức loa vòm phải"
+            },
+            "main_lip_sync_delay": {
+                "name": "Độ trễ đồng bộ môi"
+            },
+            "main_sleep": {
+                "name": "Hẹn giờ ngủ"
+            },
+            "main_speaker_back_config1": {
+                "name": "Số loa sau"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Tần số cắt loa sau"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Tần số cắt loa trung tâm"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Tần số cắt loa trước"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Tần số cắt loa vòm"
+            },
+            "main_subwoofer": {
+                "name": "Số loa siêu trầm"
+            },
+            "main_treble": {
+                "name": "Âm bổng"
+            },
+            "main_trigger1_delay": {
+                "name": "Độ trễ bộ kích hoạt 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Độ trễ bộ kích hoạt 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Độ trễ bộ kích hoạt 3"
+            },
+            "main_trim_center": {
+                "name": "Mức tinh chỉnh trung tâm"
+            },
+            "main_trim_sub": {
+                "name": "Mức tinh chỉnh loa siêu trầm"
+            },
+            "main_trim_surround": {
+                "name": "Mức tinh chỉnh vòm"
+            },
+            "main_vfd_temp_line": {
+                "name": "Dòng nhiệt độ VFD"
+            },
+            "main_video_brightness": {
+                "name": "Độ sáng video"
+            },
+            "main_video_contrast": {
+                "name": "Độ tương phản video"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Mức tăng cường viền video"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Ngưỡng tăng cường viền video"
+            },
+            "main_video_noise_reduction": {
+                "name": "Giảm nhiễu video"
+            },
+            "source_analog_gain": {
+                "name": "Độ khuếch đại analog nguồn {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Âm lượng cố định nguồn {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Tần số AM bộ thu"
+            },
+            "tuner_fm_frequency": {
+                "name": "Tần số FM bộ thu"
+            },
+            "tuner_preset": {
+                "name": "Cài đặt sẵn bộ thu"
+            },
+            "tuner_xm_channel": {
+                "name": "Kênh XM bộ thu"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Đầu vào kích hoạt",
+                "state": {
+                    "all": "Tất cả",
+                    "main": "Chính",
+                    "zone2": "Vùng 2",
+                    "zone3": "Vùng 3",
+                    "zone4": "Vùng 4"
+                }
+            },
+            "main_balance": {
+                "name": "Cân bằng",
+                "state": {
+                    "0": "Giữa",
+                    "1_0l": "Trái −1 dB",
+                    "1_0r": "Phải −1 dB",
+                    "1l": "Trái −1 dB",
+                    "1r": "Phải −1 dB",
+                    "2_0l": "Trái −2 dB",
+                    "2_0r": "Phải −2 dB",
+                    "2l": "Trái −2 dB",
+                    "2r": "Phải −2 dB",
+                    "3_0l": "Trái −3 dB",
+                    "3_0r": "Phải −3 dB",
+                    "3l": "Trái −3 dB",
+                    "3r": "Phải −3 dB",
+                    "4_0l": "Trái −4 dB",
+                    "4_0r": "Phải −4 dB",
+                    "4l": "Trái −4 dB",
+                    "4r": "Phải −4 dB",
+                    "5_0l": "Trái −5 dB",
+                    "5_0r": "Phải −5 dB",
+                    "5l": "Trái −5 dB",
+                    "5r": "Phải −5 dB",
+                    "6_0l": "Trái −6 dB",
+                    "6_0r": "Phải −6 dB",
+                    "6l": "Trái −6 dB",
+                    "6r": "Phải −6 dB",
+                    "7_0l": "Trái −7 dB",
+                    "7_0r": "Phải −7 dB",
+                    "7l": "Trái −7 dB",
+                    "7r": "Phải −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Màn hình",
+                "state": {
+                    "on": "Luôn bật",
+                    "temp": "Tạm thời"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Chế độ nghe tín hiệu analog",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Chế độ nghe Dolby stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Chế độ nghe Dolby vòm",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Chế độ nghe DTS stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Chế độ nghe DTS vòm",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Chế độ nghe PCM stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Chế độ nghe PCM vòm",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Kích thước loa sau",
+                "state": {
+                    "large": "Lớn",
+                    "off": "Tắt",
+                    "small": "Nhỏ"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Kích thước loa trung tâm",
+                "state": {
+                    "large": "Lớn",
+                    "off": "Tắt",
+                    "small": "Nhỏ"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Kích thước loa trước",
+                "state": {
+                    "large": "Lớn",
+                    "off": "Tắt",
+                    "small": "Nhỏ"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Kích thước loa vòm",
+                "state": {
+                    "large": "Lớn",
+                    "off": "Tắt",
+                    "small": "Nhỏ"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Bộ kích hoạt 1",
+                "state": {
+                    "main": "Chính",
+                    "source": "Nguồn",
+                    "zone2": "Vùng 2",
+                    "zone234": "Vùng 2, 3 và 4",
+                    "zone3": "Vùng 3",
+                    "zone4": "Vùng 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Bộ kích hoạt 2",
+                "state": {
+                    "main": "Chính",
+                    "source": "Nguồn",
+                    "zone2": "Vùng 2",
+                    "zone234": "Vùng 2, 3 và 4",
+                    "zone3": "Vùng 3",
+                    "zone4": "Vùng 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Bộ kích hoạt 3",
+                "state": {
+                    "main": "Chính",
+                    "source": "Nguồn",
+                    "zone2": "Vùng 2",
+                    "zone234": "Vùng 2, 3 và 4",
+                    "zone3": "Vùng 3",
+                    "zone4": "Vùng 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Màn hình VFD chính",
+                "state": {
+                    "on": "Bật",
+                    "temp": "Tạm thời"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Dòng VFD 1",
+                "state": {
+                    "audiocodec": "Codec âm thanh",
+                    "audiosourceformat": "Định dạng nguồn âm thanh",
+                    "listeningmode": "Chế độ nghe",
+                    "mainsource": "Nguồn chính",
+                    "off": "Tắt",
+                    "volume": "Âm lượng",
+                    "zone2source": "Nguồn vùng 2",
+                    "zone3source": "Nguồn vùng 3",
+                    "zone4source": "Nguồn vùng 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Dòng VFD 2",
+                "state": {
+                    "audiocodec": "Codec âm thanh",
+                    "audiosourceformat": "Định dạng nguồn âm thanh",
+                    "listeningmode": "Chế độ nghe",
+                    "mainsource": "Nguồn chính",
+                    "off": "Tắt",
+                    "volume": "Âm lượng",
+                    "zone2source": "Nguồn vùng 2",
+                    "zone3source": "Nguồn vùng 3",
+                    "zone4source": "Nguồn vùng 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Chế độ tỷ lệ khung hình video",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Kéo giãn",
+                    "zoom": "Thu phóng"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Tỷ lệ khung hình video",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Chế độ video",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Tốc độ khung hình video",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Độ phân giải video",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Chế độ hiển thị âm lượng",
+                "state": {
+                    "decibel": "Decibel",
+                    "percent": "Phần trăm"
+                }
+            },
+            "source_volume_control": {
+                "name": "Điều khiển âm lượng nguồn {source}",
+                "state": {
+                    "fixed": "Cố định",
+                    "variable": "Thay đổi"
+                }
+            },
+            "tuner_band": {
+                "name": "Băng tần bộ thu",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Phiên bản DSP"
+            },
+            "fpga_version": {
+                "name": "Phiên bản FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Kênh âm thanh"
+            },
+            "main_audio_codec": {
+                "name": "Codec âm thanh"
+            },
+            "main_audio_rate": {
+                "name": "Tốc độ lấy mẫu âm thanh"
+            },
+            "main_bt_codec": {
+                "name": "Codec Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Thiết bị Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Thiết bị nhận Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Trạng thái Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Phiên bản Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Chế độ hoạt động Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Nhiệt độ bộ khuếch đại trái"
+            },
+            "main_temp_amp_right": {
+                "name": "Nhiệt độ bộ khuếch đại phải"
+            },
+            "main_video_bits": {
+                "name": "Độ sâu màu video"
+            },
+            "main_video_color": {
+                "name": "Định dạng màu video"
+            },
+            "main_video_resolution": {
+                "name": "Độ phân giải video"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Dịch vụ DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Tên FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Văn bản FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Tên kênh XM"
+            },
+            "tuner_xm_name": {
+                "name": "Tên XM"
+            },
+            "tuner_xm_title": {
+                "name": "Tiêu đề XM"
+            },
+            "uart_version": {
+                "name": "Phiên bản UART"
+            },
+            "ui_ip": {
+                "name": "Địa chỉ IP"
+            },
+            "ui_lcd_version": {
+                "name": "Phiên bản LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "Địa chỉ MAC Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "Địa chỉ MAC Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Phiên bản giao diện"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Tự động phát hiện"
+            },
+            "main_auto_standby": {
+                "name": "Tự động chờ"
+            },
+            "main_cec_audio": {
+                "name": "Âm thanh hệ thống HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Điều khiển nguồn HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Chuyển đổi đầu vào HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Chờ có điều khiển"
+            },
+            "main_dimmer": {
+                "name": "Bộ điều chỉnh độ sáng VFD trước"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Tăng cường âm trầm"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo sau"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo trung tâm"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo trước"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo vòm"
+            },
+            "main_lcd_display": {
+                "name": "Màn hình LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Hiển thị nhiệt độ OSD"
+            },
+            "main_speaker": {
+                "name": "Đầu ra loa"
+            },
+            "main_speaker_a": {
+                "name": "Loa A"
+            },
+            "main_speaker_b": {
+                "name": "Loa B"
+            },
+            "main_speaker_sub": {
+                "name": "Loa siêu trầm"
+            },
+            "main_tape1": {
+                "name": "Băng 1"
+            },
+            "main_tone_defeat": {
+                "name": "Bỏ qua điều chỉnh âm sắc"
+            },
+            "source_analog_bypass": {
+                "name": "Bỏ qua analog nguồn {source}"
+            },
+            "source_auto_sense": {
+                "name": "Tự động phát hiện nguồn {source}"
+            },
+            "source_enabled": {
+                "name": "Đã bật nguồn {source}"
+            },
+            "tuner_fm_mute": {
+                "name": "Tắt tiếng FM bộ thu"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Tên Bluetooth"
+            },
+            "source10_name": {
+                "name": "Tên nguồn 10"
+            },
+            "source1_name": {
+                "name": "Tên nguồn 1"
+            },
+            "source2_name": {
+                "name": "Tên nguồn 2"
+            },
+            "source3_name": {
+                "name": "Tên nguồn 3"
+            },
+            "source4_name": {
+                "name": "Tên nguồn 4"
+            },
+            "source5_name": {
+                "name": "Tên nguồn 5"
+            },
+            "source6_name": {
+                "name": "Tên nguồn 6"
+            },
+            "source7_name": {
+                "name": "Tên nguồn 7"
+            },
+            "source8_name": {
+                "name": "Tên nguồn 8"
+            },
+            "source9_name": {
+                "name": "Tên nguồn 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Giao thức nhị phân mà một số thiết bị NAD, như dòng D, sử dụng trên cổng TCP 50001 hiện không được hỗ trợ."
+        },
+        "cannot_connect": {
+            "message": "Không thể kết nối với thiết bị NAD tại {url}."
+        },
+        "command_failed": {
+            "message": "Gửi lệnh thất bại: {error}"
+        },
+        "communication_error": {
+            "message": "Lỗi khi giao tiếp với NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Không tìm thấy thiết bị {device_id}."
+        },
+        "downgrade_not_supported": {
+            "message": "Cấu hình này được tạo bởi phiên bản mới hơn của tích hợp NAD và không thể được sử dụng bởi phiên bản này."
+        },
+        "invalid_command": {
+            "message": "Lệnh không hợp lệ: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} không hỗ trợ gửi mã IR với {setting}."
+        },
+        "not_same_device": {
+            "message": "Thiết bị bạn đã kết nối không phải là thiết bị NAD đã được cấu hình trước đó."
+        },
+        "timeout_error": {
+            "message": "Hết thời gian giao tiếp với NAD {name}."
+        },
+        "unknown_error": {
+            "message": "Lỗi không xác định: {error}"
+        },
+        "unknown_source": {
+            "message": "Nguồn không xác định {source}."
+        },
+        "unreachable": {
+            "message": "Không thể truy cập NAD {name}."
+        },
+        "volume_range_unknown": {
+            "message": "Không xác định được phạm vi âm lượng của thiết bị, không thể đặt âm lượng."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Thiết bị NAD {title} được cấu hình bằng phiên bản cũ hơn của tích hợp tùy chỉnh này sử dụng giao thức TCP nhị phân (ví dụ: D 7050). Tích hợp tùy chỉnh này không hỗ trợ giao thức đó, vì vậy thiết bị không khả dụng.\n\nHãy xóa thiết bị này khỏi tích hợp NAD. Để sử dụng thiết bị với tích hợp NAD tích hợp sẵn, hãy gỡ cài đặt tích hợp tùy chỉnh này và cấu hình thiết bị bằng YAML.",
+            "title": "{title} sử dụng giao thức không được hỗ trợ"
+        },
+        "deprecated_yaml": {
+            "description": "Tích hợp tùy chỉnh này không hỗ trợ cấu hình NAD bằng YAML.\n\nCấu hình YAML hiện có của bạn đã được tự động nhập vào giao diện người dùng.\n\nHãy xóa cấu hình `nad` khỏi tệp configuration.yaml và khởi động lại Home Assistant để khắc phục sự cố này.",
+            "title": "Cấu hình YAML của NAD không được hỗ trợ"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Tích hợp tùy chỉnh này không hỗ trợ cấu hình NAD bằng YAML. Khi nhập cấu hình YAML của bạn, không thể truy cập thiết bị tại {url}.\n\nHãy đảm bảo thiết bị có thể truy cập được và khởi động lại Home Assistant để thử lại, hoặc xóa cấu hình `nad` khỏi configuration.yaml và thiết lập tích hợp qua giao diện người dùng.",
+            "title": "Cấu hình YAML của NAD không được hỗ trợ"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Cấu hình YAML của NAD đang sử dụng `type: TCP`, loại không được tích hợp tùy chỉnh này hỗ trợ. Tích hợp tùy chỉnh này thay thế tích hợp NAD tích hợp sẵn, vì vậy thiết bị này không còn khả dụng.\n\nHãy gỡ cài đặt tích hợp tùy chỉnh NAD và khởi động lại Home Assistant để sử dụng lại tích hợp tích hợp sẵn.",
+            "title": "Giao thức TCP của NAD không được hỗ trợ"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Kênh 0 (mã khách hàng 0x877C)",
+                "1": "Kênh 1 (mã khách hàng 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Gửi lệnh tới thiết bị NAD và trả về phản hồi của nó.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Thiết bị NAD để gửi lệnh tới.",
+                    "name": "Thiết bị"
+                },
+                "operator": {
+                    "description": "? để truy vấn, = để đặt, + để tăng, - để giảm.",
+                    "name": "Toán tử"
+                },
+                "setting": {
+                    "description": "Cài đặt, ví dụ Main.Volume.",
+                    "name": "Cài đặt"
+                },
+                "value": {
+                    "description": "Giá trị, chỉ dùng với toán tử =.",
+                    "name": "Giá trị"
+                }
+            },
+            "name": "Gửi lệnh"
+        },
+        "send_ir": {
+            "description": "Gửi mã IR tới thiết bị NAD hoặc vùng qua kết nối nối tiếp hoặc mạng.",
+            "fields": {
+                "channel": {
+                    "description": "Kênh IR để gửi mã. Để trống để gửi mã mà không chọn kênh.",
+                    "name": "Kênh"
+                },
+                "code": {
+                    "description": "Mã IR cần gửi, dạng thập phân.",
+                    "name": "Mã"
+                },
+                "device_id": {
+                    "description": "Thiết bị NAD hoặc vùng để gửi mã IR tới.",
+                    "name": "Thiết bị"
+                }
+            },
+            "name": "Gửi mã IR"
+        }
+    }
+}

@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Цей пристрій вже налаштовано",
+            "cannot_connect": "Не вдалося під'єднатися"
+        },
+        "error": {
+            "cannot_connect": "Не вдалося під'єднатися",
+            "not_same_device": "Пристрій, до якого ви підключилися, не є тим самим пристроєм NAD, який було налаштовано раніше.",
+            "unknown": "Неочікувана помилка"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Бажаєте налаштувати {name}?\n\nЯ вклав багато часу та зусиль у розробку й підтримку цієї інтеграції. Якщо вона вам корисна, будь ласка, підтримайте її подальший розвиток, [ставши моїм спонсором на GitHub]({github_sponsors_url}) або [пригостивши мене кавою ☕️]({buymeacoffee_url}).\n\nЯ дуже ціную вашу підтримку — вона допомагає мені зберігати мотивацію продовжувати розробку й підтримку цієї інтеграції!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Послідовний порт"
+                },
+                "data_description": {
+                    "serial_port": "Послідовний порт, до якого підключено пристрій NAD, або URL для підключення telnet чи мосту послідовний порт — мережа (наприклад, socket://192.0.2.1:23)."
+                },
+                "description": "Я вклав багато часу та зусиль у розробку й підтримку цієї інтеграції. Якщо вона вам корисна, будь ласка, підтримайте її подальший розвиток, [ставши моїм спонсором на GitHub]({github_sponsors_url}) або [пригостивши мене кавою ☕️]({buymeacoffee_url}).\n\nЯ дуже ціную вашу підтримку — вона допомагає мені зберігати мотивацію продовжувати розробку й підтримку цієї інтеграції!",
+                "title": "Переналаштувати {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Послідовний порт"
+                },
+                "data_description": {
+                    "serial_port": "Послідовний порт, до якого підключено пристрій NAD, або URL для підключення telnet чи мосту послідовний порт — мережа (наприклад, socket://192.0.2.1:23)."
+                },
+                "description": "Я вклав багато часу та зусиль у розробку й підтримку цієї інтеграції. Якщо вона вам корисна, будь ласка, підтримайте її подальший розвиток, [ставши моїм спонсором на GitHub]({github_sponsors_url}) або [пригостивши мене кавою ☕️]({buymeacoffee_url}).\n\nЯ дуже ціную вашу підтримку — вона допомагає мені зберігати мотивацію продовжувати розробку й підтримку цієї інтеграції!",
+                "title": "Підключення до пристрою NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Перегрів підсилювача"
+            },
+            "main_audio_lock": {
+                "name": "Синхронізація аудіо"
+            },
+            "main_error_amp": {
+                "name": "Помилка підсилювача"
+            },
+            "main_error_misc_left": {
+                "name": "Помилка лівого каналу"
+            },
+            "main_error_misc_right": {
+                "name": "Помилка правого каналу"
+            },
+            "main_error_overload_left": {
+                "name": "Перевантаження лівого каналу"
+            },
+            "main_error_overload_right": {
+                "name": "Перевантаження правого каналу"
+            },
+            "main_error_temp_left": {
+                "name": "Температура лівого каналу"
+            },
+            "main_error_temp_right": {
+                "name": "Температура правого каналу"
+            },
+            "main_error_voltage": {
+                "name": "Помилка напруги"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Збій визначення мережевої напруги"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Захист лівого підсилювача"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Захист правого підсилювача"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Збій блока живлення"
+            },
+            "main_headphone": {
+                "name": "Навушники"
+            },
+            "main_video_hdr": {
+                "name": "HDR відео"
+            },
+            "main_video_lock": {
+                "name": "Синхронізація відео"
+            },
+            "ui_upgrade_available": {
+                "name": "Доступне оновлення мікропрограми"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Зміщення Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Низькі частоти"
+            },
+            "main_brightness": {
+                "name": "Яскравість дисплея"
+            },
+            "main_center_dialog": {
+                "name": "Центральний діалог"
+            },
+            "main_crossover": {
+                "name": "Частота розділу сабвуфера"
+            },
+            "main_dirac": {
+                "name": "Фільтр Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Відстань задній лівий"
+            },
+            "main_distance_back_right": {
+                "name": "Відстань задній правий"
+            },
+            "main_distance_center": {
+                "name": "Відстань центральний"
+            },
+            "main_distance_left": {
+                "name": "Відстань лівий"
+            },
+            "main_distance_right": {
+                "name": "Відстань правий"
+            },
+            "main_distance_sub": {
+                "name": "Відстань сабвуфер"
+            },
+            "main_distance_surround_left": {
+                "name": "Відстань об'ємний лівий"
+            },
+            "main_distance_surround_right": {
+                "name": "Відстань об'ємний правий"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Керування динамічним діапазоном Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Керування динамічним діапазоном DTS"
+            },
+            "main_ir_channel": {
+                "name": "ІЧ-канал"
+            },
+            "main_level_back_left": {
+                "name": "Рівень гучномовця задній лівий"
+            },
+            "main_level_back_right": {
+                "name": "Рівень гучномовця задній правий"
+            },
+            "main_level_center": {
+                "name": "Рівень гучномовця центральний"
+            },
+            "main_level_left": {
+                "name": "Рівень гучномовця лівий"
+            },
+            "main_level_right": {
+                "name": "Рівень гучномовця правий"
+            },
+            "main_level_sub": {
+                "name": "Рівень сабвуфера"
+            },
+            "main_level_surround_left": {
+                "name": "Рівень гучномовця об'ємний лівий"
+            },
+            "main_level_surround_right": {
+                "name": "Рівень гучномовця об'ємний правий"
+            },
+            "main_lip_sync_delay": {
+                "name": "Затримка синхронізації губ"
+            },
+            "main_sleep": {
+                "name": "Таймер сну"
+            },
+            "main_speaker_back_config1": {
+                "name": "Кількість задніх гучномовців"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Частота розділу задніх гучномовців"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Частота розділу центрального гучномовця"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Частота розділу фронтальних гучномовців"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Частота розділу об'ємних гучномовців"
+            },
+            "main_subwoofer": {
+                "name": "Кількість сабвуферів"
+            },
+            "main_treble": {
+                "name": "Високі частоти"
+            },
+            "main_trigger1_delay": {
+                "name": "Затримка тригера 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Затримка тригера 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Затримка тригера 3"
+            },
+            "main_trim_center": {
+                "name": "Підстроювання рівня центрального"
+            },
+            "main_trim_sub": {
+                "name": "Підстроювання рівня сабвуфера"
+            },
+            "main_trim_surround": {
+                "name": "Підстроювання рівня об'ємних"
+            },
+            "main_vfd_temp_line": {
+                "name": "Рядок температури VFD"
+            },
+            "main_video_brightness": {
+                "name": "Яскравість відео"
+            },
+            "main_video_contrast": {
+                "name": "Контрастність відео"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Рівень покращення контурів відео"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Поріг покращення контурів відео"
+            },
+            "main_video_noise_reduction": {
+                "name": "Шумозаглушення відео"
+            },
+            "source_analog_gain": {
+                "name": "Аналогове підсилення джерела {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Фіксована гучність джерела {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Частота AM тюнера"
+            },
+            "tuner_fm_frequency": {
+                "name": "Частота FM тюнера"
+            },
+            "tuner_preset": {
+                "name": "Попереднє налаштування тюнера"
+            },
+            "tuner_xm_channel": {
+                "name": "Канал XM тюнера"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Вхід тригера",
+                "state": {
+                    "all": "Все",
+                    "main": "Основна",
+                    "zone2": "Зона 2",
+                    "zone3": "Зона 3",
+                    "zone4": "Зона 4"
+                }
+            },
+            "main_balance": {
+                "name": "Баланс",
+                "state": {
+                    "0": "Центр",
+                    "1_0l": "Ліворуч −1 дБ",
+                    "1_0r": "Праворуч −1 дБ",
+                    "1l": "Ліворуч −1 дБ",
+                    "1r": "Праворуч −1 дБ",
+                    "2_0l": "Ліворуч −2 дБ",
+                    "2_0r": "Праворуч −2 дБ",
+                    "2l": "Ліворуч −2 дБ",
+                    "2r": "Праворуч −2 дБ",
+                    "3_0l": "Ліворуч −3 дБ",
+                    "3_0r": "Праворуч −3 дБ",
+                    "3l": "Ліворуч −3 дБ",
+                    "3r": "Праворуч −3 дБ",
+                    "4_0l": "Ліворуч −4 дБ",
+                    "4_0r": "Праворуч −4 дБ",
+                    "4l": "Ліворуч −4 дБ",
+                    "4r": "Праворуч −4 дБ",
+                    "5_0l": "Ліворуч −5 дБ",
+                    "5_0r": "Праворуч −5 дБ",
+                    "5l": "Ліворуч −5 дБ",
+                    "5r": "Праворуч −5 дБ",
+                    "6_0l": "Ліворуч −6 дБ",
+                    "6_0r": "Праворуч −6 дБ",
+                    "6l": "Ліворуч −6 дБ",
+                    "6r": "Праворуч −6 дБ",
+                    "7_0l": "Ліворуч −7 дБ",
+                    "7_0r": "Праворуч −7 дБ",
+                    "7l": "Ліворуч −7 дБ",
+                    "7r": "Праворуч −7 дБ"
+                }
+            },
+            "main_display": {
+                "name": "Дисплей",
+                "state": {
+                    "on": "Завжди увімкнено",
+                    "temp": "Тимчасово"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Режим прослуховування аналогового сигналу",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Режим прослуховування Dolby стерео",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Режим прослуховування Dolby об'ємний",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Режим прослуховування DTS стерео",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Режим прослуховування DTS об'ємний",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Режим прослуховування PCM стерео",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Режим прослуховування PCM об'ємний",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Розмір задніх гучномовців",
+                "state": {
+                    "large": "Великий",
+                    "off": "Вимкнено",
+                    "small": "Малий"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Розмір центрального гучномовця",
+                "state": {
+                    "large": "Великий",
+                    "off": "Вимкнено",
+                    "small": "Малий"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Розмір фронтальних гучномовців",
+                "state": {
+                    "large": "Великий",
+                    "off": "Вимкнено",
+                    "small": "Малий"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Розмір об'ємних гучномовців",
+                "state": {
+                    "large": "Великий",
+                    "off": "Вимкнено",
+                    "small": "Малий"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Тригер 1",
+                "state": {
+                    "main": "Основна",
+                    "source": "Джерело",
+                    "zone2": "Зона 2",
+                    "zone234": "Зони 2, 3 і 4",
+                    "zone3": "Зона 3",
+                    "zone4": "Зона 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Тригер 2",
+                "state": {
+                    "main": "Основна",
+                    "source": "Джерело",
+                    "zone2": "Зона 2",
+                    "zone234": "Зони 2, 3 і 4",
+                    "zone3": "Зона 3",
+                    "zone4": "Зона 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Тригер 3",
+                "state": {
+                    "main": "Основна",
+                    "source": "Джерело",
+                    "zone2": "Зона 2",
+                    "zone234": "Зони 2, 3 і 4",
+                    "zone3": "Зона 3",
+                    "zone4": "Зона 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Основний дисплей VFD",
+                "state": {
+                    "on": "Увімкнено",
+                    "temp": "Тимчасово"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Рядок VFD 1",
+                "state": {
+                    "audiocodec": "Аудіокодек",
+                    "audiosourceformat": "Формат аудіоджерела",
+                    "listeningmode": "Режим прослуховування",
+                    "mainsource": "Основне джерело",
+                    "off": "Вимкнено",
+                    "volume": "Обсяг",
+                    "zone2source": "Джерело зони 2",
+                    "zone3source": "Джерело зони 3",
+                    "zone4source": "Джерело зони 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Рядок VFD 2",
+                "state": {
+                    "audiocodec": "Аудіокодек",
+                    "audiosourceformat": "Формат аудіоджерела",
+                    "listeningmode": "Режим прослуховування",
+                    "mainsource": "Основне джерело",
+                    "off": "Вимкнено",
+                    "volume": "Обсяг",
+                    "zone2source": "Джерело зони 2",
+                    "zone3source": "Джерело зони 3",
+                    "zone4source": "Джерело зони 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Режим співвідношення сторін відео",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Розтягнути",
+                    "zoom": "Масштаб"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Співвідношення сторін відео",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Режим відео",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Частота кадрів відео",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Роздільна здатність відео",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Режим відображення гучності",
+                "state": {
+                    "decibel": "Децибел",
+                    "percent": "Відсоток"
+                }
+            },
+            "source_volume_control": {
+                "name": "Керування гучністю джерела {source}",
+                "state": {
+                    "fixed": "Фіксована",
+                    "variable": "Змінна"
+                }
+            },
+            "tuner_band": {
+                "name": "Діапазон тюнера",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Версія DSP"
+            },
+            "fpga_version": {
+                "name": "Версія FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Аудіоканали"
+            },
+            "main_audio_codec": {
+                "name": "Аудіокодек"
+            },
+            "main_audio_rate": {
+                "name": "Частота дискретизації аудіо"
+            },
+            "main_bt_codec": {
+                "name": "Кодек Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Пристрій Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Пристрій-приймач Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Стан Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Версія Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Режим роботи Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Температура лівого підсилювача"
+            },
+            "main_temp_amp_right": {
+                "name": "Температура правого підсилювача"
+            },
+            "main_video_bits": {
+                "name": "Глибина кольору відео"
+            },
+            "main_video_color": {
+                "name": "Формат кольору відео"
+            },
+            "main_video_resolution": {
+                "name": "Роздільна здатність відео"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Служба DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Назва FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Текст FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Назва каналу XM"
+            },
+            "tuner_xm_name": {
+                "name": "Назва XM"
+            },
+            "tuner_xm_title": {
+                "name": "Заголовок XM"
+            },
+            "uart_version": {
+                "name": "Версія UART"
+            },
+            "ui_ip": {
+                "name": "IP-адреса"
+            },
+            "ui_lcd_version": {
+                "name": "Версія LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "MAC-адреса Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "MAC-адреса Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Версія інтерфейсу"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Автовизначення"
+            },
+            "main_auto_standby": {
+                "name": "Автоматичний режим очікування"
+            },
+            "main_cec_audio": {
+                "name": "Системний звук HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Керування живленням HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Перемикання входів HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Керований режим очікування"
+            },
+            "main_dimmer": {
+                "name": "Димер переднього VFD"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Посилення низьких частот"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo задні"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo центральний"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo фронтальні"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo об'ємні"
+            },
+            "main_lcd_display": {
+                "name": "Дисплей LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Відображення температури OSD"
+            },
+            "main_speaker": {
+                "name": "Вихід на гучномовці"
+            },
+            "main_speaker_a": {
+                "name": "Гучномовці A"
+            },
+            "main_speaker_b": {
+                "name": "Гучномовці B"
+            },
+            "main_speaker_sub": {
+                "name": "Сабвуфер"
+            },
+            "main_tape1": {
+                "name": "Касета 1"
+            },
+            "main_tone_defeat": {
+                "name": "Обхід регулювання тембру"
+            },
+            "source_analog_bypass": {
+                "name": "Аналоговий обхід джерела {source}"
+            },
+            "source_auto_sense": {
+                "name": "Автовизначення джерела {source}"
+            },
+            "source_enabled": {
+                "name": "Джерело {source} увімкнено"
+            },
+            "tuner_fm_mute": {
+                "name": "Вимкнення звуку FM тюнера"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Ім'я Bluetooth"
+            },
+            "source10_name": {
+                "name": "Назва джерела 10"
+            },
+            "source1_name": {
+                "name": "Назва джерела 1"
+            },
+            "source2_name": {
+                "name": "Назва джерела 2"
+            },
+            "source3_name": {
+                "name": "Назва джерела 3"
+            },
+            "source4_name": {
+                "name": "Назва джерела 4"
+            },
+            "source5_name": {
+                "name": "Назва джерела 5"
+            },
+            "source6_name": {
+                "name": "Назва джерела 6"
+            },
+            "source7_name": {
+                "name": "Назва джерела 7"
+            },
+            "source8_name": {
+                "name": "Назва джерела 8"
+            },
+            "source9_name": {
+                "name": "Назва джерела 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Двійковий протокол, який деякі пристрої NAD, наприклад серія D, використовують на TCP-порту 50001, наразі не підтримується."
+        },
+        "cannot_connect": {
+            "message": "Не вдається підключитися до пристрою NAD за адресою {url}."
+        },
+        "command_failed": {
+            "message": "Не вдалося надіслати команду: {error}"
+        },
+        "communication_error": {
+            "message": "Помилка зв'язку з NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Пристрій {device_id} не знайдено."
+        },
+        "downgrade_not_supported": {
+            "message": "Цю конфігурацію створено новішою версією інтеграції NAD, і ця версія не може її використовувати."
+        },
+        "invalid_command": {
+            "message": "Неприпустима команда: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} не підтримує надсилання ІЧ-кодів за допомогою {setting}."
+        },
+        "not_same_device": {
+            "message": "Пристрій, до якого ви підключилися, не є тим самим пристроєм NAD, який було налаштовано раніше."
+        },
+        "timeout_error": {
+            "message": "Час очікування зв'язку з NAD {name} вичерпано."
+        },
+        "unknown_error": {
+            "message": "Невідома помилка: {error}"
+        },
+        "unknown_source": {
+            "message": "Невідоме джерело {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} недоступний."
+        },
+        "volume_range_unknown": {
+            "message": "Діапазон гучності пристрою невідомий, гучність не можна встановити."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Пристрій NAD {title} було налаштовано ранішою версією цієї користувацької інтеграції з використанням двійкового протоколу TCP (наприклад, D 7050). Цей протокол не підтримується цією користувацькою інтеграцією, тому пристрій недоступний.\n\nВидаліть цей пристрій з інтеграції NAD. Щоб використовувати пристрій із вбудованою інтеграцією NAD, видаліть цю користувацьку інтеграцію та налаштуйте пристрій у YAML.",
+            "title": "{title} використовує непідтримуваний протокол"
+        },
+        "deprecated_yaml": {
+            "description": "Налаштування NAD через YAML не підтримується цією користувацькою інтеграцією.\n\nВашу наявну конфігурацію YAML автоматично імпортовано в інтерфейс.\n\nВидаліть конфігурацію `nad` з файлу configuration.yaml і перезапустіть Home Assistant, щоб усунути цю проблему.",
+            "title": "Конфігурація NAD у YAML не підтримується"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Налаштування NAD через YAML не підтримується цією користувацькою інтеграцією. Під час імпорту вашої конфігурації YAML пристрій за адресою {url} був недоступний.\n\nПереконайтеся, що пристрій доступний, і перезапустіть Home Assistant, щоб повторити спробу, або видаліть конфігурацію `nad` з configuration.yaml і налаштуйте інтеграцію через інтерфейс.",
+            "title": "Конфігурація NAD у YAML не підтримується"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Ваша конфігурація NAD у YAML використовує `type: TCP`, який не підтримується цією користувацькою інтеграцією. Ця користувацька інтеграція замінює вбудовану інтеграцію NAD, тому цей пристрій більше недоступний.\n\nВидаліть користувацьку інтеграцію NAD і перезапустіть Home Assistant, щоб знову використовувати вбудовану інтеграцію.",
+            "title": "Протокол NAD TCP не підтримується"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Канал 0 (код клієнта 0x877C)",
+                "1": "Канал 1 (код клієнта 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Надсилає команду пристрою NAD і повертає його відповідь.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Пристрій NAD, якому надсилається команда.",
+                    "name": "Пристрій"
+                },
+                "operator": {
+                    "description": "? для запиту, = для встановлення, + для збільшення, - для зменшення.",
+                    "name": "Оператор"
+                },
+                "setting": {
+                    "description": "Параметр, наприклад Main.Volume.",
+                    "name": "Налаштування"
+                },
+                "value": {
+                    "description": "Значення, використовується лише з оператором =.",
+                    "name": "Значення"
+                }
+            },
+            "name": "Надіслати команду"
+        },
+        "send_ir": {
+            "description": "Надсилає ІЧ-код пристрою NAD або зоні через послідовне чи мережеве підключення.",
+            "fields": {
+                "channel": {
+                    "description": "ІЧ-канал для надсилання коду. Залиште порожнім, щоб надіслати код без вибору каналу.",
+                    "name": "Канал"
+                },
+                "code": {
+                    "description": "ІЧ-код для надсилання, у десятковому вигляді.",
+                    "name": "Код"
+                },
+                "device_id": {
+                    "description": "Пристрій NAD або зона, якій надсилається ІЧ-код.",
+                    "name": "Пристрій"
+                }
+            },
+            "name": "Надіслати ІЧ-код"
+        }
+    }
+}

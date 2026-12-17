@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "기기가 이미 구성되었습니다",
+            "cannot_connect": "연결하지 못했습니다"
+        },
+        "error": {
+            "cannot_connect": "연결하지 못했습니다",
+            "not_same_device": "연결한 기기가 이전에 구성된 NAD 기기와 다릅니다.",
+            "unknown": "예상치 못한 오류가 발생했습니다"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "{name}을(를) 설정하시겠습니까?\n\n이 통합구성요소를 개발하고 유지 관리하는 데 많은 시간과 노력을 들였습니다. 유용하다고 생각되시면 [GitHub에서 후원하기]({github_sponsors_url}) 또는 [커피 한 잔 사주기 ☕️]({buymeacoffee_url})로 지속적인 개발을 지원해 주세요.\n\n여러분의 지원에 깊이 감사드리며, 이 통합구성요소를 계속 개발하고 유지 관리하는 데 큰 힘이 됩니다!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "직렬 포트"
+                },
+                "data_description": {
+                    "serial_port": "NAD 기기가 연결된 시리얼 포트 또는 텔넷 연결이나 시리얼-네트워크 브리지의 URL (예: socket://192.0.2.1:23)."
+                },
+                "description": "이 통합구성요소를 개발하고 유지 관리하는 데 많은 시간과 노력을 들였습니다. 유용하다고 생각되시면 [GitHub에서 후원하기]({github_sponsors_url}) 또는 [커피 한 잔 사주기 ☕️]({buymeacoffee_url})로 지속적인 개발을 지원해 주세요.\n\n여러분의 지원에 깊이 감사드리며, 이 통합구성요소를 계속 개발하고 유지 관리하는 데 큰 힘이 됩니다!",
+                "title": "{title} 재구성"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "직렬 포트"
+                },
+                "data_description": {
+                    "serial_port": "NAD 기기가 연결된 시리얼 포트 또는 텔넷 연결이나 시리얼-네트워크 브리지의 URL (예: socket://192.0.2.1:23)."
+                },
+                "description": "이 통합구성요소를 개발하고 유지 관리하는 데 많은 시간과 노력을 들였습니다. 유용하다고 생각되시면 [GitHub에서 후원하기]({github_sponsors_url}) 또는 [커피 한 잔 사주기 ☕️]({buymeacoffee_url})로 지속적인 개발을 지원해 주세요.\n\n여러분의 지원에 깊이 감사드리며, 이 통합구성요소를 계속 개발하고 유지 관리하는 데 큰 힘이 됩니다!",
+                "title": "NAD 기기에 연결"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "앰프 과열"
+            },
+            "main_audio_lock": {
+                "name": "오디오 잠금"
+            },
+            "main_error_amp": {
+                "name": "앰프 오류"
+            },
+            "main_error_misc_left": {
+                "name": "왼쪽 채널 오류"
+            },
+            "main_error_misc_right": {
+                "name": "오른쪽 채널 오류"
+            },
+            "main_error_overload_left": {
+                "name": "왼쪽 채널 과부하"
+            },
+            "main_error_overload_right": {
+                "name": "오른쪽 채널 과부하"
+            },
+            "main_error_temp_left": {
+                "name": "왼쪽 채널 온도"
+            },
+            "main_error_temp_right": {
+                "name": "오른쪽 채널 온도"
+            },
+            "main_error_voltage": {
+                "name": "전압 오류"
+            },
+            "main_fatal_ac_detect": {
+                "name": "AC 감지 실패"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "왼쪽 앰프 보호"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "오른쪽 앰프 보호"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "전원 공급 장치 고장"
+            },
+            "main_headphone": {
+                "name": "헤드폰"
+            },
+            "main_video_hdr": {
+                "name": "비디오 HDR"
+            },
+            "main_video_lock": {
+                "name": "비디오 잠금"
+            },
+            "ui_upgrade_available": {
+                "name": "펌웨어 업그레이드 사용 가능"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ 오프셋"
+            },
+            "main_bass": {
+                "name": "저음"
+            },
+            "main_brightness": {
+                "name": "화면 밝기"
+            },
+            "main_center_dialog": {
+                "name": "센터 대화"
+            },
+            "main_crossover": {
+                "name": "서브우퍼 크로스오버"
+            },
+            "main_dirac": {
+                "name": "Dirac 필터"
+            },
+            "main_distance_back_left": {
+                "name": "거리 후면 왼쪽"
+            },
+            "main_distance_back_right": {
+                "name": "거리 후면 오른쪽"
+            },
+            "main_distance_center": {
+                "name": "거리 센터"
+            },
+            "main_distance_left": {
+                "name": "거리 왼쪽"
+            },
+            "main_distance_right": {
+                "name": "거리 오른쪽"
+            },
+            "main_distance_sub": {
+                "name": "거리 서브우퍼"
+            },
+            "main_distance_surround_left": {
+                "name": "거리 서라운드 왼쪽"
+            },
+            "main_distance_surround_right": {
+                "name": "거리 서라운드 오른쪽"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby 다이내믹 레인지 제어"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS 다이내믹 레인지 제어"
+            },
+            "main_ir_channel": {
+                "name": "IR 채널"
+            },
+            "main_level_back_left": {
+                "name": "스피커 레벨 후면 왼쪽"
+            },
+            "main_level_back_right": {
+                "name": "스피커 레벨 후면 오른쪽"
+            },
+            "main_level_center": {
+                "name": "스피커 레벨 센터"
+            },
+            "main_level_left": {
+                "name": "스피커 레벨 왼쪽"
+            },
+            "main_level_right": {
+                "name": "스피커 레벨 오른쪽"
+            },
+            "main_level_sub": {
+                "name": "스피커 레벨 서브우퍼"
+            },
+            "main_level_surround_left": {
+                "name": "스피커 레벨 서라운드 왼쪽"
+            },
+            "main_level_surround_right": {
+                "name": "스피커 레벨 서라운드 오른쪽"
+            },
+            "main_lip_sync_delay": {
+                "name": "립싱크 지연"
+            },
+            "main_sleep": {
+                "name": "취침 타이머"
+            },
+            "main_speaker_back_config1": {
+                "name": "후면 스피커 수"
+            },
+            "main_speaker_back_frequency": {
+                "name": "후면 스피커 크로스오버"
+            },
+            "main_speaker_center_frequency": {
+                "name": "센터 스피커 크로스오버"
+            },
+            "main_speaker_front_frequency": {
+                "name": "전면 스피커 크로스오버"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "서라운드 스피커 크로스오버"
+            },
+            "main_subwoofer": {
+                "name": "서브우퍼 수"
+            },
+            "main_treble": {
+                "name": "고음"
+            },
+            "main_trigger1_delay": {
+                "name": "트리거 1 지연"
+            },
+            "main_trigger2_delay": {
+                "name": "트리거 2 지연"
+            },
+            "main_trigger3_delay": {
+                "name": "트리거 3 지연"
+            },
+            "main_trim_center": {
+                "name": "트림 레벨 센터"
+            },
+            "main_trim_sub": {
+                "name": "트림 레벨 서브우퍼"
+            },
+            "main_trim_surround": {
+                "name": "트림 레벨 서라운드"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD 온도 줄"
+            },
+            "main_video_brightness": {
+                "name": "비디오 밝기"
+            },
+            "main_video_contrast": {
+                "name": "비디오 대비"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "비디오 윤곽 강조 레벨"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "비디오 윤곽 강조 임계값"
+            },
+            "main_video_noise_reduction": {
+                "name": "비디오 노이즈 감소"
+            },
+            "source_analog_gain": {
+                "name": "소스 {source} 아날로그 게인"
+            },
+            "source_volume_fixed": {
+                "name": "소스 {source} 고정 볼륨"
+            },
+            "tuner_am_frequency": {
+                "name": "튜너 AM 주파수"
+            },
+            "tuner_fm_frequency": {
+                "name": "튜너 FM 주파수"
+            },
+            "tuner_preset": {
+                "name": "튜너 프리셋"
+            },
+            "tuner_xm_channel": {
+                "name": "튜너 XM 채널"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "트리거 입력",
+                "state": {
+                    "all": "모두",
+                    "main": "메인",
+                    "zone2": "2구역",
+                    "zone3": "3구역",
+                    "zone4": "존 4"
+                }
+            },
+            "main_balance": {
+                "name": "균형",
+                "state": {
+                    "0": "가운데",
+                    "1_0l": "왼쪽 −1 dB",
+                    "1_0r": "오른쪽 −1 dB",
+                    "1l": "왼쪽 −1 dB",
+                    "1r": "오른쪽 −1 dB",
+                    "2_0l": "왼쪽 −2 dB",
+                    "2_0r": "오른쪽 −2 dB",
+                    "2l": "왼쪽 −2 dB",
+                    "2r": "오른쪽 −2 dB",
+                    "3_0l": "왼쪽 −3 dB",
+                    "3_0r": "오른쪽 −3 dB",
+                    "3l": "왼쪽 −3 dB",
+                    "3r": "오른쪽 −3 dB",
+                    "4_0l": "왼쪽 −4 dB",
+                    "4_0r": "오른쪽 −4 dB",
+                    "4l": "왼쪽 −4 dB",
+                    "4r": "오른쪽 −4 dB",
+                    "5_0l": "왼쪽 −5 dB",
+                    "5_0r": "오른쪽 −5 dB",
+                    "5l": "왼쪽 −5 dB",
+                    "5r": "오른쪽 −5 dB",
+                    "6_0l": "왼쪽 −6 dB",
+                    "6_0r": "오른쪽 −6 dB",
+                    "6l": "왼쪽 −6 dB",
+                    "6r": "오른쪽 −6 dB",
+                    "7_0l": "왼쪽 −7 dB",
+                    "7_0r": "오른쪽 −7 dB",
+                    "7l": "왼쪽 −7 dB",
+                    "7r": "오른쪽 −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "표시하다",
+                "state": {
+                    "on": "항상 켜짐",
+                    "temp": "일시적"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "아날로그 신호 청취 모드",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby 스테레오 청취 모드",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby 서라운드 청취 모드",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS 스테레오 청취 모드",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS 서라운드 청취 모드",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM 스테레오 청취 모드",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM 서라운드 청취 모드",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "후면 스피커 크기",
+                "state": {
+                    "large": "크게",
+                    "off": "꺼짐",
+                    "small": "작게"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "센터 스피커 크기",
+                "state": {
+                    "large": "크게",
+                    "off": "꺼짐",
+                    "small": "작게"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "전면 스피커 크기",
+                "state": {
+                    "large": "크게",
+                    "off": "꺼짐",
+                    "small": "작게"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "서라운드 스피커 크기",
+                "state": {
+                    "large": "크게",
+                    "off": "꺼짐",
+                    "small": "작게"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "트리거 1",
+                "state": {
+                    "main": "메인",
+                    "source": "소스",
+                    "zone2": "2구역",
+                    "zone234": "존 2, 3 및 4",
+                    "zone3": "3구역",
+                    "zone4": "존 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "트리거 2",
+                "state": {
+                    "main": "메인",
+                    "source": "소스",
+                    "zone2": "2구역",
+                    "zone234": "존 2, 3 및 4",
+                    "zone3": "3구역",
+                    "zone4": "존 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "트리거 3",
+                "state": {
+                    "main": "메인",
+                    "source": "소스",
+                    "zone2": "2구역",
+                    "zone234": "존 2, 3 및 4",
+                    "zone3": "3구역",
+                    "zone4": "존 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "메인 VFD 디스플레이",
+                "state": {
+                    "on": "켜짐",
+                    "temp": "일시적"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD 1번째 줄",
+                "state": {
+                    "audiocodec": "오디오 코덱",
+                    "audiosourceformat": "오디오 소스 형식",
+                    "listeningmode": "청취 모드",
+                    "mainsource": "메인 소스",
+                    "off": "꺼짐",
+                    "volume": "음량",
+                    "zone2source": "존 2 소스",
+                    "zone3source": "존 3 소스",
+                    "zone4source": "존 4 소스"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD 2번째 줄",
+                "state": {
+                    "audiocodec": "오디오 코덱",
+                    "audiosourceformat": "오디오 소스 형식",
+                    "listeningmode": "청취 모드",
+                    "mainsource": "메인 소스",
+                    "off": "꺼짐",
+                    "volume": "음량",
+                    "zone2source": "존 2 소스",
+                    "zone3source": "존 3 소스",
+                    "zone4source": "존 4 소스"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "비디오 화면비 모드",
+                "state": {
+                    "letterbox": "레터박스",
+                    "stretch": "늘어남",
+                    "zoom": "확대"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "비디오 화면비",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "비디오 모드",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "비디오 프레임 속도",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "비디오 해상도",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "볼륨 표시 모드",
+                "state": {
+                    "decibel": "데시벨",
+                    "percent": "퍼센트"
+                }
+            },
+            "source_volume_control": {
+                "name": "소스 {source} 볼륨 제어",
+                "state": {
+                    "fixed": "고정",
+                    "variable": "변수"
+                }
+            },
+            "tuner_band": {
+                "name": "튜너 대역",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP 버전"
+            },
+            "fpga_version": {
+                "name": "FPGA 버전"
+            },
+            "main_audio_channels": {
+                "name": "오디오 채널"
+            },
+            "main_audio_codec": {
+                "name": "오디오 코덱"
+            },
+            "main_audio_rate": {
+                "name": "오디오 샘플링 속도"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth 코덱"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth 기기"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth 수신 기기"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth 상태"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth 버전"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth 작동 모드"
+            },
+            "main_temp_amp_left": {
+                "name": "왼쪽 앰프 온도"
+            },
+            "main_temp_amp_right": {
+                "name": "오른쪽 앰프 온도"
+            },
+            "main_video_bits": {
+                "name": "비디오 색심도"
+            },
+            "main_video_color": {
+                "name": "비디오 색 형식"
+            },
+            "main_video_resolution": {
+                "name": "비디오 해상도"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB 서비스"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS 이름"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS 텍스트"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM 채널 이름"
+            },
+            "tuner_xm_name": {
+                "name": "XM 이름"
+            },
+            "tuner_xm_title": {
+                "name": "XM 제목"
+            },
+            "uart_version": {
+                "name": "UART 버전"
+            },
+            "ui_ip": {
+                "name": "IP 주소"
+            },
+            "ui_lcd_version": {
+                "name": "LCD 버전"
+            },
+            "ui_mac_eth0": {
+                "name": "이더넷 MAC 주소"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC 주소"
+            },
+            "ui_version": {
+                "name": "UI 버전"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "자동 감지"
+            },
+            "main_auto_standby": {
+                "name": "자동 대기"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC 시스템 오디오"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC 전원 제어"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC 입력 전환"
+            },
+            "main_control_standby": {
+                "name": "제어 대기"
+            },
+            "main_dimmer": {
+                "name": "전면 VFD 디머"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "저음 강화"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo 후면"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo 센터"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo 전면"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo 서라운드"
+            },
+            "main_lcd_display": {
+                "name": "LCD 디스플레이"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD 온도 표시"
+            },
+            "main_speaker": {
+                "name": "스피커 출력"
+            },
+            "main_speaker_a": {
+                "name": "스피커 A"
+            },
+            "main_speaker_b": {
+                "name": "스피커 B"
+            },
+            "main_speaker_sub": {
+                "name": "서브우퍼"
+            },
+            "main_tape1": {
+                "name": "테이프 1"
+            },
+            "main_tone_defeat": {
+                "name": "톤 디피트"
+            },
+            "source_analog_bypass": {
+                "name": "소스 {source} 아날로그 바이패스"
+            },
+            "source_auto_sense": {
+                "name": "소스 {source} 자동 감지"
+            },
+            "source_enabled": {
+                "name": "소스 {source} 활성화됨"
+            },
+            "tuner_fm_mute": {
+                "name": "튜너 FM 음소거"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth 이름"
+            },
+            "source10_name": {
+                "name": "소스 10 이름"
+            },
+            "source1_name": {
+                "name": "소스 1 이름"
+            },
+            "source2_name": {
+                "name": "소스 2 이름"
+            },
+            "source3_name": {
+                "name": "소스 3 이름"
+            },
+            "source4_name": {
+                "name": "소스 4 이름"
+            },
+            "source5_name": {
+                "name": "소스 5 이름"
+            },
+            "source6_name": {
+                "name": "소스 6 이름"
+            },
+            "source7_name": {
+                "name": "소스 7 이름"
+            },
+            "source8_name": {
+                "name": "소스 8 이름"
+            },
+            "source9_name": {
+                "name": "소스 9 이름"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "D 시리즈와 같은 일부 NAD 기기가 TCP 포트 50001에서 사용하는 바이너리 프로토콜은 현재 지원되지 않습니다."
+        },
+        "cannot_connect": {
+            "message": "{url}의 NAD 기기에 연결할 수 없습니다."
+        },
+        "command_failed": {
+            "message": "명령을 보내지 못했습니다: {error}"
+        },
+        "communication_error": {
+            "message": "NAD {name}과(와) 통신하는 중 오류가 발생했습니다."
+        },
+        "device_not_found": {
+            "message": "{device_id} 기기를 찾을 수 없습니다."
+        },
+        "downgrade_not_supported": {
+            "message": "이 구성은 NAD 통합구성요소의 최신 버전에서 만들어졌으며 이 버전에서는 사용할 수 없습니다."
+        },
+        "invalid_command": {
+            "message": "잘못된 명령: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name}은(는) {setting}(으)로 IR 코드를 보내는 것을 지원하지 않습니다."
+        },
+        "not_same_device": {
+            "message": "연결한 기기가 이전에 구성된 NAD 기기와 다릅니다."
+        },
+        "timeout_error": {
+            "message": "NAD {name}과(와)의 통신 시간이 초과되었습니다."
+        },
+        "unknown_error": {
+            "message": "알 수 없는 오류: {error}"
+        },
+        "unknown_source": {
+            "message": "알 수 없는 소스 {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name}에 연결할 수 없습니다."
+        },
+        "volume_range_unknown": {
+            "message": "기기의 볼륨 범위를 알 수 없어 볼륨을 설정할 수 없습니다."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD 기기 {title}은(는) 바이너리 TCP 프로토콜을 사용하는 이 사용자 지정 통합구성요소의 이전 버전으로 구성되었습니다 (예: D 7050). 이 프로토콜은 이 사용자 지정 통합구성요소에서 지원되지 않으므로 기기를 사용할 수 없습니다.\n\nNAD 통합구성요소에서 이 기기를 제거하세요. 대신 기본 제공 NAD 통합구성요소로 기기를 사용하려면 이 사용자 지정 통합구성요소를 제거하고 YAML로 기기를 구성하세요.",
+            "title": "{title}에서 지원되지 않는 프로토콜을 사용합니다"
+        },
+        "deprecated_yaml": {
+            "description": "YAML을 사용한 NAD 구성은 이 사용자 지정 통합구성요소에서 지원되지 않습니다.\n\n기존 YAML 구성은 UI로 자동으로 가져왔습니다.\n\n이 문제를 해결하려면 configuration.yaml 파일에서 `nad` 구성을 제거하고 Home Assistant를 다시 시작하세요.",
+            "title": "NAD YAML 구성은 지원되지 않습니다"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "YAML을 사용한 NAD 구성은 이 사용자 지정 통합구성요소에서 지원되지 않습니다. YAML 구성을 가져오는 동안 {url}의 기기에 연결할 수 없었습니다.\n\n기기에 접근할 수 있는지 확인하고 Home Assistant를 다시 시작하여 다시 시도하거나, configuration.yaml에서 `nad` 구성을 제거하고 UI를 통해 통합구성요소를 설정하세요.",
+            "title": "NAD YAML 구성은 지원되지 않습니다"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "NAD YAML 구성에서 `type: TCP`를 사용하고 있으며, 이는 이 사용자 지정 통합구성요소에서 지원되지 않습니다. 이 사용자 지정 통합구성요소는 기본 제공 NAD 통합구성요소를 대체하므로 이 기기는 더 이상 사용할 수 없습니다.\n\n기본 제공 통합구성요소를 다시 사용하려면 NAD 사용자 지정 통합구성요소를 제거하고 Home Assistant를 다시 시작하세요.",
+            "title": "NAD TCP 프로토콜은 지원되지 않습니다"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "채널 0 (고객 코드 0x877C)",
+                "1": "채널 1 (고객 코드 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "NAD 기기에 명령을 보내고 응답을 반환합니다.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "명령을 보낼 NAD 기기입니다.",
+                    "name": "기기"
+                },
+                "operator": {
+                    "description": "? 조회, = 설정, + 증가, - 감소.",
+                    "name": "연산자"
+                },
+                "setting": {
+                    "description": "설정 (예: Main.Volume).",
+                    "name": "환경"
+                },
+                "value": {
+                    "description": "값이며 = 연산자에서만 사용됩니다.",
+                    "name": "값"
+                }
+            },
+            "name": "명령 보내기"
+        },
+        "send_ir": {
+            "description": "시리얼 또는 네트워크 연결을 통해 NAD 기기 또는 존에 IR 코드를 보냅니다.",
+            "fields": {
+                "channel": {
+                    "description": "코드를 보낼 IR 채널입니다. 채널을 선택하지 않고 코드를 보내려면 비워 두세요.",
+                    "name": "채널"
+                },
+                "code": {
+                    "description": "보낼 IR 코드 (10진수).",
+                    "name": "코드"
+                },
+                "device_id": {
+                    "description": "IR 코드를 보낼 NAD 기기 또는 존입니다.",
+                    "name": "기기"
+                }
+            },
+            "name": "IR 코드 보내기"
+        }
+    }
+}

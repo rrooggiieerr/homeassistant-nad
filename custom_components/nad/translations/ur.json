@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "آلہ پہلے سے کنفیگر ہے",
+            "cannot_connect": "کنیکٹ کرنے میں ناکامی"
+        },
+        "error": {
+            "cannot_connect": "کنیکٹ کرنے میں ناکامی",
+            "not_same_device": "جس آلے سے آپ نے کنیکٹ کیا ہے وہ وہی NAD آلہ نہیں ہے جو پہلے کنفیگر کیا گیا تھا۔",
+            "unknown": "غیر متوقع خرابی"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "کیا آپ {name} سیٹ اپ کرنا چاہتے ہیں؟\n\nمیں نے اس انٹیگریشن کو تیار کرنے اور برقرار رکھنے میں بہت وقت اور محنت لگائی ہے۔ اگر آپ کو یہ مفید لگے تو براہ کرم [GitHub پر مجھے اسپانسر کر کے]({github_sponsors_url}) یا [مجھے ایک کافی پلا کر ☕️]({buymeacoffee_url}) اس کی مسلسل ترقی میں تعاون پر غور کریں۔\n\nآپ کے تعاون کی بہت قدر کی جاتی ہے اور یہ مجھے اس انٹیگریشن کو تیار کرنے اور برقرار رکھنے کے لیے پرعزم رکھتا ہے!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "سیریل پورٹ"
+                },
+                "data_description": {
+                    "serial_port": "وہ سیریل پورٹ جس سے NAD آلہ جڑا ہے، یا telnet کنکشن یا سیریل سے نیٹ ورک برج کا URL (مثلاً socket://192.0.2.1:23)۔"
+                },
+                "description": "میں نے اس انٹیگریشن کو تیار کرنے اور برقرار رکھنے میں بہت وقت اور محنت لگائی ہے۔ اگر آپ کو یہ مفید لگے تو براہ کرم [GitHub پر مجھے اسپانسر کر کے]({github_sponsors_url}) یا [مجھے ایک کافی پلا کر ☕️]({buymeacoffee_url}) اس کی مسلسل ترقی میں تعاون پر غور کریں۔\n\nآپ کے تعاون کی بہت قدر کی جاتی ہے اور یہ مجھے اس انٹیگریشن کو تیار کرنے اور برقرار رکھنے کے لیے پرعزم رکھتا ہے!",
+                "title": "{title} کو دوبارہ کنفیگر کریں"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "سیریل پورٹ"
+                },
+                "data_description": {
+                    "serial_port": "وہ سیریل پورٹ جس سے NAD آلہ جڑا ہے، یا telnet کنکشن یا سیریل سے نیٹ ورک برج کا URL (مثلاً socket://192.0.2.1:23)۔"
+                },
+                "description": "میں نے اس انٹیگریشن کو تیار کرنے اور برقرار رکھنے میں بہت وقت اور محنت لگائی ہے۔ اگر آپ کو یہ مفید لگے تو براہ کرم [GitHub پر مجھے اسپانسر کر کے]({github_sponsors_url}) یا [مجھے ایک کافی پلا کر ☕️]({buymeacoffee_url}) اس کی مسلسل ترقی میں تعاون پر غور کریں۔\n\nآپ کے تعاون کی بہت قدر کی جاتی ہے اور یہ مجھے اس انٹیگریشن کو تیار کرنے اور برقرار رکھنے کے لیے پرعزم رکھتا ہے!",
+                "title": "NAD آلے سے کنیکٹ کریں"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "ایمپلیفائر زیادہ گرم ہو گیا"
+            },
+            "main_audio_lock": {
+                "name": "آڈیو لاک"
+            },
+            "main_error_amp": {
+                "name": "ایمپلیفائر کی خرابی"
+            },
+            "main_error_misc_left": {
+                "name": "بائیں چینل کی خرابی"
+            },
+            "main_error_misc_right": {
+                "name": "دائیں چینل کی خرابی"
+            },
+            "main_error_overload_left": {
+                "name": "بائیں چینل پر زیادہ بوجھ"
+            },
+            "main_error_overload_right": {
+                "name": "دائیں چینل پر زیادہ بوجھ"
+            },
+            "main_error_temp_left": {
+                "name": "بائیں چینل کا درجہ حرارت"
+            },
+            "main_error_temp_right": {
+                "name": "دائیں چینل کا درجہ حرارت"
+            },
+            "main_error_voltage": {
+                "name": "وولٹیج کی خرابی"
+            },
+            "main_fatal_ac_detect": {
+                "name": "AC کا پتہ لگانے میں ناکامی"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "بائیں ایمپلیفائر کا تحفظ"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "دائیں ایمپلیفائر کا تحفظ"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "پاور سپلائی کی خرابی"
+            },
+            "main_headphone": {
+                "name": "ہیڈ فون"
+            },
+            "main_video_hdr": {
+                "name": "ویڈیو HDR"
+            },
+            "main_video_lock": {
+                "name": "ویڈیو لاک"
+            },
+            "ui_upgrade_available": {
+                "name": "فرم ویئر اپ گریڈ دستیاب ہے"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ آفسیٹ"
+            },
+            "main_bass": {
+                "name": "باس"
+            },
+            "main_brightness": {
+                "name": "ڈسپلے کی چمک"
+            },
+            "main_center_dialog": {
+                "name": "سینٹر ڈائیلاگ"
+            },
+            "main_crossover": {
+                "name": "سب ووفر کراس اوور"
+            },
+            "main_dirac": {
+                "name": "Dirac فلٹر"
+            },
+            "main_distance_back_left": {
+                "name": "فاصلہ پچھلا بایاں"
+            },
+            "main_distance_back_right": {
+                "name": "فاصلہ پچھلا دایاں"
+            },
+            "main_distance_center": {
+                "name": "فاصلہ سینٹر"
+            },
+            "main_distance_left": {
+                "name": "فاصلہ بایاں"
+            },
+            "main_distance_right": {
+                "name": "فاصلہ دایاں"
+            },
+            "main_distance_sub": {
+                "name": "فاصلہ سب ووفر"
+            },
+            "main_distance_surround_left": {
+                "name": "فاصلہ سراؤنڈ بایاں"
+            },
+            "main_distance_surround_right": {
+                "name": "فاصلہ سراؤنڈ دایاں"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby ڈائنامک رینج کنٹرول"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS ڈائنامک رینج کنٹرول"
+            },
+            "main_ir_channel": {
+                "name": "IR چینل"
+            },
+            "main_level_back_left": {
+                "name": "اسپیکر لیول پچھلا بایاں"
+            },
+            "main_level_back_right": {
+                "name": "اسپیکر لیول پچھلا دایاں"
+            },
+            "main_level_center": {
+                "name": "اسپیکر لیول سینٹر"
+            },
+            "main_level_left": {
+                "name": "اسپیکر لیول بایاں"
+            },
+            "main_level_right": {
+                "name": "اسپیکر لیول دایاں"
+            },
+            "main_level_sub": {
+                "name": "سب ووفر لیول"
+            },
+            "main_level_surround_left": {
+                "name": "اسپیکر لیول سراؤنڈ بایاں"
+            },
+            "main_level_surround_right": {
+                "name": "اسپیکر لیول سراؤنڈ دایاں"
+            },
+            "main_lip_sync_delay": {
+                "name": "لب سنک تاخیر"
+            },
+            "main_sleep": {
+                "name": "سلیپ ٹائمر"
+            },
+            "main_speaker_back_config1": {
+                "name": "پچھلے اسپیکرز کی تعداد"
+            },
+            "main_speaker_back_frequency": {
+                "name": "پچھلے اسپیکرز کا کراس اوور"
+            },
+            "main_speaker_center_frequency": {
+                "name": "سینٹر اسپیکر کا کراس اوور"
+            },
+            "main_speaker_front_frequency": {
+                "name": "سامنے کے اسپیکرز کا کراس اوور"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "سراؤنڈ اسپیکرز کا کراس اوور"
+            },
+            "main_subwoofer": {
+                "name": "سب ووفرز کی تعداد"
+            },
+            "main_treble": {
+                "name": "ٹریبل"
+            },
+            "main_trigger1_delay": {
+                "name": "ٹریگر 1 کی تاخیر"
+            },
+            "main_trigger2_delay": {
+                "name": "ٹریگر 2 کی تاخیر"
+            },
+            "main_trigger3_delay": {
+                "name": "ٹریگر 3 کی تاخیر"
+            },
+            "main_trim_center": {
+                "name": "ٹرم لیول سینٹر"
+            },
+            "main_trim_sub": {
+                "name": "ٹرم لیول سب ووفر"
+            },
+            "main_trim_surround": {
+                "name": "ٹرم لیول سراؤنڈ"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD درجہ حرارت لائن"
+            },
+            "main_video_brightness": {
+                "name": "ویڈیو کی چمک"
+            },
+            "main_video_contrast": {
+                "name": "ویڈیو کنٹراسٹ"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "ویڈیو کنارے کی بہتری کی سطح"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "ویڈیو کنارے کی بہتری کی حد"
+            },
+            "main_video_noise_reduction": {
+                "name": "ویڈیو شور میں کمی"
+            },
+            "source_analog_gain": {
+                "name": "ماخذ {source} اینالاگ گین"
+            },
+            "source_volume_fixed": {
+                "name": "ماخذ {source} مقررہ والیوم"
+            },
+            "tuner_am_frequency": {
+                "name": "ٹیونر AM فریکوئنسی"
+            },
+            "tuner_fm_frequency": {
+                "name": "ٹیونر FM فریکوئنسی"
+            },
+            "tuner_preset": {
+                "name": "ٹیونر پری سیٹ"
+            },
+            "tuner_xm_channel": {
+                "name": "ٹیونر XM چینل"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "ٹریگر ان پٹ",
+                "state": {
+                    "all": "تمام",
+                    "main": "مرکزی",
+                    "zone2": "زون 2",
+                    "zone3": "زون 3",
+                    "zone4": "زون 4"
+                }
+            },
+            "main_balance": {
+                "name": "بیلنس",
+                "state": {
+                    "0": "درمیان",
+                    "1_0l": "بائیں −1 dB",
+                    "1_0r": "دائیں −1 dB",
+                    "1l": "بائیں −1 dB",
+                    "1r": "دائیں −1 dB",
+                    "2_0l": "بائیں −2 dB",
+                    "2_0r": "دائیں −2 dB",
+                    "2l": "بائیں −2 dB",
+                    "2r": "دائیں −2 dB",
+                    "3_0l": "بائیں −3 dB",
+                    "3_0r": "دائیں −3 dB",
+                    "3l": "بائیں −3 dB",
+                    "3r": "دائیں −3 dB",
+                    "4_0l": "بائیں −4 dB",
+                    "4_0r": "دائیں −4 dB",
+                    "4l": "بائیں −4 dB",
+                    "4r": "دائیں −4 dB",
+                    "5_0l": "بائیں −5 dB",
+                    "5_0r": "دائیں −5 dB",
+                    "5l": "بائیں −5 dB",
+                    "5r": "دائیں −5 dB",
+                    "6_0l": "بائیں −6 dB",
+                    "6_0r": "دائیں −6 dB",
+                    "6l": "بائیں −6 dB",
+                    "6r": "دائیں −6 dB",
+                    "7_0l": "بائیں −7 dB",
+                    "7_0r": "دائیں −7 dB",
+                    "7l": "بائیں −7 dB",
+                    "7r": "دائیں −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "ڈسپلے",
+                "state": {
+                    "on": "ہمیشہ آن",
+                    "temp": "عارضی"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "اینالاگ سگنل سننے کا موڈ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby اسٹیریو سننے کا موڈ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby سراؤنڈ سننے کا موڈ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS اسٹیریو سننے کا موڈ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS سراؤنڈ سننے کا موڈ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM اسٹیریو سننے کا موڈ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM سراؤنڈ سننے کا موڈ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "پچھلے اسپیکرز کا سائز",
+                "state": {
+                    "large": "بڑا",
+                    "off": "بند",
+                    "small": "چھوٹا"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "سینٹر اسپیکر کا سائز",
+                "state": {
+                    "large": "بڑا",
+                    "off": "بند",
+                    "small": "چھوٹا"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "سامنے کے اسپیکرز کا سائز",
+                "state": {
+                    "large": "بڑا",
+                    "off": "بند",
+                    "small": "چھوٹا"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "سراؤنڈ اسپیکرز کا سائز",
+                "state": {
+                    "large": "بڑا",
+                    "off": "بند",
+                    "small": "چھوٹا"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "ٹریگر 1",
+                "state": {
+                    "main": "مرکزی",
+                    "source": "ماخذ",
+                    "zone2": "زون 2",
+                    "zone234": "زون 2، 3 اور 4",
+                    "zone3": "زون 3",
+                    "zone4": "زون 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "ٹریگر 2",
+                "state": {
+                    "main": "مرکزی",
+                    "source": "ماخذ",
+                    "zone2": "زون 2",
+                    "zone234": "زون 2، 3 اور 4",
+                    "zone3": "زون 3",
+                    "zone4": "زون 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "ٹریگر 3",
+                "state": {
+                    "main": "مرکزی",
+                    "source": "ماخذ",
+                    "zone2": "زون 2",
+                    "zone234": "زون 2، 3 اور 4",
+                    "zone3": "زون 3",
+                    "zone4": "زون 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "مرکزی VFD ڈسپلے",
+                "state": {
+                    "on": "آن",
+                    "temp": "عارضی"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD لائن 1",
+                "state": {
+                    "audiocodec": "آڈیو کوڈیک",
+                    "audiosourceformat": "آڈیو ماخذ فارمیٹ",
+                    "listeningmode": "سننے کا موڈ",
+                    "mainsource": "مرکزی ماخذ",
+                    "off": "بند",
+                    "volume": "والیوم",
+                    "zone2source": "زون 2 کا ماخذ",
+                    "zone3source": "زون 3 کا ماخذ",
+                    "zone4source": "زون 4 کا ماخذ"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD لائن 2",
+                "state": {
+                    "audiocodec": "آڈیو کوڈیک",
+                    "audiosourceformat": "آڈیو ماخذ فارمیٹ",
+                    "listeningmode": "سننے کا موڈ",
+                    "mainsource": "مرکزی ماخذ",
+                    "off": "بند",
+                    "volume": "والیوم",
+                    "zone2source": "زون 2 کا ماخذ",
+                    "zone3source": "زون 3 کا ماخذ",
+                    "zone4source": "زون 4 کا ماخذ"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "ویڈیو اسپیکٹ موڈ",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "کھینچیں",
+                    "zoom": "زوم"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "ویڈیو اسپیکٹ ریشو",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "ویڈیو موڈ",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "ویڈیو فریم ریٹ",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "ویڈیو ریزولوشن",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "والیوم ڈسپلے موڈ",
+                "state": {
+                    "decibel": "ڈیسیبل",
+                    "percent": "فیصد"
+                }
+            },
+            "source_volume_control": {
+                "name": "ماخذ {source} والیوم کنٹرول",
+                "state": {
+                    "fixed": "مقررہ",
+                    "variable": "متغیر"
+                }
+            },
+            "tuner_band": {
+                "name": "ٹیونر بینڈ",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP ورژن"
+            },
+            "fpga_version": {
+                "name": "FPGA ورژن"
+            },
+            "main_audio_channels": {
+                "name": "آڈیو چینلز"
+            },
+            "main_audio_codec": {
+                "name": "آڈیو کوڈیک"
+            },
+            "main_audio_rate": {
+                "name": "آڈیو سیمپل ریٹ"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth کوڈیک"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth آلہ"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth وصول کنندہ آلہ"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth کی حالت"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth ورژن"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth ورک موڈ"
+            },
+            "main_temp_amp_left": {
+                "name": "بائیں ایمپلیفائر کا درجہ حرارت"
+            },
+            "main_temp_amp_right": {
+                "name": "دائیں ایمپلیفائر کا درجہ حرارت"
+            },
+            "main_video_bits": {
+                "name": "ویڈیو رنگ کی گہرائی"
+            },
+            "main_video_color": {
+                "name": "ویڈیو رنگ فارمیٹ"
+            },
+            "main_video_resolution": {
+                "name": "ویڈیو ریزولوشن"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB سروس"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS نام"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS متن"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM چینل کا نام"
+            },
+            "tuner_xm_name": {
+                "name": "XM نام"
+            },
+            "tuner_xm_title": {
+                "name": "XM عنوان"
+            },
+            "uart_version": {
+                "name": "UART ورژن"
+            },
+            "ui_ip": {
+                "name": "IP ایڈریس"
+            },
+            "ui_lcd_version": {
+                "name": "LCD ورژن"
+            },
+            "ui_mac_eth0": {
+                "name": "ایتھرنیٹ MAC ایڈریس"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC ایڈریس"
+            },
+            "ui_version": {
+                "name": "UI ورژن"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "خودکار شناخت"
+            },
+            "main_auto_standby": {
+                "name": "خودکار اسٹینڈ بائی"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC سسٹم آڈیو"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC پاور کنٹرول"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC ان پٹ سوئچنگ"
+            },
+            "main_control_standby": {
+                "name": "کنٹرول شدہ اسٹینڈ بائی"
+            },
+            "main_dimmer": {
+                "name": "سامنے کا VFD ڈمر"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "بہتر باس"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo پچھلا"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo سینٹر"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo سامنے"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo سراؤنڈ"
+            },
+            "main_lcd_display": {
+                "name": "LCD ڈسپلے"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD درجہ حرارت ڈسپلے"
+            },
+            "main_speaker": {
+                "name": "اسپیکر آؤٹ پٹ"
+            },
+            "main_speaker_a": {
+                "name": "اسپیکرز A"
+            },
+            "main_speaker_b": {
+                "name": "اسپیکرز B"
+            },
+            "main_speaker_sub": {
+                "name": "سب ووفر"
+            },
+            "main_tape1": {
+                "name": "ٹیپ 1"
+            },
+            "main_tone_defeat": {
+                "name": "ٹون کنٹرول بائی پاس"
+            },
+            "source_analog_bypass": {
+                "name": "ماخذ {source} اینالاگ بائی پاس"
+            },
+            "source_auto_sense": {
+                "name": "ماخذ {source} خودکار شناخت"
+            },
+            "source_enabled": {
+                "name": "ماخذ {source} فعال"
+            },
+            "tuner_fm_mute": {
+                "name": "ٹیونر FM خاموش"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth نام"
+            },
+            "source10_name": {
+                "name": "ماخذ 10 کا نام"
+            },
+            "source1_name": {
+                "name": "ماخذ 1 کا نام"
+            },
+            "source2_name": {
+                "name": "ماخذ 2 کا نام"
+            },
+            "source3_name": {
+                "name": "ماخذ 3 کا نام"
+            },
+            "source4_name": {
+                "name": "ماخذ 4 کا نام"
+            },
+            "source5_name": {
+                "name": "ماخذ 5 کا نام"
+            },
+            "source6_name": {
+                "name": "ماخذ 6 کا نام"
+            },
+            "source7_name": {
+                "name": "ماخذ 7 کا نام"
+            },
+            "source8_name": {
+                "name": "ماخذ 8 کا نام"
+            },
+            "source9_name": {
+                "name": "ماخذ 9 کا نام"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "بائنری پروٹوکول جو کچھ NAD آلات، جیسے D سیریز، TCP پورٹ 50001 پر استعمال کرتے ہیں، فی الحال تعاون یافتہ نہیں ہے۔"
+        },
+        "cannot_connect": {
+            "message": "{url} پر NAD آلے سے کنیکٹ نہیں ہو سکا۔"
+        },
+        "command_failed": {
+            "message": "کمانڈ بھیجنے میں ناکامی: {error}"
+        },
+        "communication_error": {
+            "message": "NAD {name} سے رابطے میں خرابی۔"
+        },
+        "device_not_found": {
+            "message": "آلہ {device_id} نہیں ملا۔"
+        },
+        "downgrade_not_supported": {
+            "message": "یہ کنفیگریشن NAD انٹیگریشن کے نئے ورژن سے بنائی گئی ہے اور یہ ورژن اسے استعمال نہیں کر سکتا۔"
+        },
+        "invalid_command": {
+            "message": "غلط کمانڈ: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name}، {setting} کے ساتھ IR کوڈ بھیجنے کی حمایت نہیں کرتا۔"
+        },
+        "not_same_device": {
+            "message": "جس آلے سے آپ نے کنیکٹ کیا ہے وہ وہی NAD آلہ نہیں ہے جو پہلے کنفیگر کیا گیا تھا۔"
+        },
+        "timeout_error": {
+            "message": "NAD {name} سے رابطے کا وقت ختم ہو گیا۔"
+        },
+        "unknown_error": {
+            "message": "نامعلوم خرابی: {error}"
+        },
+        "unknown_source": {
+            "message": "نامعلوم ماخذ {source}۔"
+        },
+        "unreachable": {
+            "message": "NAD {name} تک رسائی ممکن نہیں۔"
+        },
+        "volume_range_unknown": {
+            "message": "آلے کی والیوم رینج نامعلوم ہے، والیوم سیٹ نہیں کیا جا سکتا۔"
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD آلہ {title} اس کسٹم انٹیگریشن کے پرانے ورژن کے ساتھ بائنری TCP پروٹوکول استعمال کرتے ہوئے کنفیگر کیا گیا تھا (مثلاً D 7050)۔ یہ کسٹم انٹیگریشن اس پروٹوکول کی حمایت نہیں کرتا، اس لیے آلہ دستیاب نہیں ہے۔\n\nاس آلے کو NAD انٹیگریشن سے ہٹا دیں۔ اس کے بجائے بلٹ ان NAD انٹیگریشن کے ساتھ آلہ استعمال کرنے کے لیے، اس کسٹم انٹیگریشن کو ان انسٹال کریں اور آلے کو YAML میں کنفیگر کریں۔",
+            "title": "{title} غیر تعاون یافتہ پروٹوکول استعمال کرتا ہے"
+        },
+        "deprecated_yaml": {
+            "description": "YAML کے ذریعے NAD کو کنفیگر کرنا اس کسٹم انٹیگریشن میں تعاون یافتہ نہیں ہے۔\n\nآپ کی موجودہ YAML کنفیگریشن خود بخود UI میں درآمد کر دی گئی ہے۔\n\nاس مسئلے کو حل کرنے کے لیے اپنی configuration.yaml فائل سے `nad` کنفیگریشن ہٹا دیں اور Home Assistant کو دوبارہ شروع کریں۔",
+            "title": "NAD کی YAML کنفیگریشن تعاون یافتہ نہیں ہے"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "YAML کے ذریعے NAD کو کنفیگر کرنا اس کسٹم انٹیگریشن میں تعاون یافتہ نہیں ہے۔ آپ کی YAML کنفیگریشن درآمد کرتے وقت {url} پر آلے تک رسائی نہیں ہو سکی۔\n\nیقینی بنائیں کہ آلہ قابل رسائی ہے اور دوبارہ کوشش کے لیے Home Assistant کو دوبارہ شروع کریں، یا configuration.yaml سے `nad` کنفیگریشن ہٹا کر UI کے ذریعے انٹیگریشن سیٹ اپ کریں۔",
+            "title": "NAD کی YAML کنفیگریشن تعاون یافتہ نہیں ہے"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "آپ کی NAD YAML کنفیگریشن `type: TCP` استعمال کرتی ہے، جو اس کسٹم انٹیگریشن میں تعاون یافتہ نہیں ہے۔ یہ کسٹم انٹیگریشن بلٹ ان NAD انٹیگریشن کی جگہ لیتا ہے، اس لیے یہ آلہ اب دستیاب نہیں ہے۔\n\nبلٹ ان انٹیگریشن دوبارہ استعمال کرنے کے لیے NAD کسٹم انٹیگریشن کو ان انسٹال کریں اور Home Assistant کو دوبارہ شروع کریں۔",
+            "title": "NAD TCP پروٹوکول تعاون یافتہ نہیں ہے"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "چینل 0 (کسٹمر کوڈ 0x877C)",
+                "1": "چینل 1 (کسٹمر کوڈ 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "NAD آلے کو کمانڈ بھیجتا ہے اور اس کا جواب واپس کرتا ہے۔",
+            "fields": {
+                "config_entry_id": {
+                    "description": "وہ NAD آلہ جسے کمانڈ بھیجنی ہے۔",
+                    "name": "آلہ"
+                },
+                "operator": {
+                    "description": "? پوچھنے کے لیے، = سیٹ کرنے کے لیے، + بڑھانے کے لیے، - کم کرنے کے لیے۔",
+                    "name": "آپریٹر"
+                },
+                "setting": {
+                    "description": "سیٹنگ، جیسے Main.Volume۔",
+                    "name": "سیٹنگ"
+                },
+                "value": {
+                    "description": "قدر، صرف = آپریٹر کے ساتھ استعمال ہوتی ہے۔",
+                    "name": "قدر"
+                }
+            },
+            "name": "کمانڈ بھیجیں"
+        },
+        "send_ir": {
+            "description": "سیریل یا نیٹ ورک کنکشن کے ذریعے NAD آلے یا زون کو IR کوڈ بھیجتا ہے۔",
+            "fields": {
+                "channel": {
+                    "description": "وہ IR چینل جس پر کوڈ بھیجنا ہے۔ چینل منتخب کیے بغیر کوڈ بھیجنے کے لیے خالی چھوڑ دیں۔",
+                    "name": "چینل"
+                },
+                "code": {
+                    "description": "بھیجنے کے لیے IR کوڈ، اعشاری شکل میں۔",
+                    "name": "کوڈ"
+                },
+                "device_id": {
+                    "description": "وہ NAD آلہ یا زون جسے IR کوڈ بھیجنا ہے۔",
+                    "name": "آلہ"
+                }
+            },
+            "name": "IR کوڈ بھیجیں"
+        }
+    }
+}

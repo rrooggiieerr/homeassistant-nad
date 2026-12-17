@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Cihaz zaten yapılandırılmış",
+            "cannot_connect": "Bağlanma hatası"
+        },
+        "error": {
+            "cannot_connect": "Bağlanma hatası",
+            "not_same_device": "Bağlandığınız cihaz, daha önce yapılandırılan NAD cihazıyla aynı değil.",
+            "unknown": "Beklenmeyen hata"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "{name} kurulumunu yapmak istiyor musunuz?\n\nBu entegrasyonu geliştirmek ve sürdürmek için çok zaman ve emek harcadım. Faydalı buluyorsanız, [beni GitHub'da sponsorlayarak]({github_sponsors_url}) ya da [bana bir kahve ısmarlayarak ☕️]({buymeacoffee_url}) gelişimini desteklemeyi düşünebilirsiniz.\n\nDesteğiniz için çok teşekkür ederim; bu entegrasyonu geliştirmeye ve sürdürmeye devam etmem için beni motive ediyor!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Seri bağlantı noktası"
+                },
+                "data_description": {
+                    "serial_port": "NAD cihazının bağlı olduğu seri port veya telnet bağlantısı ya da seri-ağ köprüsü için bir URL (örn. socket://192.0.2.1:23)."
+                },
+                "description": "Bu entegrasyonu geliştirmek ve sürdürmek için çok zaman ve emek harcadım. Faydalı buluyorsanız, [beni GitHub'da sponsorlayarak]({github_sponsors_url}) ya da [bana bir kahve ısmarlayarak ☕️]({buymeacoffee_url}) gelişimini desteklemeyi düşünebilirsiniz.\n\nDesteğiniz için çok teşekkür ederim; bu entegrasyonu geliştirmeye ve sürdürmeye devam etmem için beni motive ediyor!",
+                "title": "{title} yeniden yapılandır"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Seri bağlantı noktası"
+                },
+                "data_description": {
+                    "serial_port": "NAD cihazının bağlı olduğu seri port veya telnet bağlantısı ya da seri-ağ köprüsü için bir URL (örn. socket://192.0.2.1:23)."
+                },
+                "description": "Bu entegrasyonu geliştirmek ve sürdürmek için çok zaman ve emek harcadım. Faydalı buluyorsanız, [beni GitHub'da sponsorlayarak]({github_sponsors_url}) ya da [bana bir kahve ısmarlayarak ☕️]({buymeacoffee_url}) gelişimini desteklemeyi düşünebilirsiniz.\n\nDesteğiniz için çok teşekkür ederim; bu entegrasyonu geliştirmeye ve sürdürmeye devam etmem için beni motive ediyor!",
+                "title": "NAD cihazına bağlan"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Amplifikatör aşırı ısındı"
+            },
+            "main_audio_lock": {
+                "name": "Ses kilidi"
+            },
+            "main_error_amp": {
+                "name": "Amplifikatör hatası"
+            },
+            "main_error_misc_left": {
+                "name": "Sol kanal hatası"
+            },
+            "main_error_misc_right": {
+                "name": "Sağ kanal hatası"
+            },
+            "main_error_overload_left": {
+                "name": "Sol kanal aşırı yükü"
+            },
+            "main_error_overload_right": {
+                "name": "Sağ kanal aşırı yükü"
+            },
+            "main_error_temp_left": {
+                "name": "Sol kanal sıcaklığı"
+            },
+            "main_error_temp_right": {
+                "name": "Sağ kanal sıcaklığı"
+            },
+            "main_error_voltage": {
+                "name": "Gerilim hatası"
+            },
+            "main_fatal_ac_detect": {
+                "name": "AC algılama arızası"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Sol amplifikatör koruması"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Sağ amplifikatör koruması"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Güç kaynağı arızası"
+            },
+            "main_headphone": {
+                "name": "Kulaklıklar"
+            },
+            "main_video_hdr": {
+                "name": "Video HDR"
+            },
+            "main_video_lock": {
+                "name": "Video kilidi"
+            },
+            "ui_upgrade_available": {
+                "name": "Ürün yazılımı güncellemesi mevcut"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ ofseti"
+            },
+            "main_bass": {
+                "name": "Bas"
+            },
+            "main_brightness": {
+                "name": "Ekran parlaklığı"
+            },
+            "main_center_dialog": {
+                "name": "Merkez diyalog"
+            },
+            "main_crossover": {
+                "name": "Subwoofer geçiş frekansı"
+            },
+            "main_dirac": {
+                "name": "Dirac filtresi"
+            },
+            "main_distance_back_left": {
+                "name": "Mesafe arka sol"
+            },
+            "main_distance_back_right": {
+                "name": "Mesafe arka sağ"
+            },
+            "main_distance_center": {
+                "name": "Mesafe merkez"
+            },
+            "main_distance_left": {
+                "name": "Mesafe sol"
+            },
+            "main_distance_right": {
+                "name": "Mesafe sağ"
+            },
+            "main_distance_sub": {
+                "name": "Mesafe subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Mesafe surround sol"
+            },
+            "main_distance_surround_right": {
+                "name": "Mesafe surround sağ"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby dinamik aralık kontrolü"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS dinamik aralık kontrolü"
+            },
+            "main_ir_channel": {
+                "name": "IR kanalı"
+            },
+            "main_level_back_left": {
+                "name": "Hoparlör seviyesi arka sol"
+            },
+            "main_level_back_right": {
+                "name": "Hoparlör seviyesi arka sağ"
+            },
+            "main_level_center": {
+                "name": "Hoparlör seviyesi merkez"
+            },
+            "main_level_left": {
+                "name": "Hoparlör seviyesi sol"
+            },
+            "main_level_right": {
+                "name": "Hoparlör seviyesi sağ"
+            },
+            "main_level_sub": {
+                "name": "Subwoofer seviyesi"
+            },
+            "main_level_surround_left": {
+                "name": "Hoparlör seviyesi surround sol"
+            },
+            "main_level_surround_right": {
+                "name": "Hoparlör seviyesi surround sağ"
+            },
+            "main_lip_sync_delay": {
+                "name": "Dudak senkronu gecikmesi"
+            },
+            "main_sleep": {
+                "name": "Uyku zamanlayıcısı"
+            },
+            "main_speaker_back_config1": {
+                "name": "Arka hoparlör sayısı"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Arka hoparlör geçiş frekansı"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Merkez hoparlör geçiş frekansı"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Ön hoparlör geçiş frekansı"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Surround hoparlör geçiş frekansı"
+            },
+            "main_subwoofer": {
+                "name": "Subwoofer sayısı"
+            },
+            "main_treble": {
+                "name": "Tiz"
+            },
+            "main_trigger1_delay": {
+                "name": "Tetikleyici 1 gecikmesi"
+            },
+            "main_trigger2_delay": {
+                "name": "Tetikleyici 2 gecikmesi"
+            },
+            "main_trigger3_delay": {
+                "name": "Tetikleyici 3 gecikmesi"
+            },
+            "main_trim_center": {
+                "name": "Merkez ince ayar seviyesi"
+            },
+            "main_trim_sub": {
+                "name": "Subwoofer ince ayar seviyesi"
+            },
+            "main_trim_surround": {
+                "name": "Surround ince ayar seviyesi"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD sıcaklık satırı"
+            },
+            "main_video_brightness": {
+                "name": "Video parlaklığı"
+            },
+            "main_video_contrast": {
+                "name": "Video kontrastı"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Video kenar iyileştirme seviyesi"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Video kenar iyileştirme eşiği"
+            },
+            "main_video_noise_reduction": {
+                "name": "Video gürültü azaltma"
+            },
+            "source_analog_gain": {
+                "name": "Kaynak {source} analog kazancı"
+            },
+            "source_volume_fixed": {
+                "name": "Kaynak {source} sabit ses seviyesi"
+            },
+            "tuner_am_frequency": {
+                "name": "Radyo AM frekansı"
+            },
+            "tuner_fm_frequency": {
+                "name": "Radyo FM frekansı"
+            },
+            "tuner_preset": {
+                "name": "Radyo ön ayarı"
+            },
+            "tuner_xm_channel": {
+                "name": "Radyo XM kanalı"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Tetikleyici girişi",
+                "state": {
+                    "all": "Tümü",
+                    "main": "Ana",
+                    "zone2": "Bölge 2",
+                    "zone3": "Bölge 3",
+                    "zone4": "Bölge 4"
+                }
+            },
+            "main_balance": {
+                "name": "Denge",
+                "state": {
+                    "0": "Merkez",
+                    "1_0l": "Sol −1 dB",
+                    "1_0r": "Sağ −1 dB",
+                    "1l": "Sol −1 dB",
+                    "1r": "Sağ −1 dB",
+                    "2_0l": "Sol −2 dB",
+                    "2_0r": "Sağ −2 dB",
+                    "2l": "Sol −2 dB",
+                    "2r": "Sağ −2 dB",
+                    "3_0l": "Sol −3 dB",
+                    "3_0r": "Sağ −3 dB",
+                    "3l": "Sol −3 dB",
+                    "3r": "Sağ −3 dB",
+                    "4_0l": "Sol −4 dB",
+                    "4_0r": "Sağ −4 dB",
+                    "4l": "Sol −4 dB",
+                    "4r": "Sağ −4 dB",
+                    "5_0l": "Sol −5 dB",
+                    "5_0r": "Sağ −5 dB",
+                    "5l": "Sol −5 dB",
+                    "5r": "Sağ −5 dB",
+                    "6_0l": "Sol −6 dB",
+                    "6_0r": "Sağ −6 dB",
+                    "6l": "Sol −6 dB",
+                    "6r": "Sağ −6 dB",
+                    "7_0l": "Sol −7 dB",
+                    "7_0r": "Sağ −7 dB",
+                    "7l": "Sol −7 dB",
+                    "7r": "Sağ −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Ekran",
+                "state": {
+                    "on": "Her zaman açık",
+                    "temp": "Geçici"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Analog sinyal dinleme modu",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby stereo dinleme modu",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby surround dinleme modu",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS stereo dinleme modu",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS surround dinleme modu",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM stereo dinleme modu",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM surround dinleme modu",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Arka hoparlör boyutu",
+                "state": {
+                    "large": "Büyük",
+                    "off": "Kapalı",
+                    "small": "Küçük"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Merkez hoparlör boyutu",
+                "state": {
+                    "large": "Büyük",
+                    "off": "Kapalı",
+                    "small": "Küçük"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Ön hoparlör boyutu",
+                "state": {
+                    "large": "Büyük",
+                    "off": "Kapalı",
+                    "small": "Küçük"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Surround hoparlör boyutu",
+                "state": {
+                    "large": "Büyük",
+                    "off": "Kapalı",
+                    "small": "Küçük"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Tetikleyici 1",
+                "state": {
+                    "main": "Ana",
+                    "source": "Kaynak",
+                    "zone2": "Bölge 2",
+                    "zone234": "Bölge 2, 3 ve 4",
+                    "zone3": "Bölge 3",
+                    "zone4": "Bölge 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Tetikleyici 2",
+                "state": {
+                    "main": "Ana",
+                    "source": "Kaynak",
+                    "zone2": "Bölge 2",
+                    "zone234": "Bölge 2, 3 ve 4",
+                    "zone3": "Bölge 3",
+                    "zone4": "Bölge 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Tetikleyici 3",
+                "state": {
+                    "main": "Ana",
+                    "source": "Kaynak",
+                    "zone2": "Bölge 2",
+                    "zone234": "Bölge 2, 3 ve 4",
+                    "zone3": "Bölge 3",
+                    "zone4": "Bölge 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Ana VFD ekranı",
+                "state": {
+                    "on": "Açık",
+                    "temp": "Geçici"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD satırı 1",
+                "state": {
+                    "audiocodec": "Ses codec'i",
+                    "audiosourceformat": "Ses kaynağı biçimi",
+                    "listeningmode": "Dinleme modu",
+                    "mainsource": "Ana kaynak",
+                    "off": "Kapalı",
+                    "volume": "Seviye",
+                    "zone2source": "Bölge 2 kaynağı",
+                    "zone3source": "Bölge 3 kaynağı",
+                    "zone4source": "Bölge 4 kaynağı"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD satırı 2",
+                "state": {
+                    "audiocodec": "Ses codec'i",
+                    "audiosourceformat": "Ses kaynağı biçimi",
+                    "listeningmode": "Dinleme modu",
+                    "mainsource": "Ana kaynak",
+                    "off": "Kapalı",
+                    "volume": "Seviye",
+                    "zone2source": "Bölge 2 kaynağı",
+                    "zone3source": "Bölge 3 kaynağı",
+                    "zone4source": "Bölge 4 kaynağı"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Video en boy oranı modu",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Esneme",
+                    "zoom": "Yakınlaştır"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Video en boy oranı",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Video modu",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Video kare hızı",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Video çözünürlüğü",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Ses seviyesi görüntüleme modu",
+                "state": {
+                    "decibel": "Desibel",
+                    "percent": "Yüzde"
+                }
+            },
+            "source_volume_control": {
+                "name": "Kaynak {source} ses kontrolü",
+                "state": {
+                    "fixed": "Sabit",
+                    "variable": "Değişken"
+                }
+            },
+            "tuner_band": {
+                "name": "Radyo bandı",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP sürümü"
+            },
+            "fpga_version": {
+                "name": "FPGA sürümü"
+            },
+            "main_audio_channels": {
+                "name": "Ses kanalları"
+            },
+            "main_audio_codec": {
+                "name": "Ses codec'i"
+            },
+            "main_audio_rate": {
+                "name": "Ses örnekleme hızı"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth kodeki"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth cihazı"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth alıcı cihazı"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth durumu"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth sürümü"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth çalışma modu"
+            },
+            "main_temp_amp_left": {
+                "name": "Sol amplifikatör sıcaklığı"
+            },
+            "main_temp_amp_right": {
+                "name": "Sağ amplifikatör sıcaklığı"
+            },
+            "main_video_bits": {
+                "name": "Video renk derinliği"
+            },
+            "main_video_color": {
+                "name": "Video renk biçimi"
+            },
+            "main_video_resolution": {
+                "name": "Video çözünürlüğü"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB hizmeti"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS adı"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS metni"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM kanal adı"
+            },
+            "tuner_xm_name": {
+                "name": "XM adı"
+            },
+            "tuner_xm_title": {
+                "name": "XM başlığı"
+            },
+            "uart_version": {
+                "name": "UART sürümü"
+            },
+            "ui_ip": {
+                "name": "IP Adresi"
+            },
+            "ui_lcd_version": {
+                "name": "LCD sürümü"
+            },
+            "ui_mac_eth0": {
+                "name": "Ethernet MAC adresi"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC adresi"
+            },
+            "ui_version": {
+                "name": "Arayüz sürümü"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Otomatik algılama"
+            },
+            "main_auto_standby": {
+                "name": "Otomatik bekleme"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC sistem sesi"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC güç kontrolü"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC giriş değiştirme"
+            },
+            "main_control_standby": {
+                "name": "Kontrollü bekleme"
+            },
+            "main_dimmer": {
+                "name": "Ön VFD karartıcı"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Geliştirilmiş bas"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo arka"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo merkez"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo ön"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo surround"
+            },
+            "main_lcd_display": {
+                "name": "LCD ekran"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD sıcaklık gösterimi"
+            },
+            "main_speaker": {
+                "name": "Hoparlör çıkışı"
+            },
+            "main_speaker_a": {
+                "name": "Hoparlörler A"
+            },
+            "main_speaker_b": {
+                "name": "Hoparlörler B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Kaset 1"
+            },
+            "main_tone_defeat": {
+                "name": "Ton kontrolünü atla"
+            },
+            "source_analog_bypass": {
+                "name": "Kaynak {source} analog baypas"
+            },
+            "source_auto_sense": {
+                "name": "Kaynak {source} otomatik algılama"
+            },
+            "source_enabled": {
+                "name": "Kaynak {source} etkin"
+            },
+            "tuner_fm_mute": {
+                "name": "Radyo FM sessiz"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth adı"
+            },
+            "source10_name": {
+                "name": "Kaynak 10 adı"
+            },
+            "source1_name": {
+                "name": "Kaynak 1 adı"
+            },
+            "source2_name": {
+                "name": "Kaynak 2 adı"
+            },
+            "source3_name": {
+                "name": "Kaynak 3 adı"
+            },
+            "source4_name": {
+                "name": "Kaynak 4 adı"
+            },
+            "source5_name": {
+                "name": "Kaynak 5 adı"
+            },
+            "source6_name": {
+                "name": "Kaynak 6 adı"
+            },
+            "source7_name": {
+                "name": "Kaynak 7 adı"
+            },
+            "source8_name": {
+                "name": "Kaynak 8 adı"
+            },
+            "source9_name": {
+                "name": "Kaynak 9 adı"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "D serisi gibi bazı NAD cihazlarının TCP portu 50001 üzerinde kullandığı ikili protokol şu anda desteklenmiyor."
+        },
+        "cannot_connect": {
+            "message": "{url} adresindeki NAD cihazına bağlanılamıyor."
+        },
+        "command_failed": {
+            "message": "Komut gönderilemedi: {error}"
+        },
+        "communication_error": {
+            "message": "NAD {name} ile iletişim hatası."
+        },
+        "device_not_found": {
+            "message": "{device_id} cihazı bulunamadı."
+        },
+        "downgrade_not_supported": {
+            "message": "Bu yapılandırma NAD entegrasyonunun daha yeni bir sürümüyle oluşturuldu ve bu sürüm tarafından kullanılamaz."
+        },
+        "invalid_command": {
+            "message": "Geçersiz komut: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name}, {setting} ile IR kodları göndermeyi desteklemiyor."
+        },
+        "not_same_device": {
+            "message": "Bağlandığınız cihaz, daha önce yapılandırılan NAD cihazıyla aynı değil."
+        },
+        "timeout_error": {
+            "message": "NAD {name} ile iletişim zaman aşımına uğradı."
+        },
+        "unknown_error": {
+            "message": "Bilinmeyen hata: {error}"
+        },
+        "unknown_source": {
+            "message": "Bilinmeyen kaynak {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} erişilemiyor."
+        },
+        "volume_range_unknown": {
+            "message": "Cihazın ses seviyesi aralığı bilinmiyor, ses seviyesi ayarlanamaz."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "{title} NAD cihazı, bu özel entegrasyonun ikili TCP protokolünü kullanan önceki bir sürümüyle yapılandırıldı (örn. D 7050). Bu protokol bu özel entegrasyon tarafından desteklenmediğinden cihaz kullanılamıyor.\n\nBu cihazı NAD entegrasyonundan kaldırın. Cihazı bunun yerine yerleşik NAD entegrasyonuyla kullanmak için bu özel entegrasyonu kaldırın ve cihazı YAML ile yapılandırın.",
+            "title": "{title} desteklenmeyen bir protokol kullanıyor"
+        },
+        "deprecated_yaml": {
+            "description": "NAD'in YAML ile yapılandırılması bu özel entegrasyon tarafından desteklenmiyor.\n\nMevcut YAML yapılandırmanız otomatik olarak arayüze aktarıldı.\n\nBu sorunu gidermek için `nad` yapılandırmasını configuration.yaml dosyanızdan kaldırın ve Home Assistant'ı yeniden başlatın.",
+            "title": "NAD YAML yapılandırması desteklenmiyor"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "NAD'in YAML ile yapılandırılması bu özel entegrasyon tarafından desteklenmiyor. YAML yapılandırmanız içe aktarılırken {url} adresindeki cihaza ulaşılamadı.\n\nCihazın erişilebilir olduğundan emin olun ve yeniden denemek için Home Assistant'ı yeniden başlatın veya `nad` yapılandırmasını configuration.yaml dosyanızdan kaldırıp entegrasyonu arayüz üzerinden kurun.",
+            "title": "NAD YAML yapılandırması desteklenmiyor"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "NAD YAML yapılandırmanız, bu özel entegrasyon tarafından desteklenmeyen `type: TCP` kullanıyor. Bu özel entegrasyon yerleşik NAD entegrasyonunun yerini aldığından bu cihaz artık kullanılamıyor.\n\nYerleşik entegrasyonu yeniden kullanmak için NAD özel entegrasyonunu kaldırın ve Home Assistant'ı yeniden başlatın.",
+            "title": "NAD TCP protokolü desteklenmiyor"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Kanal 0 (müşteri kodu 0x877C)",
+                "1": "Kanal 1 (müşteri kodu 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "NAD cihazına bir komut gönderir ve yanıtını döndürür.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Komutun gönderileceği NAD cihazı.",
+                    "name": "Cihaz"
+                },
+                "operator": {
+                    "description": "? sorgulamak, = ayarlamak, + artırmak, - azaltmak için.",
+                    "name": "Şebeke"
+                },
+                "setting": {
+                    "description": "Ayar, örneğin Main.Volume.",
+                    "name": "Ayar"
+                },
+                "value": {
+                    "description": "Değer, yalnızca = operatörüyle kullanılır.",
+                    "name": "Değer"
+                }
+            },
+            "name": "Komut gönder"
+        },
+        "send_ir": {
+            "description": "Seri veya ağ bağlantısı üzerinden NAD cihazına veya bölgeye bir IR kodu gönderir.",
+            "fields": {
+                "channel": {
+                    "description": "Kodun gönderileceği IR kanalı. Kanal seçmeden kodu göndermek için boş bırakın.",
+                    "name": "Kanal"
+                },
+                "code": {
+                    "description": "Gönderilecek IR kodu, ondalık olarak.",
+                    "name": "Kod"
+                },
+                "device_id": {
+                    "description": "IR kodunun gönderileceği NAD cihazı veya bölge.",
+                    "name": "Cihaz"
+                }
+            },
+            "name": "IR kodu gönder"
+        }
+    }
+}

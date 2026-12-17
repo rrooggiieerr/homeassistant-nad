@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Eininga er allereie konfigurert",
+            "cannot_connect": "Klarte ikkje å kople til"
+        },
+        "error": {
+            "cannot_connect": "Klarte ikkje å kople til",
+            "not_same_device": "Eininga du kopla til, er ikkje den same NAD-eininga som vart konfigurert tidlegare.",
+            "unknown": "Uventa feil"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Vil du setje opp {name}?\n\nEg har lagt ned mykje tid og arbeid i å utvikle og halde ved like denne integrasjonen. Om du synest han er nyttig, kan du vurdere å støtte den vidare utviklinga ved å [sponse meg på GitHub]({github_sponsors_url}) eller [spandere ein kaffi på meg ☕️]({buymeacoffee_url}).\n\nStøtta di blir sett stor pris på og hjelper meg å halde motivasjonen oppe for å halde fram med å utvikle og halde ved like denne integrasjonen!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Seriell port"
+                },
+                "data_description": {
+                    "serial_port": "Den serielle porten NAD-eininga er kopla til, eller ein URL for telnet-tilkoplinga eller ei seriell-til-nettverk-bru (t.d. socket://192.0.2.1:23)."
+                },
+                "description": "Eg har lagt ned mykje tid og arbeid i å utvikle og halde ved like denne integrasjonen. Om du synest han er nyttig, kan du vurdere å støtte den vidare utviklinga ved å [sponse meg på GitHub]({github_sponsors_url}) eller [spandere ein kaffi på meg ☕️]({buymeacoffee_url}).\n\nStøtta di blir sett stor pris på og hjelper meg å halde motivasjonen oppe for å halde fram med å utvikle og halde ved like denne integrasjonen!",
+                "title": "Konfigurer {title} på nytt"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Seriell port"
+                },
+                "data_description": {
+                    "serial_port": "Den serielle porten NAD-eininga er kopla til, eller ein URL for telnet-tilkoplinga eller ei seriell-til-nettverk-bru (t.d. socket://192.0.2.1:23)."
+                },
+                "description": "Eg har lagt ned mykje tid og arbeid i å utvikle og halde ved like denne integrasjonen. Om du synest han er nyttig, kan du vurdere å støtte den vidare utviklinga ved å [sponse meg på GitHub]({github_sponsors_url}) eller [spandere ein kaffi på meg ☕️]({buymeacoffee_url}).\n\nStøtta di blir sett stor pris på og hjelper meg å halde motivasjonen oppe for å halde fram med å utvikle og halde ved like denne integrasjonen!",
+                "title": "Kople til NAD-eining"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Forsterkaren er overoppheta"
+            },
+            "main_audio_lock": {
+                "name": "Lydlås"
+            },
+            "main_error_amp": {
+                "name": "Forsterkarfeil"
+            },
+            "main_error_misc_left": {
+                "name": "Feil i venstre kanal"
+            },
+            "main_error_misc_right": {
+                "name": "Feil i høgre kanal"
+            },
+            "main_error_overload_left": {
+                "name": "Overbelasting venstre kanal"
+            },
+            "main_error_overload_right": {
+                "name": "Overbelasting høgre kanal"
+            },
+            "main_error_temp_left": {
+                "name": "Temperatur venstre kanal"
+            },
+            "main_error_temp_right": {
+                "name": "Temperatur høgre kanal"
+            },
+            "main_error_voltage": {
+                "name": "Spenningsfeil"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Feil i AC-deteksjon"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Vern for venstre forsterkar"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Vern for høgre forsterkar"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Feil i straumforsyninga"
+            },
+            "main_headphone": {
+                "name": "Hovudtelefonar"
+            },
+            "main_video_hdr": {
+                "name": "Video-HDR"
+            },
+            "main_video_lock": {
+                "name": "Videolås"
+            },
+            "ui_upgrade_available": {
+                "name": "Fastvareoppgradering tilgjengeleg"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ-forskyving"
+            },
+            "main_bass": {
+                "name": "Bass"
+            },
+            "main_brightness": {
+                "name": "Lysstyrke på skjermen"
+            },
+            "main_center_dialog": {
+                "name": "Senterdialog"
+            },
+            "main_crossover": {
+                "name": "Delefrekvens for subwoofer"
+            },
+            "main_dirac": {
+                "name": "Dirac-filter"
+            },
+            "main_distance_back_left": {
+                "name": "Avstand bak venstre"
+            },
+            "main_distance_back_right": {
+                "name": "Avstand bak høgre"
+            },
+            "main_distance_center": {
+                "name": "Avstand senter"
+            },
+            "main_distance_left": {
+                "name": "Avstand venstre"
+            },
+            "main_distance_right": {
+                "name": "Avstand høgre"
+            },
+            "main_distance_sub": {
+                "name": "Avstand subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Avstand surround venstre"
+            },
+            "main_distance_surround_right": {
+                "name": "Avstand surround høgre"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby dynamikkområdekontroll"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS dynamikkområdekontroll"
+            },
+            "main_ir_channel": {
+                "name": "IR-kanal"
+            },
+            "main_level_back_left": {
+                "name": "Høgtalarnivå bak venstre"
+            },
+            "main_level_back_right": {
+                "name": "Høgtalarnivå bak høgre"
+            },
+            "main_level_center": {
+                "name": "Høgtalarnivå senter"
+            },
+            "main_level_left": {
+                "name": "Høgtalarnivå venstre"
+            },
+            "main_level_right": {
+                "name": "Høgtalarnivå høgre"
+            },
+            "main_level_sub": {
+                "name": "Høgtalarnivå subwoofer"
+            },
+            "main_level_surround_left": {
+                "name": "Høgtalarnivå surround venstre"
+            },
+            "main_level_surround_right": {
+                "name": "Høgtalarnivå surround høgre"
+            },
+            "main_lip_sync_delay": {
+                "name": "Leppesynkroniseringsforseinking"
+            },
+            "main_sleep": {
+                "name": "Innsovningsur"
+            },
+            "main_speaker_back_config1": {
+                "name": "Tal på bakhøgtalarar"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Delefrekvens for bakhøgtalarar"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Delefrekvens for senterhøgtalar"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Delefrekvens for fronthøgtalarar"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Delefrekvens for surroundhøgtalarar"
+            },
+            "main_subwoofer": {
+                "name": "Tal på subwooferar"
+            },
+            "main_treble": {
+                "name": "Diskant"
+            },
+            "main_trigger1_delay": {
+                "name": "Forseinking trigger 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Forseinking trigger 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Forseinking trigger 3"
+            },
+            "main_trim_center": {
+                "name": "Trimnivå senter"
+            },
+            "main_trim_sub": {
+                "name": "Trimnivå subwoofer"
+            },
+            "main_trim_surround": {
+                "name": "Trimnivå surround"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD-temperaturline"
+            },
+            "main_video_brightness": {
+                "name": "Videolysstyrke"
+            },
+            "main_video_contrast": {
+                "name": "Videokontrast"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Nivå for videokantforbetring"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Terskel for videokantforbetring"
+            },
+            "main_video_noise_reduction": {
+                "name": "Videostøyreduksjon"
+            },
+            "source_analog_gain": {
+                "name": "Kjelde {source} analog forsterking"
+            },
+            "source_volume_fixed": {
+                "name": "Kjelde {source} fast volum"
+            },
+            "tuner_am_frequency": {
+                "name": "Tunar AM-frekvens"
+            },
+            "tuner_fm_frequency": {
+                "name": "Tunar FM-frekvens"
+            },
+            "tuner_preset": {
+                "name": "Tunar førehandsinnstilling"
+            },
+            "tuner_xm_channel": {
+                "name": "Tunar XM-kanal"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Trigger-inngang",
+                "state": {
+                    "all": "Alle",
+                    "main": "Hovudsone",
+                    "zone2": "Sone 2",
+                    "zone3": "Sone 3",
+                    "zone4": "Sone 4"
+                }
+            },
+            "main_balance": {
+                "name": "Balanse",
+                "state": {
+                    "0": "Midten",
+                    "1_0l": "Venstre −1 dB",
+                    "1_0r": "Høgre −1 dB",
+                    "1l": "Venstre −1 dB",
+                    "1r": "Høgre −1 dB",
+                    "2_0l": "Venstre −2 dB",
+                    "2_0r": "Høgre −2 dB",
+                    "2l": "Venstre −2 dB",
+                    "2r": "Høgre −2 dB",
+                    "3_0l": "Venstre −3 dB",
+                    "3_0r": "Høgre −3 dB",
+                    "3l": "Venstre −3 dB",
+                    "3r": "Høgre −3 dB",
+                    "4_0l": "Venstre −4 dB",
+                    "4_0r": "Høgre −4 dB",
+                    "4l": "Venstre −4 dB",
+                    "4r": "Høgre −4 dB",
+                    "5_0l": "Venstre −5 dB",
+                    "5_0r": "Høgre −5 dB",
+                    "5l": "Venstre −5 dB",
+                    "5r": "Høgre −5 dB",
+                    "6_0l": "Venstre −6 dB",
+                    "6_0r": "Høgre −6 dB",
+                    "6l": "Venstre −6 dB",
+                    "6r": "Høgre −6 dB",
+                    "7_0l": "Venstre −7 dB",
+                    "7_0r": "Høgre −7 dB",
+                    "7l": "Venstre −7 dB",
+                    "7r": "Høgre −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Skjerm",
+                "state": {
+                    "on": "Alltid på",
+                    "temp": "Mellombels"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Lyttemodus for analogt signal",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Lyttemodus Dolby stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Lyttemodus Dolby surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Lyttemodus DTS stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Lyttemodus DTS surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Lyttemodus PCM stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Lyttemodus PCM surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Høgtalarstorleik bak",
+                "state": {
+                    "large": "Stor",
+                    "off": "Av",
+                    "small": "Liten"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Høgtalarstorleik senter",
+                "state": {
+                    "large": "Stor",
+                    "off": "Av",
+                    "small": "Liten"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Høgtalarstorleik front",
+                "state": {
+                    "large": "Stor",
+                    "off": "Av",
+                    "small": "Liten"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Høgtalarstorleik surround",
+                "state": {
+                    "large": "Stor",
+                    "off": "Av",
+                    "small": "Liten"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Trigger 1",
+                "state": {
+                    "main": "Hovudsone",
+                    "source": "Kjelde",
+                    "zone2": "Sone 2",
+                    "zone234": "Sone 2, 3 og 4",
+                    "zone3": "Sone 3",
+                    "zone4": "Sone 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Trigger 2",
+                "state": {
+                    "main": "Hovudsone",
+                    "source": "Kjelde",
+                    "zone2": "Sone 2",
+                    "zone234": "Sone 2, 3 og 4",
+                    "zone3": "Sone 3",
+                    "zone4": "Sone 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Trigger 3",
+                "state": {
+                    "main": "Hovudsone",
+                    "source": "Kjelde",
+                    "zone2": "Sone 2",
+                    "zone234": "Sone 2, 3 og 4",
+                    "zone3": "Sone 3",
+                    "zone4": "Sone 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Hovud-VFD-skjerm",
+                "state": {
+                    "on": "På",
+                    "temp": "Mellombels"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD-line 1",
+                "state": {
+                    "audiocodec": "Lydkodek",
+                    "audiosourceformat": "Format på lydkjelda",
+                    "listeningmode": "Lyttemodus",
+                    "mainsource": "Hovudkjelde",
+                    "off": "Av",
+                    "volume": "Volum",
+                    "zone2source": "Kjelde sone 2",
+                    "zone3source": "Kjelde sone 3",
+                    "zone4source": "Kjelde sone 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD-line 2",
+                "state": {
+                    "audiocodec": "Lydkodek",
+                    "audiosourceformat": "Format på lydkjelda",
+                    "listeningmode": "Lyttemodus",
+                    "mainsource": "Hovudkjelde",
+                    "off": "Av",
+                    "volume": "Volum",
+                    "zone2source": "Kjelde sone 2",
+                    "zone3source": "Kjelde sone 3",
+                    "zone4source": "Kjelde sone 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Modus for biletformat",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Strekk",
+                    "zoom": "Zoom"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Biletformat",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Videomodus",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Biletfrekvens",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Videooppløysing",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Visingsmodus for volum",
+                "state": {
+                    "decibel": "Desibel",
+                    "percent": "Prosent"
+                }
+            },
+            "source_volume_control": {
+                "name": "Kjelde {source} volumkontroll",
+                "state": {
+                    "fixed": "Fast",
+                    "variable": "Variabel"
+                }
+            },
+            "tuner_band": {
+                "name": "Tunarband",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP-versjon"
+            },
+            "fpga_version": {
+                "name": "FPGA-versjon"
+            },
+            "main_audio_channels": {
+                "name": "Lydkanalar"
+            },
+            "main_audio_codec": {
+                "name": "Lydkodek"
+            },
+            "main_audio_rate": {
+                "name": "Lydsamplingsfrekvens"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth-kodek"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth-eining"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth-mottakareining"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth-status"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth-versjon"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth-driftsmodus"
+            },
+            "main_temp_amp_left": {
+                "name": "Temperatur venstre forsterkar"
+            },
+            "main_temp_amp_right": {
+                "name": "Temperatur høgre forsterkar"
+            },
+            "main_video_bits": {
+                "name": "Fargedjupn i video"
+            },
+            "main_video_color": {
+                "name": "Fargeformat i video"
+            },
+            "main_video_resolution": {
+                "name": "Videooppløysing"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB-teneste"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS-namn"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS-tekst"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM-kanalnamn"
+            },
+            "tuner_xm_name": {
+                "name": "XM-namn"
+            },
+            "tuner_xm_title": {
+                "name": "XM-tittel"
+            },
+            "uart_version": {
+                "name": "UART-versjon"
+            },
+            "ui_ip": {
+                "name": "IP-adresse"
+            },
+            "ui_lcd_version": {
+                "name": "LCD-versjon"
+            },
+            "ui_mac_eth0": {
+                "name": "Ethernet-MAC-adresse"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi-MAC-adresse"
+            },
+            "ui_version": {
+                "name": "UI-versjon"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Automatisk registrering"
+            },
+            "main_auto_standby": {
+                "name": "Automatisk kvilemodus"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC-systemlyd"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC-straumstyring"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC-inngangsbyte"
+            },
+            "main_control_standby": {
+                "name": "Styrt kvilemodus"
+            },
+            "main_dimmer": {
+                "name": "Dimmar for front-VFD"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Forsterka bass"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo bak"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo senter"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo front"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo surround"
+            },
+            "main_lcd_display": {
+                "name": "LCD-skjerm"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD-temperaturvising"
+            },
+            "main_speaker": {
+                "name": "Høgtalarutgang"
+            },
+            "main_speaker_a": {
+                "name": "Høgtalarar A"
+            },
+            "main_speaker_b": {
+                "name": "Høgtalarar B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Band 1"
+            },
+            "main_tone_defeat": {
+                "name": "Tonekontroll av"
+            },
+            "source_analog_bypass": {
+                "name": "Kjelde {source} analog forbikopling"
+            },
+            "source_auto_sense": {
+                "name": "Kjelde {source} automatisk registrering"
+            },
+            "source_enabled": {
+                "name": "Kjelde {source} aktivert"
+            },
+            "tuner_fm_mute": {
+                "name": "Tunar FM-demping"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth-namn"
+            },
+            "source10_name": {
+                "name": "Namn på kjelde 10"
+            },
+            "source1_name": {
+                "name": "Namn på kjelde 1"
+            },
+            "source2_name": {
+                "name": "Namn på kjelde 2"
+            },
+            "source3_name": {
+                "name": "Namn på kjelde 3"
+            },
+            "source4_name": {
+                "name": "Namn på kjelde 4"
+            },
+            "source5_name": {
+                "name": "Namn på kjelde 5"
+            },
+            "source6_name": {
+                "name": "Namn på kjelde 6"
+            },
+            "source7_name": {
+                "name": "Namn på kjelde 7"
+            },
+            "source8_name": {
+                "name": "Namn på kjelde 8"
+            },
+            "source9_name": {
+                "name": "Namn på kjelde 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Den binære protokollen som nokre NAD-einingar, som D-serien, nyttar på TCP-port 50001, er ikkje støtta for augneblinken."
+        },
+        "cannot_connect": {
+            "message": "Kan ikkje kople til NAD-eininga på {url}."
+        },
+        "command_failed": {
+            "message": "Klarte ikkje å sende kommandoen: {error}"
+        },
+        "communication_error": {
+            "message": "Feil ved kommunikasjon med NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Fann ikkje eininga {device_id}."
+        },
+        "downgrade_not_supported": {
+            "message": "Denne konfigurasjonen vart laga av ein nyare versjon av NAD-integrasjonen og kan ikkje brukast av denne versjonen."
+        },
+        "invalid_command": {
+            "message": "Ugyldig kommando: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} støttar ikkje sending av IR-kodar med {setting}."
+        },
+        "not_same_device": {
+            "message": "Eininga du kopla til, er ikkje den same NAD-eininga som vart konfigurert tidlegare."
+        },
+        "timeout_error": {
+            "message": "Tidsavbrot i kommunikasjonen med NAD {name}."
+        },
+        "unknown_error": {
+            "message": "Ukjend feil: {error}"
+        },
+        "unknown_source": {
+            "message": "Ukjend kjelde {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} kan ikkje nåast."
+        },
+        "volume_range_unknown": {
+            "message": "Volumområdet til eininga er ukjent, volumet kan ikkje setjast."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD-eininga {title} vart konfigurert med ein tidlegare versjon av denne tilpassa integrasjonen med den binære TCP-protokollen (t.d. D 7050). Denne tilpassa integrasjonen støttar ikkje denne protokollen, så eininga er ikkje tilgjengeleg.\n\nFjern denne eininga frå NAD-integrasjonen. For å bruke eininga med den innebygde NAD-integrasjonen i staden, avinstaller denne tilpassa integrasjonen og konfigurer eininga i YAML.",
+            "title": "{title} brukar ein protokoll som ikkje er støtta"
+        },
+        "deprecated_yaml": {
+            "description": "Konfigurering av NAD med YAML er ikkje støtta av denne tilpassa integrasjonen.\n\nDen eksisterande YAML-konfigurasjonen din er automatisk importert til brukargrensesnittet.\n\nFjern `nad`-konfigurasjonen frå configuration.yaml-fila og start Home Assistant på nytt for å løyse problemet.",
+            "title": "NAD YAML-konfigurasjonen er ikkje støtta"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Konfigurering av NAD med YAML er ikkje støtta av denne tilpassa integrasjonen. Under importen av YAML-konfigurasjonen din kunne ikkje eininga på {url} nåast.\n\nSjå til at eininga er tilgjengeleg og start Home Assistant på nytt for å prøve igjen, eller fjern `nad`-konfigurasjonen frå configuration.yaml og set opp integrasjonen via brukargrensesnittet.",
+            "title": "NAD YAML-konfigurasjonen er ikkje støtta"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "NAD YAML-konfigurasjonen din brukar `type: TCP`, som ikkje er støtta av denne tilpassa integrasjonen. Denne tilpassa integrasjonen erstattar den innebygde NAD-integrasjonen, så denne eininga er ikkje lenger tilgjengeleg.\n\nAvinstaller den tilpassa NAD-integrasjonen og start Home Assistant på nytt for å bruke den innebygde integrasjonen igjen.",
+            "title": "NAD TCP-protokollen er ikkje støtta"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Kanal 0 (kundekode 0x877C)",
+                "1": "Kanal 1 (kundekode 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Sender ein kommando til NAD-eininga og returnerer svaret.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "NAD-eininga kommandoen skal sendast til.",
+                    "name": "Eining"
+                },
+                "operator": {
+                    "description": "? for å spørje, = for å setje, + for å auke, - for å minke.",
+                    "name": "Operator"
+                },
+                "setting": {
+                    "description": "Innstillinga, til dømes Main.Volume.",
+                    "name": "Innstilling"
+                },
+                "value": {
+                    "description": "Verdien, berre brukt med operatoren =.",
+                    "name": "Verdi"
+                }
+            },
+            "name": "Send kommando"
+        },
+        "send_ir": {
+            "description": "Sender ein IR-kode til NAD-eininga eller sona via den serielle tilkoplinga eller nettverkstilkoplinga.",
+            "fields": {
+                "channel": {
+                    "description": "IR-kanalen koden skal sendast på. La stå tomt for å sende koden utan å velje ein kanal.",
+                    "name": "Kanal"
+                },
+                "code": {
+                    "description": "IR-koden som skal sendast, i desimal.",
+                    "name": "Kode"
+                },
+                "device_id": {
+                    "description": "NAD-eininga eller sona IR-koden skal sendast til.",
+                    "name": "Eining"
+                }
+            },
+            "name": "Send IR-kode"
+        }
+    }
+}

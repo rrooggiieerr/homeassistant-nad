@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Սարքն արդեն կարգավորված է",
+            "cannot_connect": "Չհաջողվեց միանալ"
+        },
+        "error": {
+            "cannot_connect": "Չհաջողվեց միանալ",
+            "not_same_device": "Սարքը, որին միացել եք, նույն NAD սարքը չէ, որը նախկինում կարգավորվել էր։",
+            "unknown": "Անսպասելի սխալ"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Ցանկանու՞մ եք կարգավորել {name}-ը\n\nԵս շատ ժամանակ և ջանք եմ ներդրել այս ինտեգրման մշակման և սպասարկման մեջ։ Եթե այն օգտակար է ձեզ համար, խնդրում եմ մտածեք դրա հետագա զարգացմանն աջակցելու մասին՝ [հովանավորելով ինձ GitHub-ում]({github_sponsors_url}) կամ [ինձ մի բաժակ սուրճ հյուրասիրելով ☕️]({buymeacoffee_url})։\n\nՁեր աջակցությունը մեծապես գնահատվում է և օգնում է ինձ մոտիվացված մնալ՝ շարունակելու այս ինտեգրման մշակումն ու սպասարկումը։",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Սերիական պորտ"
+                },
+                "data_description": {
+                    "serial_port": "Սերիական պորտը, որին միացված է NAD սարքը, կամ telnet կապի կամ սերիական-ցանցային կամրջի URL (օր.՝ socket://192.0.2.1:23)։"
+                },
+                "description": "Ես շատ ժամանակ և ջանք եմ ներդրել այս ինտեգրման մշակման և սպասարկման մեջ։ Եթե այն օգտակար է ձեզ համար, խնդրում եմ մտածեք դրա հետագա զարգացմանն աջակցելու մասին՝ [հովանավորելով ինձ GitHub-ում]({github_sponsors_url}) կամ [ինձ մի բաժակ սուրճ հյուրասիրելով ☕️]({buymeacoffee_url})։\n\nՁեր աջակցությունը մեծապես գնահատվում է և օգնում է ինձ մոտիվացված մնալ՝ շարունակելու այս ինտեգրման մշակումն ու սպասարկումը։",
+                "title": "Վերակարգավորել {title}-ը"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Սերիական պորտ"
+                },
+                "data_description": {
+                    "serial_port": "Սերիական պորտը, որին միացված է NAD սարքը, կամ telnet կապի կամ սերիական-ցանցային կամրջի URL (օր.՝ socket://192.0.2.1:23)։"
+                },
+                "description": "Ես շատ ժամանակ և ջանք եմ ներդրել այս ինտեգրման մշակման և սպասարկման մեջ։ Եթե այն օգտակար է ձեզ համար, խնդրում եմ մտածեք դրա հետագա զարգացմանն աջակցելու մասին՝ [հովանավորելով ինձ GitHub-ում]({github_sponsors_url}) կամ [ինձ մի բաժակ սուրճ հյուրասիրելով ☕️]({buymeacoffee_url})։\n\nՁեր աջակցությունը մեծապես գնահատվում է և օգնում է ինձ մոտիվացված մնալ՝ շարունակելու այս ինտեգրման մշակումն ու սպասարկումը։",
+                "title": "Միանալ NAD սարքին"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Ուժեղարարը գերտաքացել է"
+            },
+            "main_audio_lock": {
+                "name": "Ձայնի կողպում"
+            },
+            "main_error_amp": {
+                "name": "Ուժեղարարի սխալ"
+            },
+            "main_error_misc_left": {
+                "name": "Ձախ ալիքի սխալ"
+            },
+            "main_error_misc_right": {
+                "name": "Աջ ալիքի սխալ"
+            },
+            "main_error_overload_left": {
+                "name": "Ձախ ալիքի գերբեռնվածություն"
+            },
+            "main_error_overload_right": {
+                "name": "Աջ ալիքի գերբեռնվածություն"
+            },
+            "main_error_temp_left": {
+                "name": "Ձախ ալիքի ջերմաստիճան"
+            },
+            "main_error_temp_right": {
+                "name": "Աջ ալիքի ջերմաստիճան"
+            },
+            "main_error_voltage": {
+                "name": "Լարման սխալ"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Փոփոխական հոսանքի հայտնաբերման խափանում"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Ձախ ուժեղարարի պաշտպանություն"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Աջ ուժեղարարի պաշտպանություն"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Սնուցման աղբյուրի խափանում"
+            },
+            "main_headphone": {
+                "name": "Ականջակալներ"
+            },
+            "main_video_hdr": {
+                "name": "Տեսանյութի HDR"
+            },
+            "main_video_lock": {
+                "name": "Տեսանյութի կողպում"
+            },
+            "ui_upgrade_available": {
+                "name": "Հասանելի է որոնվածի թարմացում"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ շեղում"
+            },
+            "main_bass": {
+                "name": "Բաս"
+            },
+            "main_brightness": {
+                "name": "Էկրանի պայծառություն"
+            },
+            "main_center_dialog": {
+                "name": "Կենտրոնական երկխոսություն"
+            },
+            "main_crossover": {
+                "name": "Սաբվուֆերի բաժանման հաճախականություն"
+            },
+            "main_dirac": {
+                "name": "Dirac ֆիլտր"
+            },
+            "main_distance_back_left": {
+                "name": "Հեռավորություն հետևի ձախ"
+            },
+            "main_distance_back_right": {
+                "name": "Հեռավորություն հետևի աջ"
+            },
+            "main_distance_center": {
+                "name": "Հեռավորություն կենտրոն"
+            },
+            "main_distance_left": {
+                "name": "Հեռավորություն ձախ"
+            },
+            "main_distance_right": {
+                "name": "Հեռավորություն աջ"
+            },
+            "main_distance_sub": {
+                "name": "Հեռավորություն սաբվուֆեր"
+            },
+            "main_distance_surround_left": {
+                "name": "Հեռավորություն շրջապատող ձախ"
+            },
+            "main_distance_surround_right": {
+                "name": "Հեռավորություն շրջապատող աջ"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby դինամիկ տիրույթի կառավարում"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS դինամիկ տիրույթի կառավարում"
+            },
+            "main_ir_channel": {
+                "name": "IR ալիք"
+            },
+            "main_level_back_left": {
+                "name": "Բարձրախոսի մակարդակ հետևի ձախ"
+            },
+            "main_level_back_right": {
+                "name": "Բարձրախոսի մակարդակ հետևի աջ"
+            },
+            "main_level_center": {
+                "name": "Բարձրախոսի մակարդակ կենտրոն"
+            },
+            "main_level_left": {
+                "name": "Բարձրախոսի մակարդակ ձախ"
+            },
+            "main_level_right": {
+                "name": "Բարձրախոսի մակարդակ աջ"
+            },
+            "main_level_sub": {
+                "name": "Սաբվուֆերի մակարդակ"
+            },
+            "main_level_surround_left": {
+                "name": "Բարձրախոսի մակարդակ շրջապատող ձախ"
+            },
+            "main_level_surround_right": {
+                "name": "Բարձրախոսի մակարդակ շրջապատող աջ"
+            },
+            "main_lip_sync_delay": {
+                "name": "Շուրթերի համաժամեցման ուշացում"
+            },
+            "main_sleep": {
+                "name": "Քնի ժամաչափ"
+            },
+            "main_speaker_back_config1": {
+                "name": "Հետևի բարձրախոսների քանակ"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Հետևի բարձրախոսների բաժանում"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Կենտրոնական բարձրախոսի բաժանում"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Առջևի բարձրախոսների բաժանում"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Շրջապատող բարձրախոսների բաժանում"
+            },
+            "main_subwoofer": {
+                "name": "Սաբվուֆերների քանակ"
+            },
+            "main_treble": {
+                "name": "Բարձր հաճախականություններ"
+            },
+            "main_trigger1_delay": {
+                "name": "Ձգան 1-ի ուշացում"
+            },
+            "main_trigger2_delay": {
+                "name": "Ձգան 2-ի ուշացում"
+            },
+            "main_trigger3_delay": {
+                "name": "Ձգան 3-ի ուշացում"
+            },
+            "main_trim_center": {
+                "name": "Ճշգրտման մակարդակ կենտրոն"
+            },
+            "main_trim_sub": {
+                "name": "Ճշգրտման մակարդակ սաբվուֆեր"
+            },
+            "main_trim_surround": {
+                "name": "Ճշգրտման մակարդակ շրջապատող"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD ջերմաստիճանի տող"
+            },
+            "main_video_brightness": {
+                "name": "Տեսապատկերի պայծառություն"
+            },
+            "main_video_contrast": {
+                "name": "Տեսապատկերի կոնտրաստ"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Տեսանյութի եզրերի բարելավման մակարդակ"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Տեսանյութի եզրերի բարելավման շեմ"
+            },
+            "main_video_noise_reduction": {
+                "name": "Տեսանյութի աղմուկի նվազեցում"
+            },
+            "source_analog_gain": {
+                "name": "{source} աղբյուրի անալոգային ուժեղացում"
+            },
+            "source_volume_fixed": {
+                "name": "{source} աղբյուրի ֆիքսված ձայնի ուժգնություն"
+            },
+            "tuner_am_frequency": {
+                "name": "Թյուների AM հաճախականություն"
+            },
+            "tuner_fm_frequency": {
+                "name": "Թյուների FM հաճախականություն"
+            },
+            "tuner_preset": {
+                "name": "Թյուների նախադրված կայան"
+            },
+            "tuner_xm_channel": {
+                "name": "Թյուների XM ալիք"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Ձգանի մուտք",
+                "state": {
+                    "all": "Բոլորը",
+                    "main": "Հիմնական",
+                    "zone2": "Գոտի 2",
+                    "zone3": "Գոտի 3",
+                    "zone4": "Գոտի 4"
+                }
+            },
+            "main_balance": {
+                "name": "Հավասարակշռություն",
+                "state": {
+                    "0": "Կենտրոն",
+                    "1_0l": "Ձախ −1 dB",
+                    "1_0r": "Աջ −1 dB",
+                    "1l": "Ձախ −1 dB",
+                    "1r": "Աջ −1 dB",
+                    "2_0l": "Ձախ −2 dB",
+                    "2_0r": "Աջ −2 dB",
+                    "2l": "Ձախ −2 dB",
+                    "2r": "Աջ −2 dB",
+                    "3_0l": "Ձախ −3 dB",
+                    "3_0r": "Աջ −3 dB",
+                    "3l": "Ձախ −3 dB",
+                    "3r": "Աջ −3 dB",
+                    "4_0l": "Ձախ −4 dB",
+                    "4_0r": "Աջ −4 dB",
+                    "4l": "Ձախ −4 dB",
+                    "4r": "Աջ −4 dB",
+                    "5_0l": "Ձախ −5 dB",
+                    "5_0r": "Աջ −5 dB",
+                    "5l": "Ձախ −5 dB",
+                    "5r": "Աջ −5 dB",
+                    "6_0l": "Ձախ −6 dB",
+                    "6_0r": "Աջ −6 dB",
+                    "6l": "Ձախ −6 dB",
+                    "6r": "Աջ −6 dB",
+                    "7_0l": "Ձախ −7 dB",
+                    "7_0r": "Աջ −7 dB",
+                    "7l": "Ձախ −7 dB",
+                    "7r": "Աջ −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Էկրան",
+                "state": {
+                    "on": "Միշտ միացված",
+                    "temp": "Ժամանակավոր"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Անալոգային ազդանշանի լսման ռեժիմ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby ստերեո լսման ռեժիմ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby շրջապատող լսման ռեժիմ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS ստերեո լսման ռեժիմ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS շրջապատող լսման ռեժիմ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM ստերեո լսման ռեժիմ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM շրջապատող լսման ռեժիմ",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Հետևի բարձրախոսների չափ",
+                "state": {
+                    "large": "Մեծ",
+                    "off": "Անջատված",
+                    "small": "Փոքր"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Կենտրոնական բարձրախոսի չափ",
+                "state": {
+                    "large": "Մեծ",
+                    "off": "Անջատված",
+                    "small": "Փոքր"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Առջևի բարձրախոսների չափ",
+                "state": {
+                    "large": "Մեծ",
+                    "off": "Անջատված",
+                    "small": "Փոքր"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Շրջապատող բարձրախոսների չափ",
+                "state": {
+                    "large": "Մեծ",
+                    "off": "Անջատված",
+                    "small": "Փոքր"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Ձգան 1",
+                "state": {
+                    "main": "Հիմնական",
+                    "source": "Աղբյուր",
+                    "zone2": "Գոտի 2",
+                    "zone234": "Գոտիներ 2, 3 և 4",
+                    "zone3": "Գոտի 3",
+                    "zone4": "Գոտի 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Ձգան 2",
+                "state": {
+                    "main": "Հիմնական",
+                    "source": "Աղբյուր",
+                    "zone2": "Գոտի 2",
+                    "zone234": "Գոտիներ 2, 3 և 4",
+                    "zone3": "Գոտի 3",
+                    "zone4": "Գոտի 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Ձգան 3",
+                "state": {
+                    "main": "Հիմնական",
+                    "source": "Աղբյուր",
+                    "zone2": "Գոտի 2",
+                    "zone234": "Գոտիներ 2, 3 և 4",
+                    "zone3": "Գոտի 3",
+                    "zone4": "Գոտի 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Հիմնական VFD էկրան",
+                "state": {
+                    "on": "Միացված",
+                    "temp": "Ժամանակավոր"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD տող 1",
+                "state": {
+                    "audiocodec": "Աուդիո կոդեկ",
+                    "audiosourceformat": "Աուդիո աղբյուրի ձևաչափ",
+                    "listeningmode": "Լսման ռեժիմ",
+                    "mainsource": "Հիմնական աղբյուր",
+                    "off": "Անջատված",
+                    "volume": "Ձայնի ուժգնություն",
+                    "zone2source": "Գոտի 2-ի աղբյուր",
+                    "zone3source": "Գոտի 3-ի աղբյուր",
+                    "zone4source": "Գոտի 4-ի աղբյուր"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD տող 2",
+                "state": {
+                    "audiocodec": "Աուդիո կոդեկ",
+                    "audiosourceformat": "Աուդիո աղբյուրի ձևաչափ",
+                    "listeningmode": "Լսման ռեժիմ",
+                    "mainsource": "Հիմնական աղբյուր",
+                    "off": "Անջատված",
+                    "volume": "Ձայնի ուժգնություն",
+                    "zone2source": "Գոտի 2-ի աղբյուր",
+                    "zone3source": "Գոտի 3-ի աղբյուր",
+                    "zone4source": "Գոտի 4-ի աղբյուր"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Տեսանյութի կողմերի հարաբերակցության ռեժիմ",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Ձգել",
+                    "zoom": "Խոշորացում"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Տեսանյութի կողմերի հարաբերակցություն",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Տեսանյութի ռեժիմ",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Տեսանյութի կադրերի հաճախականություն",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Տեսանյութի լուծաչափ",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Ձայնի ուժգնության ցուցադրման ռեժիմ",
+                "state": {
+                    "decibel": "Դեցիբել",
+                    "percent": "Տոկոս"
+                }
+            },
+            "source_volume_control": {
+                "name": "{source} աղբյուրի ձայնի կառավարում",
+                "state": {
+                    "fixed": "Ֆիքսված",
+                    "variable": "Փոփոխական"
+                }
+            },
+            "tuner_band": {
+                "name": "Թյուների տիրույթ",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP տարբերակ"
+            },
+            "fpga_version": {
+                "name": "FPGA տարբերակ"
+            },
+            "main_audio_channels": {
+                "name": "Աուդիո ալիքներ"
+            },
+            "main_audio_codec": {
+                "name": "Աուդիո կոդեկ"
+            },
+            "main_audio_rate": {
+                "name": "Աուդիո ընտրանքային հաճախականություն"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth կոդեկ"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth սարք"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth ընդունող սարք"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth կարգավիճակ"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth տարբերակ"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth աշխատանքային ռեժիմ"
+            },
+            "main_temp_amp_left": {
+                "name": "Ձախ ուժեղարարի ջերմաստիճան"
+            },
+            "main_temp_amp_right": {
+                "name": "Աջ ուժեղարարի ջերմաստիճան"
+            },
+            "main_video_bits": {
+                "name": "Տեսանյութի գույնի խորություն"
+            },
+            "main_video_color": {
+                "name": "Տեսանյութի գույնի ձևաչափ"
+            },
+            "main_video_resolution": {
+                "name": "Տեսանյութի լուծաչափ"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB ծառայություն"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS անուն"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS տեքստ"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM ալիքի անուն"
+            },
+            "tuner_xm_name": {
+                "name": "XM անուն"
+            },
+            "tuner_xm_title": {
+                "name": "XM վերնագիր"
+            },
+            "uart_version": {
+                "name": "UART տարբերակ"
+            },
+            "ui_ip": {
+                "name": "IP հասցե"
+            },
+            "ui_lcd_version": {
+                "name": "LCD տարբերակ"
+            },
+            "ui_mac_eth0": {
+                "name": "Ethernet MAC հասցե"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC հասցե"
+            },
+            "ui_version": {
+                "name": "Ինտերֆեյսի տարբերակ"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Ավտոմատ հայտնաբերում"
+            },
+            "main_auto_standby": {
+                "name": "Ավտոմատ սպասման ռեժիմ"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC համակարգի ձայն"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC սնուցման կառավարում"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC մուտքի փոխարկում"
+            },
+            "main_control_standby": {
+                "name": "Կառավարվող սպասման ռեժիմ"
+            },
+            "main_dimmer": {
+                "name": "Առջևի VFD-ի մթնեցուցիչ"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Ուժեղացված բաս"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo հետևի"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo կենտրոն"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo առջևի"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo շրջապատող"
+            },
+            "main_lcd_display": {
+                "name": "LCD էկրան"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD ջերմաստիճանի ցուցադրում"
+            },
+            "main_speaker": {
+                "name": "Բարձրախոսների ելք"
+            },
+            "main_speaker_a": {
+                "name": "Բարձրախոսներ A"
+            },
+            "main_speaker_b": {
+                "name": "Բարձրախոսներ B"
+            },
+            "main_speaker_sub": {
+                "name": "Սաբվուֆեր"
+            },
+            "main_tape1": {
+                "name": "Ժապավեն 1"
+            },
+            "main_tone_defeat": {
+                "name": "Տոնի կառավարման շրջանցում"
+            },
+            "source_analog_bypass": {
+                "name": "{source} աղբյուրի անալոգային շրջանցում"
+            },
+            "source_auto_sense": {
+                "name": "{source} աղբյուրի ավտոմատ հայտնաբերում"
+            },
+            "source_enabled": {
+                "name": "{source} աղբյուրը միացված է"
+            },
+            "tuner_fm_mute": {
+                "name": "Թյուների FM ձայնազրկում"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth անուն"
+            },
+            "source10_name": {
+                "name": "Աղբյուր 10-ի անուն"
+            },
+            "source1_name": {
+                "name": "Աղբյուր 1-ի անուն"
+            },
+            "source2_name": {
+                "name": "Աղբյուր 2-ի անուն"
+            },
+            "source3_name": {
+                "name": "Աղբյուր 3-ի անուն"
+            },
+            "source4_name": {
+                "name": "Աղբյուր 4-ի անուն"
+            },
+            "source5_name": {
+                "name": "Աղբյուր 5-ի անուն"
+            },
+            "source6_name": {
+                "name": "Աղբյուր 6-ի անուն"
+            },
+            "source7_name": {
+                "name": "Աղբյուր 7-ի անուն"
+            },
+            "source8_name": {
+                "name": "Աղբյուր 8-ի անուն"
+            },
+            "source9_name": {
+                "name": "Աղբյուր 9-ի անուն"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Երկուական արձանագրությունը, որը որոշ NAD սարքեր, օրինակ՝ D շարքը, օգտագործում են TCP 50001 պորտում, ներկայումս չի աջակցվում։"
+        },
+        "cannot_connect": {
+            "message": "Հնարավոր չէ միանալ NAD սարքին {url} հասցեով։"
+        },
+        "command_failed": {
+            "message": "Չհաջողվեց ուղարկել հրամանը՝ {error}"
+        },
+        "communication_error": {
+            "message": "Սխալ NAD {name}-ի հետ կապի ժամանակ։"
+        },
+        "device_not_found": {
+            "message": "{device_id} սարքը չի գտնվել։"
+        },
+        "downgrade_not_supported": {
+            "message": "Այս կարգավորումը ստեղծվել է NAD ինտեգրման ավելի նոր տարբերակով և չի կարող օգտագործվել այս տարբերակով։"
+        },
+        "invalid_command": {
+            "message": "Անվավեր հրաման՝ {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name}-ը չի աջակցում IR կոդերի ուղարկում {setting}-ով։"
+        },
+        "not_same_device": {
+            "message": "Սարքը, որին միացել եք, նույն NAD սարքը չէ, որը նախկինում կարգավորվել էր։"
+        },
+        "timeout_error": {
+            "message": "NAD {name}-ի հետ կապի ժամանակը սպառվեց։"
+        },
+        "unknown_error": {
+            "message": "Անհայտ սխալ՝ {error}"
+        },
+        "unknown_source": {
+            "message": "Անհայտ աղբյուր {source}։"
+        },
+        "unreachable": {
+            "message": "NAD {name}-ը հասանելի չէ։"
+        },
+        "volume_range_unknown": {
+            "message": "Սարքի ձայնի ուժգնության տիրույթն անհայտ է, ձայնի ուժգնությունը հնարավոր չէ սահմանել։"
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD սարքը {title} կարգավորվել է այս հատուկ ինտեգրման ավելի վաղ տարբերակով՝ երկուական TCP արձանագրության միջոցով (օր.՝ D 7050)։ Այս հատուկ ինտեգրումը չի աջակցում այդ արձանագրությունը, ուստի սարքը հասանելի չէ։\n\nՀեռացրեք այս սարքը NAD ինտեգրումից։ Սարքը ներկառուցված NAD ինտեգրման հետ օգտագործելու համար ապատեղադրեք այս հատուկ ինտեգրումը և կարգավորեք սարքը YAML-ում։",
+            "title": "{title}-ը օգտագործում է չաջակցվող արձանագրություն"
+        },
+        "deprecated_yaml": {
+            "description": "NAD-ի կարգավորումը YAML-ի միջոցով չի աջակցվում այս հատուկ ինտեգրման կողմից։\n\nՁեր առկա YAML կարգավորումն ավտոմատ ներմուծվել է օգտատիրոջ ինտերֆեյս։\n\nԱյս խնդիրը լուծելու համար հեռացրեք `nad` կարգավորումը configuration.yaml ֆայլից և վերագործարկեք Home Assistant-ը։",
+            "title": "NAD YAML կարգավորումը չի աջակցվում"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "NAD-ի կարգավորումը YAML-ի միջոցով չի աջակցվում այս հատուկ ինտեգրման կողմից։ Ձեր YAML կարգավորումը ներմուծելիս {url} հասցեով սարքը հասանելի չէր։\n\nՀամոզվեք, որ սարքը հասանելի է, և վերագործարկեք Home Assistant-ը՝ կրկին փորձելու համար, կամ հեռացրեք `nad` կարգավորումը configuration.yaml-ից և կարգավորեք ինտեգրումը օգտատիրոջ ինտերֆեյսի միջոցով։",
+            "title": "NAD YAML կարգավորումը չի աջակցվում"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Ձեր NAD YAML կարգավորումն օգտագործում է `type: TCP`, որը չի աջակցվում այս հատուկ ինտեգրման կողմից։ Այս հատուկ ինտեգրումը փոխարինում է ներկառուցված NAD ինտեգրմանը, ուստի այս սարքն այլևս հասանելի չէ։\n\nԱպատեղադրեք NAD հատուկ ինտեգրումը և վերագործարկեք Home Assistant-ը՝ ներկառուցված ինտեգրումը կրկին օգտագործելու համար։",
+            "title": "NAD TCP արձանագրությունը չի աջակցվում"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Ալիք 0 (հաճախորդի կոդ 0x877C)",
+                "1": "Ալիք 1 (հաճախորդի կոդ 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Ուղարկում է հրաման NAD սարքին և վերադարձնում դրա պատասխանը։",
+            "fields": {
+                "config_entry_id": {
+                    "description": "NAD սարքը, որին պետք է ուղարկել հրամանը։",
+                    "name": "Սարք"
+                },
+                "operator": {
+                    "description": "? հարցման համար, = սահմանելու համար, + ավելացնելու համար, - նվազեցնելու համար։",
+                    "name": "Օպերատոր"
+                },
+                "setting": {
+                    "description": "Կարգավորումը, օրինակ՝ Main.Volume։",
+                    "name": "Իջնում է"
+                },
+                "value": {
+                    "description": "Արժեքը, օգտագործվում է միայն = օպերատորի հետ։",
+                    "name": "Արժեք"
+                }
+            },
+            "name": "Ուղարկել հրաման"
+        },
+        "send_ir": {
+            "description": "Ուղարկում է IR կոդ NAD սարքին կամ գոտուն սերիական կամ ցանցային կապի միջոցով։",
+            "fields": {
+                "channel": {
+                    "description": "IR ալիքը, որով պետք է ուղարկել կոդը։ Թողեք դատարկ՝ կոդն առանց ալիք ընտրելու ուղարկելու համար։",
+                    "name": "Ալիք"
+                },
+                "code": {
+                    "description": "Ուղարկվող IR կոդը՝ տասական տեսքով։",
+                    "name": "Կոդ"
+                },
+                "device_id": {
+                    "description": "NAD սարքը կամ գոտին, որին պետք է ուղարկել IR կոդը։",
+                    "name": "Սարք"
+                }
+            },
+            "name": "Ուղարկել IR կոդ"
+        }
+    }
+}

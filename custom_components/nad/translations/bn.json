@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "ডিভাইস ইতিমধ্যে কনফিগার করা আছে",
+            "cannot_connect": "সংযোগ করতে ব্যর্থ"
+        },
+        "error": {
+            "cannot_connect": "সংযোগ করতে ব্যর্থ",
+            "not_same_device": "আপনি যে ডিভাইসে সংযোগ করেছেন সেটি আগে কনফিগার করা NAD ডিভাইস নয়।",
+            "unknown": "অপ্রত্যাশিত ত্রুটি"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "আপনি কি {name} সেট আপ করতে চান?\n\nএই ইন্টিগ্রেশনটি তৈরি ও রক্ষণাবেক্ষণে আমি অনেক সময় ও শ্রম দিয়েছি। এটি আপনার কাজে লাগলে, অনুগ্রহ করে [GitHub-এ আমাকে স্পনসর করে]({github_sponsors_url}) অথবা [আমাকে এক কাপ কফি খাইয়ে ☕️]({buymeacoffee_url}) এর ধারাবাহিক উন্নয়নে সহায়তা করার কথা বিবেচনা করুন।\n\nআপনার সহায়তা অত্যন্ত প্রশংসিত এবং এই ইন্টিগ্রেশনটি তৈরি ও রক্ষণাবেক্ষণ চালিয়ে যেতে আমাকে অনুপ্রাণিত করে!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "সিরিয়াল পোর্ট"
+                },
+                "data_description": {
+                    "serial_port": "যে সিরিয়াল পোর্টে NAD ডিভাইসটি সংযুক্ত, অথবা telnet সংযোগ বা সিরিয়াল-থেকে-নেটওয়ার্ক ব্রিজের URL (যেমন socket://192.0.2.1:23)।"
+                },
+                "description": "এই ইন্টিগ্রেশনটি তৈরি ও রক্ষণাবেক্ষণে আমি অনেক সময় ও শ্রম দিয়েছি। এটি আপনার কাজে লাগলে, অনুগ্রহ করে [GitHub-এ আমাকে স্পনসর করে]({github_sponsors_url}) অথবা [আমাকে এক কাপ কফি খাইয়ে ☕️]({buymeacoffee_url}) এর ধারাবাহিক উন্নয়নে সহায়তা করার কথা বিবেচনা করুন।\n\nআপনার সহায়তা অত্যন্ত প্রশংসিত এবং এই ইন্টিগ্রেশনটি তৈরি ও রক্ষণাবেক্ষণ চালিয়ে যেতে আমাকে অনুপ্রাণিত করে!",
+                "title": "{title} পুনরায় কনফিগার করুন"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "সিরিয়াল পোর্ট"
+                },
+                "data_description": {
+                    "serial_port": "যে সিরিয়াল পোর্টে NAD ডিভাইসটি সংযুক্ত, অথবা telnet সংযোগ বা সিরিয়াল-থেকে-নেটওয়ার্ক ব্রিজের URL (যেমন socket://192.0.2.1:23)।"
+                },
+                "description": "এই ইন্টিগ্রেশনটি তৈরি ও রক্ষণাবেক্ষণে আমি অনেক সময় ও শ্রম দিয়েছি। এটি আপনার কাজে লাগলে, অনুগ্রহ করে [GitHub-এ আমাকে স্পনসর করে]({github_sponsors_url}) অথবা [আমাকে এক কাপ কফি খাইয়ে ☕️]({buymeacoffee_url}) এর ধারাবাহিক উন্নয়নে সহায়তা করার কথা বিবেচনা করুন।\n\nআপনার সহায়তা অত্যন্ত প্রশংসিত এবং এই ইন্টিগ্রেশনটি তৈরি ও রক্ষণাবেক্ষণ চালিয়ে যেতে আমাকে অনুপ্রাণিত করে!",
+                "title": "NAD ডিভাইসে সংযোগ করুন"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "অ্যামপ্লিফায়ার অতিরিক্ত গরম"
+            },
+            "main_audio_lock": {
+                "name": "অডিও লক"
+            },
+            "main_error_amp": {
+                "name": "অ্যামপ্লিফায়ার ত্রুটি"
+            },
+            "main_error_misc_left": {
+                "name": "বাম চ্যানেলের ত্রুটি"
+            },
+            "main_error_misc_right": {
+                "name": "ডান চ্যানেলের ত্রুটি"
+            },
+            "main_error_overload_left": {
+                "name": "বাম চ্যানেলে অতিরিক্ত লোড"
+            },
+            "main_error_overload_right": {
+                "name": "ডান চ্যানেলে অতিরিক্ত লোড"
+            },
+            "main_error_temp_left": {
+                "name": "বাম চ্যানেলের তাপমাত্রা"
+            },
+            "main_error_temp_right": {
+                "name": "ডান চ্যানেলের তাপমাত্রা"
+            },
+            "main_error_voltage": {
+                "name": "ভোল্টেজ ত্রুটি"
+            },
+            "main_fatal_ac_detect": {
+                "name": "AC শনাক্তকরণ ব্যর্থতা"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "বাম অ্যামপ্লিফায়ারের সুরক্ষা"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "ডান অ্যামপ্লিফায়ারের সুরক্ষা"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "পাওয়ার সাপ্লাই ব্যর্থতা"
+            },
+            "main_headphone": {
+                "name": "হেডফোন"
+            },
+            "main_video_hdr": {
+                "name": "ভিডিও HDR"
+            },
+            "main_video_lock": {
+                "name": "ভিডিও লক"
+            },
+            "ui_upgrade_available": {
+                "name": "ফার্মওয়্যার আপগ্রেড উপলব্ধ"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ অফসেট"
+            },
+            "main_bass": {
+                "name": "বেস"
+            },
+            "main_brightness": {
+                "name": "ডিসপ্লের উজ্জ্বলতা"
+            },
+            "main_center_dialog": {
+                "name": "সেন্টার ডায়ালগ"
+            },
+            "main_crossover": {
+                "name": "সাবউফার ক্রসওভার"
+            },
+            "main_dirac": {
+                "name": "Dirac ফিল্টার"
+            },
+            "main_distance_back_left": {
+                "name": "দূরত্ব পিছনে বাম"
+            },
+            "main_distance_back_right": {
+                "name": "দূরত্ব পিছনে ডান"
+            },
+            "main_distance_center": {
+                "name": "দূরত্ব সেন্টার"
+            },
+            "main_distance_left": {
+                "name": "দূরত্ব বাম"
+            },
+            "main_distance_right": {
+                "name": "দূরত্ব ডান"
+            },
+            "main_distance_sub": {
+                "name": "দূরত্ব সাবউফার"
+            },
+            "main_distance_surround_left": {
+                "name": "দূরত্ব সারাউন্ড বাম"
+            },
+            "main_distance_surround_right": {
+                "name": "দূরত্ব সারাউন্ড ডান"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby ডাইনামিক রেঞ্জ নিয়ন্ত্রণ"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS ডাইনামিক রেঞ্জ নিয়ন্ত্রণ"
+            },
+            "main_ir_channel": {
+                "name": "IR চ্যানেল"
+            },
+            "main_level_back_left": {
+                "name": "স্পিকার লেভেল পিছনে বাম"
+            },
+            "main_level_back_right": {
+                "name": "স্পিকার লেভেল পিছনে ডান"
+            },
+            "main_level_center": {
+                "name": "স্পিকার লেভেল সেন্টার"
+            },
+            "main_level_left": {
+                "name": "স্পিকার লেভেল বাম"
+            },
+            "main_level_right": {
+                "name": "স্পিকার লেভেল ডান"
+            },
+            "main_level_sub": {
+                "name": "সাবউফার লেভেল"
+            },
+            "main_level_surround_left": {
+                "name": "স্পিকার লেভেল সারাউন্ড বাম"
+            },
+            "main_level_surround_right": {
+                "name": "স্পিকার লেভেল সারাউন্ড ডান"
+            },
+            "main_lip_sync_delay": {
+                "name": "লিপ সিঙ্ক বিলম্ব"
+            },
+            "main_sleep": {
+                "name": "স্লিপ টাইমার"
+            },
+            "main_speaker_back_config1": {
+                "name": "পিছনের স্পিকারের সংখ্যা"
+            },
+            "main_speaker_back_frequency": {
+                "name": "পিছনের স্পিকারের ক্রসওভার"
+            },
+            "main_speaker_center_frequency": {
+                "name": "সেন্টার স্পিকারের ক্রসওভার"
+            },
+            "main_speaker_front_frequency": {
+                "name": "সামনের স্পিকারের ক্রসওভার"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "সারাউন্ড স্পিকারের ক্রসওভার"
+            },
+            "main_subwoofer": {
+                "name": "সাবউফারের সংখ্যা"
+            },
+            "main_treble": {
+                "name": "ট্রেবল"
+            },
+            "main_trigger1_delay": {
+                "name": "ট্রিগার 1 বিলম্ব"
+            },
+            "main_trigger2_delay": {
+                "name": "ট্রিগার 2 বিলম্ব"
+            },
+            "main_trigger3_delay": {
+                "name": "ট্রিগার 3 বিলম্ব"
+            },
+            "main_trim_center": {
+                "name": "ট্রিম লেভেল সেন্টার"
+            },
+            "main_trim_sub": {
+                "name": "ট্রিম লেভেল সাবউফার"
+            },
+            "main_trim_surround": {
+                "name": "ট্রিম লেভেল সারাউন্ড"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD তাপমাত্রা লাইন"
+            },
+            "main_video_brightness": {
+                "name": "ভিডিও উজ্জ্বলতা"
+            },
+            "main_video_contrast": {
+                "name": "ভিডিও কনট্রাস্ট"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "ভিডিও প্রান্ত উন্নয়ন লেভেল"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "ভিডিও প্রান্ত উন্নয়ন সীমা"
+            },
+            "main_video_noise_reduction": {
+                "name": "ভিডিও নয়েজ হ্রাস"
+            },
+            "source_analog_gain": {
+                "name": "উৎস {source} অ্যানালগ গেইন"
+            },
+            "source_volume_fixed": {
+                "name": "উৎস {source} নির্দিষ্ট ভলিউম"
+            },
+            "tuner_am_frequency": {
+                "name": "টিউনার AM ফ্রিকোয়েন্সি"
+            },
+            "tuner_fm_frequency": {
+                "name": "টিউনার FM ফ্রিকোয়েন্সি"
+            },
+            "tuner_preset": {
+                "name": "টিউনার প্রিসেট"
+            },
+            "tuner_xm_channel": {
+                "name": "টিউনার XM চ্যানেল"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "ট্রিগার ইনপুট",
+                "state": {
+                    "all": "সব",
+                    "main": "প্রধান",
+                    "zone2": "জোন 2",
+                    "zone3": "জোন 3",
+                    "zone4": "জোন 4"
+                }
+            },
+            "main_balance": {
+                "name": "ব্যালান্স",
+                "state": {
+                    "0": "মাঝখানে",
+                    "1_0l": "বাম −1 dB",
+                    "1_0r": "ডান −1 dB",
+                    "1l": "বাম −1 dB",
+                    "1r": "ডান −1 dB",
+                    "2_0l": "বাম −2 dB",
+                    "2_0r": "ডান −2 dB",
+                    "2l": "বাম −2 dB",
+                    "2r": "ডান −2 dB",
+                    "3_0l": "বাম −3 dB",
+                    "3_0r": "ডান −3 dB",
+                    "3l": "বাম −3 dB",
+                    "3r": "ডান −3 dB",
+                    "4_0l": "বাম −4 dB",
+                    "4_0r": "ডান −4 dB",
+                    "4l": "বাম −4 dB",
+                    "4r": "ডান −4 dB",
+                    "5_0l": "বাম −5 dB",
+                    "5_0r": "ডান −5 dB",
+                    "5l": "বাম −5 dB",
+                    "5r": "ডান −5 dB",
+                    "6_0l": "বাম −6 dB",
+                    "6_0r": "ডান −6 dB",
+                    "6l": "বাম −6 dB",
+                    "6r": "ডান −6 dB",
+                    "7_0l": "বাম −7 dB",
+                    "7_0r": "ডান −7 dB",
+                    "7l": "বাম −7 dB",
+                    "7r": "ডান −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "ডিসপ্লে",
+                "state": {
+                    "on": "সবসময় চালু",
+                    "temp": "অস্থায়ী"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "অ্যানালগ সিগন্যাল শোনার মোড",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby স্টেরিও শোনার মোড",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby সারাউন্ড শোনার মোড",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS স্টেরিও শোনার মোড",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS সারাউন্ড শোনার মোড",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM স্টেরিও শোনার মোড",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM সারাউন্ড শোনার মোড",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "পিছনের স্পিকারের আকার",
+                "state": {
+                    "large": "বড়",
+                    "off": "বন্ধ",
+                    "small": "ছোট"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "সেন্টার স্পিকারের আকার",
+                "state": {
+                    "large": "বড়",
+                    "off": "বন্ধ",
+                    "small": "ছোট"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "সামনের স্পিকারের আকার",
+                "state": {
+                    "large": "বড়",
+                    "off": "বন্ধ",
+                    "small": "ছোট"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "সারাউন্ড স্পিকারের আকার",
+                "state": {
+                    "large": "বড়",
+                    "off": "বন্ধ",
+                    "small": "ছোট"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "ট্রিগার 1",
+                "state": {
+                    "main": "প্রধান",
+                    "source": "উৎস",
+                    "zone2": "জোন 2",
+                    "zone234": "জোন 2, 3 এবং 4",
+                    "zone3": "জোন 3",
+                    "zone4": "জোন 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "ট্রিগার 2",
+                "state": {
+                    "main": "প্রধান",
+                    "source": "উৎস",
+                    "zone2": "জোন 2",
+                    "zone234": "জোন 2, 3 এবং 4",
+                    "zone3": "জোন 3",
+                    "zone4": "জোন 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "ট্রিগার 3",
+                "state": {
+                    "main": "প্রধান",
+                    "source": "উৎস",
+                    "zone2": "জোন 2",
+                    "zone234": "জোন 2, 3 এবং 4",
+                    "zone3": "জোন 3",
+                    "zone4": "জোন 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "প্রধান VFD ডিসপ্লে",
+                "state": {
+                    "on": "চালু",
+                    "temp": "অস্থায়ী"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD লাইন 1",
+                "state": {
+                    "audiocodec": "অডিও কোডেক",
+                    "audiosourceformat": "অডিও উৎসের ফরম্যাট",
+                    "listeningmode": "শোনার মোড",
+                    "mainsource": "প্রধান উৎস",
+                    "off": "বন্ধ",
+                    "volume": "ভলিউম",
+                    "zone2source": "জোন 2 উৎস",
+                    "zone3source": "জোন 3 উৎস",
+                    "zone4source": "জোন 4 উৎস"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD লাইন 2",
+                "state": {
+                    "audiocodec": "অডিও কোডেক",
+                    "audiosourceformat": "অডিও উৎসের ফরম্যাট",
+                    "listeningmode": "শোনার মোড",
+                    "mainsource": "প্রধান উৎস",
+                    "off": "বন্ধ",
+                    "volume": "ভলিউম",
+                    "zone2source": "জোন 2 উৎস",
+                    "zone3source": "জোন 3 উৎস",
+                    "zone4source": "জোন 4 উৎস"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "ভিডিও অ্যাসপেক্ট মোড",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "প্রসারিত করুন",
+                    "zoom": "জুম"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "ভিডিও অ্যাসপেক্ট অনুপাত",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "ভিডিও মোড",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "ভিডিও ফ্রেম রেট",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "ভিডিও রেজোলিউশন",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "ভলিউম প্রদর্শন মোড",
+                "state": {
+                    "decibel": "ডেসিবেল",
+                    "percent": "শতাংশ"
+                }
+            },
+            "source_volume_control": {
+                "name": "উৎস {source} ভলিউম নিয়ন্ত্রণ",
+                "state": {
+                    "fixed": "নির্দিষ্ট",
+                    "variable": "পরিবর্তনশীল"
+                }
+            },
+            "tuner_band": {
+                "name": "টিউনার ব্যান্ড",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP সংস্করণ"
+            },
+            "fpga_version": {
+                "name": "FPGA সংস্করণ"
+            },
+            "main_audio_channels": {
+                "name": "অডিও চ্যানেল"
+            },
+            "main_audio_codec": {
+                "name": "অডিও কোডেক"
+            },
+            "main_audio_rate": {
+                "name": "অডিও স্যাম্পল রেট"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth কোডেক"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth ডিভাইস"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth গ্রাহক ডিভাইস"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth অবস্থা"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth সংস্করণ"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth কাজের মোড"
+            },
+            "main_temp_amp_left": {
+                "name": "বাম অ্যামপ্লিফায়ারের তাপমাত্রা"
+            },
+            "main_temp_amp_right": {
+                "name": "ডান অ্যামপ্লিফায়ারের তাপমাত্রা"
+            },
+            "main_video_bits": {
+                "name": "ভিডিও রঙের গভীরতা"
+            },
+            "main_video_color": {
+                "name": "ভিডিও রঙের ফরম্যাট"
+            },
+            "main_video_resolution": {
+                "name": "ভিডিও রেজোলিউশন"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB পরিষেবা"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS নাম"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS টেক্সট"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM চ্যানেলের নাম"
+            },
+            "tuner_xm_name": {
+                "name": "XM নাম"
+            },
+            "tuner_xm_title": {
+                "name": "XM শিরোনাম"
+            },
+            "uart_version": {
+                "name": "UART সংস্করণ"
+            },
+            "ui_ip": {
+                "name": "আইপি ঠিকানা"
+            },
+            "ui_lcd_version": {
+                "name": "LCD সংস্করণ"
+            },
+            "ui_mac_eth0": {
+                "name": "ইথারনেট MAC ঠিকানা"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC ঠিকানা"
+            },
+            "ui_version": {
+                "name": "UI সংস্করণ"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "স্বয়ংক্রিয় শনাক্তকরণ"
+            },
+            "main_auto_standby": {
+                "name": "স্বয়ংক্রিয় স্ট্যান্ডবাই"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC সিস্টেম অডিও"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC পাওয়ার নিয়ন্ত্রণ"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC ইনপুট পরিবর্তন"
+            },
+            "main_control_standby": {
+                "name": "নিয়ন্ত্রিত স্ট্যান্ডবাই"
+            },
+            "main_dimmer": {
+                "name": "সামনের VFD ডিমার"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "উন্নত বেস"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo পিছনে"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo সেন্টার"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo সামনে"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo সারাউন্ড"
+            },
+            "main_lcd_display": {
+                "name": "LCD ডিসপ্লে"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD তাপমাত্রা প্রদর্শন"
+            },
+            "main_speaker": {
+                "name": "স্পিকার আউটপুট"
+            },
+            "main_speaker_a": {
+                "name": "স্পিকার A"
+            },
+            "main_speaker_b": {
+                "name": "স্পিকার B"
+            },
+            "main_speaker_sub": {
+                "name": "সাবউফার"
+            },
+            "main_tape1": {
+                "name": "টেপ 1"
+            },
+            "main_tone_defeat": {
+                "name": "টোন নিয়ন্ত্রণ বাইপাস"
+            },
+            "source_analog_bypass": {
+                "name": "উৎস {source} অ্যানালগ বাইপাস"
+            },
+            "source_auto_sense": {
+                "name": "উৎস {source} স্বয়ংক্রিয় শনাক্তকরণ"
+            },
+            "source_enabled": {
+                "name": "উৎস {source} সক্রিয়"
+            },
+            "tuner_fm_mute": {
+                "name": "টিউনার FM মিউট"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth নাম"
+            },
+            "source10_name": {
+                "name": "উৎস 10-এর নাম"
+            },
+            "source1_name": {
+                "name": "উৎস 1-এর নাম"
+            },
+            "source2_name": {
+                "name": "উৎস 2-এর নাম"
+            },
+            "source3_name": {
+                "name": "উৎস 3-এর নাম"
+            },
+            "source4_name": {
+                "name": "উৎস 4-এর নাম"
+            },
+            "source5_name": {
+                "name": "উৎস 5-এর নাম"
+            },
+            "source6_name": {
+                "name": "উৎস 6-এর নাম"
+            },
+            "source7_name": {
+                "name": "উৎস 7-এর নাম"
+            },
+            "source8_name": {
+                "name": "উৎস 8-এর নাম"
+            },
+            "source9_name": {
+                "name": "উৎস 9-এর নাম"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "কিছু NAD ডিভাইস, যেমন D সিরিজ, TCP পোর্ট 50001-এ যে বাইনারি প্রোটোকল ব্যবহার করে তা বর্তমানে সমর্থিত নয়।"
+        },
+        "cannot_connect": {
+            "message": "{url}-এ NAD ডিভাইসে সংযোগ করা যাচ্ছে না।"
+        },
+        "command_failed": {
+            "message": "কমান্ড পাঠাতে ব্যর্থ: {error}"
+        },
+        "communication_error": {
+            "message": "NAD {name}-এর সাথে যোগাযোগে ত্রুটি।"
+        },
+        "device_not_found": {
+            "message": "ডিভাইস {device_id} পাওয়া যায়নি।"
+        },
+        "downgrade_not_supported": {
+            "message": "এই কনফিগারেশনটি NAD ইন্টিগ্রেশনের একটি নতুন সংস্করণ দ্বারা তৈরি এবং এই সংস্করণ এটি ব্যবহার করতে পারে না।"
+        },
+        "invalid_command": {
+            "message": "অবৈধ কমান্ড: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} {setting} দিয়ে IR কোড পাঠানো সমর্থন করে না।"
+        },
+        "not_same_device": {
+            "message": "আপনি যে ডিভাইসে সংযোগ করেছেন সেটি আগে কনফিগার করা NAD ডিভাইস নয়।"
+        },
+        "timeout_error": {
+            "message": "NAD {name}-এর সাথে যোগাযোগের সময় শেষ হয়েছে।"
+        },
+        "unknown_error": {
+            "message": "অজানা ত্রুটি: {error}"
+        },
+        "unknown_source": {
+            "message": "অজানা উৎস {source}।"
+        },
+        "unreachable": {
+            "message": "NAD {name}-এ পৌঁছানো যাচ্ছে না।"
+        },
+        "volume_range_unknown": {
+            "message": "ডিভাইসের ভলিউম পরিসর অজানা, ভলিউম সেট করা যাবে না।"
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD ডিভাইস {title} বাইনারি TCP প্রোটোকল ব্যবহার করে এই কাস্টম ইন্টিগ্রেশনের একটি পুরোনো সংস্করণ দিয়ে কনফিগার করা হয়েছিল (যেমন D 7050)। এই কাস্টম ইন্টিগ্রেশন এই প্রোটোকল সমর্থন করে না, তাই ডিভাইসটি উপলব্ধ নয়।\n\nNAD ইন্টিগ্রেশন থেকে এই ডিভাইসটি সরান। এর পরিবর্তে বিল্ট-ইন NAD ইন্টিগ্রেশনের সাথে ডিভাইসটি ব্যবহার করতে, এই কাস্টম ইন্টিগ্রেশনটি আনইনস্টল করুন এবং YAML-এ ডিভাইসটি কনফিগার করুন।",
+            "title": "{title} একটি অসমর্থিত প্রোটোকল ব্যবহার করে"
+        },
+        "deprecated_yaml": {
+            "description": "YAML ব্যবহার করে NAD কনফিগার করা এই কাস্টম ইন্টিগ্রেশনে সমর্থিত নয়।\n\nআপনার বিদ্যমান YAML কনফিগারেশন স্বয়ংক্রিয়ভাবে UI-তে আমদানি করা হয়েছে।\n\nএই সমস্যাটি সমাধান করতে আপনার configuration.yaml ফাইল থেকে `nad` কনফিগারেশন সরান এবং Home Assistant পুনরায় চালু করুন।",
+            "title": "NAD YAML কনফিগারেশন সমর্থিত নয়"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "YAML ব্যবহার করে NAD কনফিগার করা এই কাস্টম ইন্টিগ্রেশনে সমর্থিত নয়। আপনার YAML কনফিগারেশন আমদানি করার সময় {url}-এ ডিভাইসে পৌঁছানো যায়নি।\n\nডিভাইসটি অ্যাক্সেসযোগ্য কিনা নিশ্চিত করুন এবং আবার চেষ্টা করতে Home Assistant পুনরায় চালু করুন, অথবা configuration.yaml থেকে `nad` কনফিগারেশন সরিয়ে UI-এর মাধ্যমে ইন্টিগ্রেশন সেট আপ করুন।",
+            "title": "NAD YAML কনফিগারেশন সমর্থিত নয়"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "আপনার NAD YAML কনফিগারেশন `type: TCP` ব্যবহার করে, যা এই কাস্টম ইন্টিগ্রেশনে সমর্থিত নয়। এই কাস্টম ইন্টিগ্রেশন বিল্ট-ইন NAD ইন্টিগ্রেশনের জায়গা নেয়, তাই এই ডিভাইসটি আর উপলব্ধ নয়।\n\nবিল্ট-ইন ইন্টিগ্রেশন আবার ব্যবহার করতে NAD কাস্টম ইন্টিগ্রেশন আনইনস্টল করুন এবং Home Assistant পুনরায় চালু করুন।",
+            "title": "NAD TCP প্রোটোকল সমর্থিত নয়"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "চ্যানেল 0 (গ্রাহক কোড 0x877C)",
+                "1": "চ্যানেল 1 (গ্রাহক কোড 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "NAD ডিভাইসে একটি কমান্ড পাঠায় এবং এর প্রতিক্রিয়া ফেরত দেয়।",
+            "fields": {
+                "config_entry_id": {
+                    "description": "যে NAD ডিভাইসে কমান্ড পাঠাতে হবে।",
+                    "name": "ডিভাইস"
+                },
+                "operator": {
+                    "description": "? জিজ্ঞাসার জন্য, = সেট করার জন্য, + বাড়ানোর জন্য, - কমানোর জন্য।",
+                    "name": "অপারেটর"
+                },
+                "setting": {
+                    "description": "সেটিং, যেমন Main.Volume।",
+                    "name": "সেটিং"
+                },
+                "value": {
+                    "description": "মান, শুধুমাত্র = অপারেটরের সাথে ব্যবহৃত হয়।",
+                    "name": "মান"
+                }
+            },
+            "name": "কমান্ড পাঠান"
+        },
+        "send_ir": {
+            "description": "সিরিয়াল বা নেটওয়ার্ক সংযোগের মাধ্যমে NAD ডিভাইস বা জোনে একটি IR কোড পাঠায়।",
+            "fields": {
+                "channel": {
+                    "description": "যে IR চ্যানেলে কোড পাঠাতে হবে। চ্যানেল নির্বাচন না করে কোড পাঠাতে খালি রাখুন।",
+                    "name": "চ্যানেল"
+                },
+                "code": {
+                    "description": "পাঠানোর জন্য IR কোড, দশমিকে।",
+                    "name": "কোড"
+                },
+                "device_id": {
+                    "description": "যে NAD ডিভাইস বা জোনে IR কোড পাঠাতে হবে।",
+                    "name": "ডিভাইস"
+                }
+            },
+            "name": "IR কোড পাঠান"
+        }
+    }
+}

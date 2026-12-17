@@ -20,8 +20,8 @@ values) live in that library, not in this repository.
   - One module per platform: `media_player.py`, `binary_sensor.py`,
     `number.py`, `select.py`, `sensor.py`, `switch.py`, and `text.py`.
   - `services.py`: the `nad.send_command` and `nad.send_ir` actions.
-  - `translations/en.json`: the English strings. There is no `strings.json`,
-    edit `en.json` directly.
+  - `translations/`: `en.json` holds the English strings, the other files the
+    translations. There is no `strings.json`, edit `en.json` directly.
   - `quality_scale.yaml`: the status of each quality scale rule.
 - `tests/`: the tests, run with `pytest-homeassistant`.
 - `README.md`: the user documentation, also shown on the Marketplace page.
@@ -100,6 +100,25 @@ values) live in that library, not in this repository.
   Marketplace page.
 - Update the README when a change affects what users see: features, entities,
   actions, known limitations, or troubleshooting.
+
+## Translations
+
+- `en.json` is the source. When you add, change, or remove a string in it, do the
+  same in every other translation file, so the keys stay the same in all of them.
+- There is a translation file for every language Home Assistant supports, see
+  `homeassistant/generated/languages.py`.
+- Keep translations that other people contributed. Check the git history of a
+  file before replacing a string.
+- Where Home Assistant already translates the same English text, use its
+  translation, from the translation files of the Home Assistant components.
+  Machine translate only what's left.
+- Keep placeholders like `{name}`, Markdown links, and code in backticks
+  unchanged.
+- Keep in English what the NAD device shows in English, like the listening
+  modes, and names and formats like Dolby, DTS, HDMI CEC, and 1080p.
+- Translations of select options are keyed by the slugified device value. When
+  a device configuration in `nad_serial` adds an enum value, add its option to
+  every translation file.
 
 ## Good practices
 

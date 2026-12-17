@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Pajisja është konfiguruar tashmë",
+            "cannot_connect": "Lidhja dështoi"
+        },
+        "error": {
+            "cannot_connect": "Lidhja dështoi",
+            "not_same_device": "Pajisja me të cilën u lidhët nuk është e njëjta pajisje NAD që u konfigurua më parë.",
+            "unknown": "Gabim i papritur"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Dëshironi të konfiguroni {name}?\n\nKam investuar shumë kohë dhe përpjekje në zhvillimin dhe mirëmbajtjen e këtij integrimi. Nëse ju duket i dobishëm, ju lutemi konsideroni ta mbështetni zhvillimin e tij të mëtejshëm duke [më sponsorizuar në GitHub]({github_sponsors_url}) ose [duke më blerë një kafe ☕️]({buymeacoffee_url}).\n\nMbështetja juaj vlerësohet shumë dhe më motivon të vazhdoj zhvillimin dhe mirëmbajtjen e këtij integrimi!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Porta serike"
+                },
+                "data_description": {
+                    "serial_port": "Porta serike me të cilën është lidhur pajisja NAD, ose një URL për lidhjen telnet ose urën serike-rrjet (p.sh. socket://192.0.2.1:23)."
+                },
+                "description": "Kam investuar shumë kohë dhe përpjekje në zhvillimin dhe mirëmbajtjen e këtij integrimi. Nëse ju duket i dobishëm, ju lutemi konsideroni ta mbështetni zhvillimin e tij të mëtejshëm duke [më sponsorizuar në GitHub]({github_sponsors_url}) ose [duke më blerë një kafe ☕️]({buymeacoffee_url}).\n\nMbështetja juaj vlerësohet shumë dhe më motivon të vazhdoj zhvillimin dhe mirëmbajtjen e këtij integrimi!",
+                "title": "Rikonfiguro {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Porta serike"
+                },
+                "data_description": {
+                    "serial_port": "Porta serike me të cilën është lidhur pajisja NAD, ose një URL për lidhjen telnet ose urën serike-rrjet (p.sh. socket://192.0.2.1:23)."
+                },
+                "description": "Kam investuar shumë kohë dhe përpjekje në zhvillimin dhe mirëmbajtjen e këtij integrimi. Nëse ju duket i dobishëm, ju lutemi konsideroni ta mbështetni zhvillimin e tij të mëtejshëm duke [më sponsorizuar në GitHub]({github_sponsors_url}) ose [duke më blerë një kafe ☕️]({buymeacoffee_url}).\n\nMbështetja juaj vlerësohet shumë dhe më motivon të vazhdoj zhvillimin dhe mirëmbajtjen e këtij integrimi!",
+                "title": "Lidhu me pajisjen NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Amplifikatori u mbinxeh"
+            },
+            "main_audio_lock": {
+                "name": "Bllokimi i audios"
+            },
+            "main_error_amp": {
+                "name": "Gabim i amplifikatorit"
+            },
+            "main_error_misc_left": {
+                "name": "Gabim i kanalit të majtë"
+            },
+            "main_error_misc_right": {
+                "name": "Gabim i kanalit të djathtë"
+            },
+            "main_error_overload_left": {
+                "name": "Mbingarkesë e kanalit të majtë"
+            },
+            "main_error_overload_right": {
+                "name": "Mbingarkesë e kanalit të djathtë"
+            },
+            "main_error_temp_left": {
+                "name": "Temperatura e kanalit të majtë"
+            },
+            "main_error_temp_right": {
+                "name": "Temperatura e kanalit të djathtë"
+            },
+            "main_error_voltage": {
+                "name": "Gabim tensioni"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Dështim i zbulimit të AC"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Mbrojtja e amplifikatorit të majtë"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Mbrojtja e amplifikatorit të djathtë"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Dështim i furnizimit me energji"
+            },
+            "main_headphone": {
+                "name": "Kufje"
+            },
+            "main_video_hdr": {
+                "name": "HDR i videos"
+            },
+            "main_video_lock": {
+                "name": "Bllokimi i videos"
+            },
+            "ui_upgrade_available": {
+                "name": "Përditësim i firmuerit i disponueshëm"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Zhvendosja e Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Bas"
+            },
+            "main_brightness": {
+                "name": "Ndriçimi i ekranit"
+            },
+            "main_center_dialog": {
+                "name": "Dialogu qendror"
+            },
+            "main_crossover": {
+                "name": "Frekuenca e ndarjes së subwoofer-it"
+            },
+            "main_dirac": {
+                "name": "Filtri Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Distanca prapa majtas"
+            },
+            "main_distance_back_right": {
+                "name": "Distanca prapa djathtas"
+            },
+            "main_distance_center": {
+                "name": "Distanca qendrore"
+            },
+            "main_distance_left": {
+                "name": "Distanca majtas"
+            },
+            "main_distance_right": {
+                "name": "Distanca djathtas"
+            },
+            "main_distance_sub": {
+                "name": "Distanca subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Distanca rrethuese majtas"
+            },
+            "main_distance_surround_right": {
+                "name": "Distanca rrethuese djathtas"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Kontrolli i gamës dinamike Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Kontrolli i gamës dinamike DTS"
+            },
+            "main_ir_channel": {
+                "name": "Kanali IR"
+            },
+            "main_level_back_left": {
+                "name": "Niveli i altoparlantit prapa majtas"
+            },
+            "main_level_back_right": {
+                "name": "Niveli i altoparlantit prapa djathtas"
+            },
+            "main_level_center": {
+                "name": "Niveli i altoparlantit qendror"
+            },
+            "main_level_left": {
+                "name": "Niveli i altoparlantit majtas"
+            },
+            "main_level_right": {
+                "name": "Niveli i altoparlantit djathtas"
+            },
+            "main_level_sub": {
+                "name": "Niveli i subwoofer-it"
+            },
+            "main_level_surround_left": {
+                "name": "Niveli i altoparlantit rrethues majtas"
+            },
+            "main_level_surround_right": {
+                "name": "Niveli i altoparlantit rrethues djathtas"
+            },
+            "main_lip_sync_delay": {
+                "name": "Vonesa e sinkronizimit të buzëve"
+            },
+            "main_sleep": {
+                "name": "Kohëmatësi i gjumit"
+            },
+            "main_speaker_back_config1": {
+                "name": "Numri i altoparlantëve të pasmë"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Ndarja e altoparlantëve të pasmë"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Ndarja e altoparlantit qendror"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Ndarja e altoparlantëve të përparmë"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Ndarja e altoparlantëve rrethues"
+            },
+            "main_subwoofer": {
+                "name": "Numri i subwoofer-ave"
+            },
+            "main_treble": {
+                "name": "Tinguj të lartë"
+            },
+            "main_trigger1_delay": {
+                "name": "Vonesa e nxitësit 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Vonesa e nxitësit 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Vonesa e nxitësit 3"
+            },
+            "main_trim_center": {
+                "name": "Niveli i rregullimit qendror"
+            },
+            "main_trim_sub": {
+                "name": "Niveli i rregullimit të subwoofer-it"
+            },
+            "main_trim_surround": {
+                "name": "Niveli i rregullimit rrethues"
+            },
+            "main_vfd_temp_line": {
+                "name": "Rreshti i temperaturës VFD"
+            },
+            "main_video_brightness": {
+                "name": "Ndriçimi i videos"
+            },
+            "main_video_contrast": {
+                "name": "Kontrasti i videos"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Niveli i përmirësimit të skajeve të videos"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Pragu i përmirësimit të skajeve të videos"
+            },
+            "main_video_noise_reduction": {
+                "name": "Reduktimi i zhurmës së videos"
+            },
+            "source_analog_gain": {
+                "name": "Përforcimi analog i burimit {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Volumi i fiksuar i burimit {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Frekuenca AM e sintonizuesit"
+            },
+            "tuner_fm_frequency": {
+                "name": "Frekuenca FM e sintonizuesit"
+            },
+            "tuner_preset": {
+                "name": "Paracaktimi i sintonizuesit"
+            },
+            "tuner_xm_channel": {
+                "name": "Kanali XM i sintonizuesit"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Hyrja e nxitësit",
+                "state": {
+                    "all": "Të gjitha",
+                    "main": "Kryesore",
+                    "zone2": "Zona 2",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_balance": {
+                "name": "Balanca",
+                "state": {
+                    "0": "Qendër",
+                    "1_0l": "Majtas −1 dB",
+                    "1_0r": "Djathtas −1 dB",
+                    "1l": "Majtas −1 dB",
+                    "1r": "Djathtas −1 dB",
+                    "2_0l": "Majtas −2 dB",
+                    "2_0r": "Djathtas −2 dB",
+                    "2l": "Majtas −2 dB",
+                    "2r": "Djathtas −2 dB",
+                    "3_0l": "Majtas −3 dB",
+                    "3_0r": "Djathtas −3 dB",
+                    "3l": "Majtas −3 dB",
+                    "3r": "Djathtas −3 dB",
+                    "4_0l": "Majtas −4 dB",
+                    "4_0r": "Djathtas −4 dB",
+                    "4l": "Majtas −4 dB",
+                    "4r": "Djathtas −4 dB",
+                    "5_0l": "Majtas −5 dB",
+                    "5_0r": "Djathtas −5 dB",
+                    "5l": "Majtas −5 dB",
+                    "5r": "Djathtas −5 dB",
+                    "6_0l": "Majtas −6 dB",
+                    "6_0r": "Djathtas −6 dB",
+                    "6l": "Majtas −6 dB",
+                    "6r": "Djathtas −6 dB",
+                    "7_0l": "Majtas −7 dB",
+                    "7_0r": "Djathtas −7 dB",
+                    "7l": "Majtas −7 dB",
+                    "7r": "Djathtas −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Ekrani",
+                "state": {
+                    "on": "Gjithmonë ndezur",
+                    "temp": "I përkohshëm"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Modaliteti i dëgjimit të sinjalit analog",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Modaliteti i dëgjimit Dolby stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Modaliteti i dëgjimit Dolby rrethues",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Modaliteti i dëgjimit DTS stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Modaliteti i dëgjimit DTS rrethues",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Modaliteti i dëgjimit PCM stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Modaliteti i dëgjimit PCM rrethues",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Madhësia e altoparlantëve të pasmë",
+                "state": {
+                    "large": "I madh",
+                    "off": "Fikur",
+                    "small": "I vogël"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Madhësia e altoparlantit qendror",
+                "state": {
+                    "large": "I madh",
+                    "off": "Fikur",
+                    "small": "I vogël"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Madhësia e altoparlantëve të përparmë",
+                "state": {
+                    "large": "I madh",
+                    "off": "Fikur",
+                    "small": "I vogël"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Madhësia e altoparlantëve rrethues",
+                "state": {
+                    "large": "I madh",
+                    "off": "Fikur",
+                    "small": "I vogël"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Nxitësi 1",
+                "state": {
+                    "main": "Kryesore",
+                    "source": "Burimi",
+                    "zone2": "Zona 2",
+                    "zone234": "Zonat 2, 3 dhe 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Nxitësi 2",
+                "state": {
+                    "main": "Kryesore",
+                    "source": "Burimi",
+                    "zone2": "Zona 2",
+                    "zone234": "Zonat 2, 3 dhe 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Nxitësi 3",
+                "state": {
+                    "main": "Kryesore",
+                    "source": "Burimi",
+                    "zone2": "Zona 2",
+                    "zone234": "Zonat 2, 3 dhe 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Ekrani kryesor VFD",
+                "state": {
+                    "on": "Ndezur",
+                    "temp": "I përkohshëm"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Rreshti VFD 1",
+                "state": {
+                    "audiocodec": "Kodeku i audios",
+                    "audiosourceformat": "Formati i burimit të audios",
+                    "listeningmode": "Modaliteti i dëgjimit",
+                    "mainsource": "Burimi kryesor",
+                    "off": "Fikur",
+                    "volume": "Volumi",
+                    "zone2source": "Burimi i zonës 2",
+                    "zone3source": "Burimi i zonës 3",
+                    "zone4source": "Burimi i zonës 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Rreshti VFD 2",
+                "state": {
+                    "audiocodec": "Kodeku i audios",
+                    "audiosourceformat": "Formati i burimit të audios",
+                    "listeningmode": "Modaliteti i dëgjimit",
+                    "mainsource": "Burimi kryesor",
+                    "off": "Fikur",
+                    "volume": "Volumi",
+                    "zone2source": "Burimi i zonës 2",
+                    "zone3source": "Burimi i zonës 3",
+                    "zone4source": "Burimi i zonës 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Modaliteti i raportit të pamjes së videos",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Shtrije",
+                    "zoom": "Zmadhim"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Raporti i pamjes së videos",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Modaliteti i videos",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Shpejtësia e kuadrove të videos",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Rezolucioni i videos",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Modaliteti i shfaqjes së volumit",
+                "state": {
+                    "decibel": "Decibel",
+                    "percent": "Përqindje"
+                }
+            },
+            "source_volume_control": {
+                "name": "Kontrolli i volumit të burimit {source}",
+                "state": {
+                    "fixed": "I fiksuar",
+                    "variable": "I ndryshueshëm"
+                }
+            },
+            "tuner_band": {
+                "name": "Brezi i sintonizuesit",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Versioni DSP"
+            },
+            "fpga_version": {
+                "name": "Versioni FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Kanalet e audios"
+            },
+            "main_audio_codec": {
+                "name": "Kodeku i audios"
+            },
+            "main_audio_rate": {
+                "name": "Shpejtësia e mostrimit të audios"
+            },
+            "main_bt_codec": {
+                "name": "Kodeku Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Pajisja Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Pajisja marrëse Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Statusi Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Versioni Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Modaliteti i punës Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Temperatura e amplifikatorit të majtë"
+            },
+            "main_temp_amp_right": {
+                "name": "Temperatura e amplifikatorit të djathtë"
+            },
+            "main_video_bits": {
+                "name": "Thellësia e ngjyrave të videos"
+            },
+            "main_video_color": {
+                "name": "Formati i ngjyrave të videos"
+            },
+            "main_video_resolution": {
+                "name": "Rezolucioni i videos"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Shërbimi DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Emri FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Teksti FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Emri i kanalit XM"
+            },
+            "tuner_xm_name": {
+                "name": "Emri XM"
+            },
+            "tuner_xm_title": {
+                "name": "Titulli XM"
+            },
+            "uart_version": {
+                "name": "Versioni UART"
+            },
+            "ui_ip": {
+                "name": "Adresa IP"
+            },
+            "ui_lcd_version": {
+                "name": "Versioni LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "Adresa MAC e Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "Adresa MAC e Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Versioni i ndërfaqes"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Zbulim automatik"
+            },
+            "main_auto_standby": {
+                "name": "Gatishmëri automatike"
+            },
+            "main_cec_audio": {
+                "name": "Audio e sistemit HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Kontrolli i energjisë HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Ndërrimi i hyrjeve HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Gatishmëri e kontrolluar"
+            },
+            "main_dimmer": {
+                "name": "Zbehësi i VFD-së së përparme"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Bas i përforcuar"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo të pasme"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo qendror"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo të përparme"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo rrethuese"
+            },
+            "main_lcd_display": {
+                "name": "Ekrani LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Shfaqja e temperaturës OSD"
+            },
+            "main_speaker": {
+                "name": "Dalja e altoparlantëve"
+            },
+            "main_speaker_a": {
+                "name": "Altoparlantët A"
+            },
+            "main_speaker_b": {
+                "name": "Altoparlantët B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Shiriti 1"
+            },
+            "main_tone_defeat": {
+                "name": "Anashkalimi i kontrollit të tonit"
+            },
+            "source_analog_bypass": {
+                "name": "Anashkalimi analog i burimit {source}"
+            },
+            "source_auto_sense": {
+                "name": "Zbulimi automatik i burimit {source}"
+            },
+            "source_enabled": {
+                "name": "Burimi {source} i aktivizuar"
+            },
+            "tuner_fm_mute": {
+                "name": "Heshtja FM e sintonizuesit"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Emri Bluetooth"
+            },
+            "source10_name": {
+                "name": "Emri i burimit 10"
+            },
+            "source1_name": {
+                "name": "Emri i burimit 1"
+            },
+            "source2_name": {
+                "name": "Emri i burimit 2"
+            },
+            "source3_name": {
+                "name": "Emri i burimit 3"
+            },
+            "source4_name": {
+                "name": "Emri i burimit 4"
+            },
+            "source5_name": {
+                "name": "Emri i burimit 5"
+            },
+            "source6_name": {
+                "name": "Emri i burimit 6"
+            },
+            "source7_name": {
+                "name": "Emri i burimit 7"
+            },
+            "source8_name": {
+                "name": "Emri i burimit 8"
+            },
+            "source9_name": {
+                "name": "Emri i burimit 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Protokolli binar që disa pajisje NAD, si seria D, përdorin në portën TCP 50001 nuk mbështetet aktualisht."
+        },
+        "cannot_connect": {
+            "message": "Nuk mund të lidhet me pajisjen NAD në {url}."
+        },
+        "command_failed": {
+            "message": "Dërgimi i komandës dështoi: {error}"
+        },
+        "communication_error": {
+            "message": "Gabim në komunikimin me NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Pajisja {device_id} nuk u gjet."
+        },
+        "downgrade_not_supported": {
+            "message": "Ky konfigurim u krijua nga një version më i ri i integrimit NAD dhe nuk mund të përdoret nga ky version."
+        },
+        "invalid_command": {
+            "message": "Komandë e pavlefshme: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} nuk mbështet dërgimin e kodeve IR me {setting}."
+        },
+        "not_same_device": {
+            "message": "Pajisja me të cilën u lidhët nuk është e njëjta pajisje NAD që u konfigurua më parë."
+        },
+        "timeout_error": {
+            "message": "Komunikimi me NAD {name} skadoi."
+        },
+        "unknown_error": {
+            "message": "Gabim i panjohur: {error}"
+        },
+        "unknown_source": {
+            "message": "Burim i panjohur {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} nuk është i arritshëm."
+        },
+        "volume_range_unknown": {
+            "message": "Diapazoni i volumit të pajisjes është i panjohur, volumi nuk mund të vendoset."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Pajisja NAD {title} u konfigurua me një version të mëparshëm të këtij integrimi të personalizuar duke përdorur protokollin binar TCP (p.sh. D 7050). Ky integrim i personalizuar nuk e mbështet këtë protokoll, prandaj pajisja nuk është e disponueshme.\n\nHiqeni këtë pajisje nga integrimi NAD. Për ta përdorur pajisjen me integrimin e integruar NAD, çinstaloni këtë integrim të personalizuar dhe konfiguroni pajisjen në YAML.",
+            "title": "{title} përdor një protokoll të pambështetur"
+        },
+        "deprecated_yaml": {
+            "description": "Konfigurimi i NAD me YAML nuk mbështetet nga ky integrim i personalizuar.\n\nKonfigurimi juaj ekzistues YAML u importua automatikisht në ndërfaqen e përdoruesit.\n\nHiqni konfigurimin `nad` nga skedari configuration.yaml dhe rinisni Home Assistant për ta rregulluar këtë problem.",
+            "title": "Konfigurimi YAML i NAD nuk mbështetet"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Konfigurimi i NAD me YAML nuk mbështetet nga ky integrim i personalizuar. Gjatë importimit të konfigurimit tuaj YAML, pajisja në {url} nuk ishte e arritshme.\n\nSigurohuni që pajisja është e arritshme dhe rinisni Home Assistant për të provuar përsëri, ose hiqni konfigurimin `nad` nga configuration.yaml dhe konfiguroni integrimin përmes ndërfaqes së përdoruesit.",
+            "title": "Konfigurimi YAML i NAD nuk mbështetet"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Konfigurimi juaj YAML i NAD përdor `type: TCP`, i cili nuk mbështetet nga ky integrim i personalizuar. Ky integrim i personalizuar zëvendëson integrimin e integruar NAD, prandaj kjo pajisje nuk është më e disponueshme.\n\nÇinstaloni integrimin e personalizuar NAD dhe rinisni Home Assistant për të përdorur përsëri integrimin e integruar.",
+            "title": "Protokolli TCP i NAD nuk mbështetet"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Kanali 0 (kodi i klientit 0x877C)",
+                "1": "Kanali 1 (kodi i klientit 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Dërgon një komandë te pajisja NAD dhe kthen përgjigjen e saj.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Pajisja NAD te e cila dërgohet komanda.",
+                    "name": "Pajisja"
+                },
+                "operator": {
+                    "description": "? për pyetje, = për vendosje, + për rritje, - për ulje.",
+                    "name": "Operatori"
+                },
+                "setting": {
+                    "description": "Cilësimi, p.sh. Main.Volume.",
+                    "name": "Cilësimi"
+                },
+                "value": {
+                    "description": "Vlera, përdoret vetëm me operatorin =.",
+                    "name": "Vlera"
+                }
+            },
+            "name": "Dërgo komandë"
+        },
+        "send_ir": {
+            "description": "Dërgon një kod IR te pajisja NAD ose zona përmes lidhjes serike ose të rrjetit.",
+            "fields": {
+                "channel": {
+                    "description": "Kanali IR në të cilin dërgohet kodi. Lëreni bosh për të dërguar kodin pa zgjedhur kanal.",
+                    "name": "Kanali"
+                },
+                "code": {
+                    "description": "Kodi IR për t'u dërguar, në formë dhjetore.",
+                    "name": "Kodi"
+                },
+                "device_id": {
+                    "description": "Pajisja NAD ose zona te e cila dërgohet kodi IR.",
+                    "name": "Pajisja"
+                }
+            },
+            "name": "Dërgo kodin IR"
+        }
+    }
+}

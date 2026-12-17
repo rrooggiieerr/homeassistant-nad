@@ -32,13 +32,8 @@ jobs:
           else
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
           fi
-          # The previous tag, for the Full Changelog link: any tag for a release
-          # candidate, the previous final release for a final release
-          if [[ "$version" =~ [a-z] ]]; then
-            previous=$(git describe --tags --abbrev=0 2>/dev/null || true)
-          else
-            previous=$(git describe --tags --abbrev=0 --exclude='*[a-z]*' 2>/dev/null || true)
-          fi
+          # The last final release, for the Full Changelog link
+          previous=$(git describe --tags --abbrev=0 --exclude='*[a-z]*' 2>/dev/null || true)
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
           if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
             echo "released=true" >> "$GITHUB_OUTPUT"

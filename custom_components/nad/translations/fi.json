@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Laite on jo määritetty",
+            "cannot_connect": "Yhteyden muodostaminen epäonnistui"
+        },
+        "error": {
+            "cannot_connect": "Yhteyden muodostaminen epäonnistui",
+            "not_same_device": "Laite, johon yhdistit, ei ole sama NAD-laite, joka määritettiin aiemmin.",
+            "unknown": "Odottamaton virhe"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Haluatko määrittää laitteen {name}?\n\nOlen käyttänyt paljon aikaa ja vaivaa tämän integraation kehittämiseen ja ylläpitoon. Jos koet sen hyödylliseksi, harkitse sen jatkokehityksen tukemista [sponsoroimalla minua GitHubissa]({github_sponsors_url}) tai [tarjoamalla minulle kahvin ☕️]({buymeacoffee_url}).\n\nArvostan tukeasi suuresti, ja se auttaa minua pysymään motivoituneena jatkamaan tämän integraation kehittämistä ja ylläpitoa!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Sarjaportti"
+                },
+                "data_description": {
+                    "serial_port": "Sarjaportti, johon NAD-laite on liitetty, tai URL-osoite telnet-yhteydelle tai sarja-verkkosillalle (esim. socket://192.0.2.1:23)."
+                },
+                "description": "Olen käyttänyt paljon aikaa ja vaivaa tämän integraation kehittämiseen ja ylläpitoon. Jos koet sen hyödylliseksi, harkitse sen jatkokehityksen tukemista [sponsoroimalla minua GitHubissa]({github_sponsors_url}) tai [tarjoamalla minulle kahvin ☕️]({buymeacoffee_url}).\n\nArvostan tukeasi suuresti, ja se auttaa minua pysymään motivoituneena jatkamaan tämän integraation kehittämistä ja ylläpitoa!",
+                "title": "Määritä {title} uudelleen"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Sarjaportti"
+                },
+                "data_description": {
+                    "serial_port": "Sarjaportti, johon NAD-laite on liitetty, tai URL-osoite telnet-yhteydelle tai sarja-verkkosillalle (esim. socket://192.0.2.1:23)."
+                },
+                "description": "Olen käyttänyt paljon aikaa ja vaivaa tämän integraation kehittämiseen ja ylläpitoon. Jos koet sen hyödylliseksi, harkitse sen jatkokehityksen tukemista [sponsoroimalla minua GitHubissa]({github_sponsors_url}) tai [tarjoamalla minulle kahvin ☕️]({buymeacoffee_url}).\n\nArvostan tukeasi suuresti, ja se auttaa minua pysymään motivoituneena jatkamaan tämän integraation kehittämistä ja ylläpitoa!",
+                "title": "Yhdistä NAD-laitteeseen"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Vahvistin ylikuumentunut"
+            },
+            "main_audio_lock": {
+                "name": "Äänen lukitus"
+            },
+            "main_error_amp": {
+                "name": "Vahvistimen virhe"
+            },
+            "main_error_misc_left": {
+                "name": "Vasemman kanavan virhe"
+            },
+            "main_error_misc_right": {
+                "name": "Oikean kanavan virhe"
+            },
+            "main_error_overload_left": {
+                "name": "Vasemman kanavan ylikuormitus"
+            },
+            "main_error_overload_right": {
+                "name": "Oikean kanavan ylikuormitus"
+            },
+            "main_error_temp_left": {
+                "name": "Vasemman kanavan lämpötila"
+            },
+            "main_error_temp_right": {
+                "name": "Oikean kanavan lämpötila"
+            },
+            "main_error_voltage": {
+                "name": "Jännitevirhe"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Verkkojännitteen tunnistusvirhe"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Vasemman vahvistimen suojaus"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Oikean vahvistimen suojaus"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Virtalähteen vika"
+            },
+            "main_headphone": {
+                "name": "Kuulokkeet"
+            },
+            "main_video_hdr": {
+                "name": "Videon HDR"
+            },
+            "main_video_lock": {
+                "name": "Videon lukitus"
+            },
+            "ui_upgrade_available": {
+                "name": "Laiteohjelmistopäivitys saatavilla"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ -siirtymä"
+            },
+            "main_bass": {
+                "name": "Basso"
+            },
+            "main_brightness": {
+                "name": "Näytön kirkkaus"
+            },
+            "main_center_dialog": {
+                "name": "Keskikanavan dialogi"
+            },
+            "main_crossover": {
+                "name": "Subwooferin jakotaajuus"
+            },
+            "main_dirac": {
+                "name": "Dirac-suodin"
+            },
+            "main_distance_back_left": {
+                "name": "Etäisyys takavasen"
+            },
+            "main_distance_back_right": {
+                "name": "Etäisyys takaoikea"
+            },
+            "main_distance_center": {
+                "name": "Etäisyys keski"
+            },
+            "main_distance_left": {
+                "name": "Etäisyys vasen"
+            },
+            "main_distance_right": {
+                "name": "Etäisyys oikea"
+            },
+            "main_distance_sub": {
+                "name": "Etäisyys subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Etäisyys surround vasen"
+            },
+            "main_distance_surround_right": {
+                "name": "Etäisyys surround oikea"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby-dynamiikka-alueen säätö"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS-dynamiikka-alueen säätö"
+            },
+            "main_ir_channel": {
+                "name": "IR-kanava"
+            },
+            "main_level_back_left": {
+                "name": "Kaiuttimen taso takavasen"
+            },
+            "main_level_back_right": {
+                "name": "Kaiuttimen taso takaoikea"
+            },
+            "main_level_center": {
+                "name": "Kaiuttimen taso keski"
+            },
+            "main_level_left": {
+                "name": "Kaiuttimen taso vasen"
+            },
+            "main_level_right": {
+                "name": "Kaiuttimen taso oikea"
+            },
+            "main_level_sub": {
+                "name": "Kaiuttimen taso subwoofer"
+            },
+            "main_level_surround_left": {
+                "name": "Kaiuttimen taso surround vasen"
+            },
+            "main_level_surround_right": {
+                "name": "Kaiuttimen taso surround oikea"
+            },
+            "main_lip_sync_delay": {
+                "name": "Huulisynkronoinnin viive"
+            },
+            "main_sleep": {
+                "name": "Uniajastin"
+            },
+            "main_speaker_back_config1": {
+                "name": "Takakaiuttimien määrä"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Takakaiuttimien jakotaajuus"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Keskikaiuttimen jakotaajuus"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Etukaiuttimien jakotaajuus"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Surround-kaiuttimien jakotaajuus"
+            },
+            "main_subwoofer": {
+                "name": "Subwoofereiden määrä"
+            },
+            "main_treble": {
+                "name": "Diskantti"
+            },
+            "main_trigger1_delay": {
+                "name": "Liipaisimen 1 viive"
+            },
+            "main_trigger2_delay": {
+                "name": "Liipaisimen 2 viive"
+            },
+            "main_trigger3_delay": {
+                "name": "Liipaisimen 3 viive"
+            },
+            "main_trim_center": {
+                "name": "Keskikanavan hienosäätötaso"
+            },
+            "main_trim_sub": {
+                "name": "Subwooferin hienosäätötaso"
+            },
+            "main_trim_surround": {
+                "name": "Surroundin hienosäätötaso"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD-lämpötilarivi"
+            },
+            "main_video_brightness": {
+                "name": "Videon kirkkaus"
+            },
+            "main_video_contrast": {
+                "name": "Videon kontrasti"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Videon reunaterävöinnin taso"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Videon reunaterävöinnin kynnys"
+            },
+            "main_video_noise_reduction": {
+                "name": "Videon kohinanvaimennus"
+            },
+            "source_analog_gain": {
+                "name": "Lähteen {source} analoginen vahvistus"
+            },
+            "source_volume_fixed": {
+                "name": "Lähteen {source} kiinteä äänenvoimakkuus"
+            },
+            "tuner_am_frequency": {
+                "name": "Virittimen AM-taajuus"
+            },
+            "tuner_fm_frequency": {
+                "name": "Virittimen FM-taajuus"
+            },
+            "tuner_preset": {
+                "name": "Virittimen pikavalinta"
+            },
+            "tuner_xm_channel": {
+                "name": "Virittimen XM-kanava"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Liipaisintulo",
+                "state": {
+                    "all": "Kaikki",
+                    "main": "Ensisijainen",
+                    "zone2": "Alue 2",
+                    "zone3": "Alue 3",
+                    "zone4": "Alue 4"
+                }
+            },
+            "main_balance": {
+                "name": "Saldo",
+                "state": {
+                    "0": "Keskiasento",
+                    "1_0l": "Vasen −1 dB",
+                    "1_0r": "Oikea −1 dB",
+                    "1l": "Vasen −1 dB",
+                    "1r": "Oikea −1 dB",
+                    "2_0l": "Vasen −2 dB",
+                    "2_0r": "Oikea −2 dB",
+                    "2l": "Vasen −2 dB",
+                    "2r": "Oikea −2 dB",
+                    "3_0l": "Vasen −3 dB",
+                    "3_0r": "Oikea −3 dB",
+                    "3l": "Vasen −3 dB",
+                    "3r": "Oikea −3 dB",
+                    "4_0l": "Vasen −4 dB",
+                    "4_0r": "Oikea −4 dB",
+                    "4l": "Vasen −4 dB",
+                    "4r": "Oikea −4 dB",
+                    "5_0l": "Vasen −5 dB",
+                    "5_0r": "Oikea −5 dB",
+                    "5l": "Vasen −5 dB",
+                    "5r": "Oikea −5 dB",
+                    "6_0l": "Vasen −6 dB",
+                    "6_0r": "Oikea −6 dB",
+                    "6l": "Vasen −6 dB",
+                    "6r": "Oikea −6 dB",
+                    "7_0l": "Vasen −7 dB",
+                    "7_0r": "Oikea −7 dB",
+                    "7l": "Vasen −7 dB",
+                    "7r": "Oikea −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Näyttö",
+                "state": {
+                    "on": "Aina päällä",
+                    "temp": "Väliaikainen"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Analogisen signaalin kuuntelutila",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby stereo -kuuntelutila",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby surround -kuuntelutila",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS stereo -kuuntelutila",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS surround -kuuntelutila",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM stereo -kuuntelutila",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM surround -kuuntelutila",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Takakaiuttimien koko",
+                "state": {
+                    "large": "Iso",
+                    "off": "Pois",
+                    "small": "Pieni"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Keskikaiuttimen koko",
+                "state": {
+                    "large": "Iso",
+                    "off": "Pois",
+                    "small": "Pieni"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Etukaiuttimien koko",
+                "state": {
+                    "large": "Iso",
+                    "off": "Pois",
+                    "small": "Pieni"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Surround-kaiuttimien koko",
+                "state": {
+                    "large": "Iso",
+                    "off": "Pois",
+                    "small": "Pieni"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Liipaisin 1",
+                "state": {
+                    "main": "Ensisijainen",
+                    "source": "Lähde",
+                    "zone2": "Alue 2",
+                    "zone234": "Alueet 2, 3 ja 4",
+                    "zone3": "Alue 3",
+                    "zone4": "Alue 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Liipaisin 2",
+                "state": {
+                    "main": "Ensisijainen",
+                    "source": "Lähde",
+                    "zone2": "Alue 2",
+                    "zone234": "Alueet 2, 3 ja 4",
+                    "zone3": "Alue 3",
+                    "zone4": "Alue 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Liipaisin 3",
+                "state": {
+                    "main": "Ensisijainen",
+                    "source": "Lähde",
+                    "zone2": "Alue 2",
+                    "zone234": "Alueet 2, 3 ja 4",
+                    "zone3": "Alue 3",
+                    "zone4": "Alue 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Pää-VFD-näyttö",
+                "state": {
+                    "on": "Päällä",
+                    "temp": "Väliaikainen"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD-rivi 1",
+                "state": {
+                    "audiocodec": "Äänikoodekki",
+                    "audiosourceformat": "Äänilähteen muoto",
+                    "listeningmode": "Kuuntelutila",
+                    "mainsource": "Päälähde",
+                    "off": "Pois",
+                    "volume": "Äänenvoimakkuus",
+                    "zone2source": "Alueen 2 lähde",
+                    "zone3source": "Alueen 3 lähde",
+                    "zone4source": "Alueen 4 lähde"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD-rivi 2",
+                "state": {
+                    "audiocodec": "Äänikoodekki",
+                    "audiosourceformat": "Äänilähteen muoto",
+                    "listeningmode": "Kuuntelutila",
+                    "mainsource": "Päälähde",
+                    "off": "Pois",
+                    "volume": "Äänenvoimakkuus",
+                    "zone2source": "Alueen 2 lähde",
+                    "zone3source": "Alueen 3 lähde",
+                    "zone4source": "Alueen 4 lähde"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Videon kuvasuhdetila",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Venytä",
+                    "zoom": "Zoomaus"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Videon kuvasuhde",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Videotila",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Videon kuvataajuus",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Videon resoluutio",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Äänenvoimakkuuden näyttötila",
+                "state": {
+                    "decibel": "Desibeli",
+                    "percent": "Prosenttia"
+                }
+            },
+            "source_volume_control": {
+                "name": "Lähteen {source} äänenvoimakkuuden säätö",
+                "state": {
+                    "fixed": "Kiinteä",
+                    "variable": "Muuttuja"
+                }
+            },
+            "tuner_band": {
+                "name": "Virittimen taajuusalue",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP-versio"
+            },
+            "fpga_version": {
+                "name": "FPGA-versio"
+            },
+            "main_audio_channels": {
+                "name": "Äänikanavat"
+            },
+            "main_audio_codec": {
+                "name": "Äänikoodekki"
+            },
+            "main_audio_rate": {
+                "name": "Äänen näytteenottotaajuus"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth-koodekki"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth-laite"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth-vastaanotinlaite"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth-tila"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth-versio"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth-toimintatila"
+            },
+            "main_temp_amp_left": {
+                "name": "Vasemman vahvistimen lämpötila"
+            },
+            "main_temp_amp_right": {
+                "name": "Oikean vahvistimen lämpötila"
+            },
+            "main_video_bits": {
+                "name": "Videon värisyvyys"
+            },
+            "main_video_color": {
+                "name": "Videon väriformaatti"
+            },
+            "main_video_resolution": {
+                "name": "Videon resoluutio"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB-palvelu"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS -nimi"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS -teksti"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM-kanavan nimi"
+            },
+            "tuner_xm_name": {
+                "name": "XM-nimi"
+            },
+            "tuner_xm_title": {
+                "name": "XM-nimike"
+            },
+            "uart_version": {
+                "name": "UART-versio"
+            },
+            "ui_ip": {
+                "name": "IP-osoite"
+            },
+            "ui_lcd_version": {
+                "name": "LCD-versio"
+            },
+            "ui_mac_eth0": {
+                "name": "Ethernet-MAC-osoite"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi-MAC-osoite"
+            },
+            "ui_version": {
+                "name": "Käyttöliittymän versio"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Automaattinen tunnistus"
+            },
+            "main_auto_standby": {
+                "name": "Automaattinen valmiustila"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC -järjestelmä-ääni"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC -virranhallinta"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC -tulon vaihto"
+            },
+            "main_control_standby": {
+                "name": "Ohjattu valmiustila"
+            },
+            "main_dimmer": {
+                "name": "Etu-VFD:n himmennin"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Tehostettu basso"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo taka"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo keski"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo etu"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo surround"
+            },
+            "main_lcd_display": {
+                "name": "LCD-näyttö"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD-lämpötilanäyttö"
+            },
+            "main_speaker": {
+                "name": "Kaiutinlähtö"
+            },
+            "main_speaker_a": {
+                "name": "Kaiuttimet A"
+            },
+            "main_speaker_b": {
+                "name": "Kaiuttimet B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Nauha 1"
+            },
+            "main_tone_defeat": {
+                "name": "Sävynsäädön ohitus"
+            },
+            "source_analog_bypass": {
+                "name": "Lähteen {source} analoginen ohitus"
+            },
+            "source_auto_sense": {
+                "name": "Lähteen {source} automaattinen tunnistus"
+            },
+            "source_enabled": {
+                "name": "Lähde {source} käytössä"
+            },
+            "tuner_fm_mute": {
+                "name": "Virittimen FM-mykistys"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth-nimi"
+            },
+            "source10_name": {
+                "name": "Lähteen 10 nimi"
+            },
+            "source1_name": {
+                "name": "Lähteen 1 nimi"
+            },
+            "source2_name": {
+                "name": "Lähteen 2 nimi"
+            },
+            "source3_name": {
+                "name": "Lähteen 3 nimi"
+            },
+            "source4_name": {
+                "name": "Lähteen 4 nimi"
+            },
+            "source5_name": {
+                "name": "Lähteen 5 nimi"
+            },
+            "source6_name": {
+                "name": "Lähteen 6 nimi"
+            },
+            "source7_name": {
+                "name": "Lähteen 7 nimi"
+            },
+            "source8_name": {
+                "name": "Lähteen 8 nimi"
+            },
+            "source9_name": {
+                "name": "Lähteen 9 nimi"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Binääriprotokollaa, jota jotkin NAD-laitteet, kuten D-sarja, käyttävät TCP-portissa 50001, ei tällä hetkellä tueta."
+        },
+        "cannot_connect": {
+            "message": "Yhteyttä NAD-laitteeseen osoitteessa {url} ei voi muodostaa."
+        },
+        "command_failed": {
+            "message": "Komennon lähettäminen epäonnistui: {error}"
+        },
+        "communication_error": {
+            "message": "Virhe tiedonsiirrossa NAD-laitteen {name} kanssa."
+        },
+        "device_not_found": {
+            "message": "Laitetta {device_id} ei löytynyt."
+        },
+        "downgrade_not_supported": {
+            "message": "Tämä määritys on luotu NAD-integraation uudemmalla versiolla, eikä tämä versio voi käyttää sitä."
+        },
+        "invalid_command": {
+            "message": "Virheellinen komento: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} ei tue IR-koodien lähettämistä asetuksella {setting}."
+        },
+        "not_same_device": {
+            "message": "Laite, johon yhdistit, ei ole sama NAD-laite, joka määritettiin aiemmin."
+        },
+        "timeout_error": {
+            "message": "Tiedonsiirto NAD-laitteen {name} kanssa aikakatkaistiin."
+        },
+        "unknown_error": {
+            "message": "Tuntematon virhe: {error}"
+        },
+        "unknown_source": {
+            "message": "Tuntematon lähde {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} ei ole tavoitettavissa."
+        },
+        "volume_range_unknown": {
+            "message": "Laitteen äänenvoimakkuusalue on tuntematon, äänenvoimakkuutta ei voi asettaa."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD-laite {title} määritettiin tämän mukautetun integraation aiemmalla versiolla binääristä TCP-protokollaa käyttäen (esim. D 7050). Tämä mukautettu integraatio ei tue tätä protokollaa, joten laite ei ole käytettävissä.\n\nPoista tämä laite NAD-integraatiosta. Jos haluat käyttää laitetta sen sijaan sisäänrakennetun NAD-integraation kanssa, poista tämä mukautettu integraatio ja määritä laite YAML-muodossa.",
+            "title": "{title} käyttää protokollaa, jota ei tueta"
+        },
+        "deprecated_yaml": {
+            "description": "NAD:n määrittämistä YAML:lla ei tueta tässä mukautetussa integraatiossa.\n\nOlemassa oleva YAML-määrityksesi on tuotu automaattisesti käyttöliittymään.\n\nPoista `nad`-määritys configuration.yaml-tiedostosta ja käynnistä Home Assistant uudelleen ongelman korjaamiseksi.",
+            "title": "NAD:n YAML-määritystä ei tueta"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "NAD:n määrittämistä YAML:lla ei tueta tässä mukautetussa integraatiossa. YAML-määrityksesi tuonnin aikana laitetta osoitteessa {url} ei tavoitettu.\n\nVarmista, että laite on tavoitettavissa, ja käynnistä Home Assistant uudelleen yrittääksesi uudelleen, tai poista `nad`-määritys configuration.yaml-tiedostosta ja määritä integraatio käyttöliittymän kautta.",
+            "title": "NAD:n YAML-määritystä ei tueta"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "NAD:n YAML-määrityksesi käyttää asetusta `type: TCP`, jota tämä mukautettu integraatio ei tue. Tämä mukautettu integraatio korvaa sisäänrakennetun NAD-integraation, joten tämä laite ei ole enää käytettävissä.\n\nPoista mukautettu NAD-integraatio ja käynnistä Home Assistant uudelleen käyttääksesi sisäänrakennettua integraatiota jälleen.",
+            "title": "NAD:n TCP-protokollaa ei tueta"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Kanava 0 (asiakaskoodi 0x877C)",
+                "1": "Kanava 1 (asiakaskoodi 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Lähettää komennon NAD-laitteeseen ja palauttaa sen vastauksen.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "NAD-laite, johon komento lähetetään.",
+                    "name": "Laite"
+                },
+                "operator": {
+                    "description": "? kysyy, = asettaa, + kasvattaa, - vähentää.",
+                    "name": "Operaattori"
+                },
+                "setting": {
+                    "description": "Asetus, esimerkiksi Main.Volume.",
+                    "name": "Asetus"
+                },
+                "value": {
+                    "description": "Arvo, käytetään vain operaattorin = kanssa.",
+                    "name": "Arvo"
+                }
+            },
+            "name": "Lähetä komento"
+        },
+        "send_ir": {
+            "description": "Lähettää IR-koodin NAD-laitteeseen tai alueelle sarja- tai verkkoyhteyden kautta.",
+            "fields": {
+                "channel": {
+                    "description": "IR-kanava, jolla koodi lähetetään. Jätä tyhjäksi lähettääksesi koodin valitsematta kanavaa.",
+                    "name": "Kanava"
+                },
+                "code": {
+                    "description": "Lähetettävä IR-koodi desimaalina.",
+                    "name": "Koodi"
+                },
+                "device_id": {
+                    "description": "NAD-laite tai alue, johon IR-koodi lähetetään.",
+                    "name": "Laite"
+                }
+            },
+            "name": "Lähetä IR-koodi"
+        }
+    }
+}

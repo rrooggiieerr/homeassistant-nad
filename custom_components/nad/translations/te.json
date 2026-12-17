@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "పరికరం ఇప్పటికే కాన్ఫిగర్ చేయబడింది",
+            "cannot_connect": "కనెక్ట్ చేయడం విఫలమైంది"
+        },
+        "error": {
+            "cannot_connect": "కనెక్ట్ చేయడం విఫలమైంది",
+            "not_same_device": "మీరు కనెక్ట్ చేసిన పరికరం ఇంతకు ముందు కాన్ఫిగర్ చేసిన NAD పరికరం కాదు.",
+            "unknown": "ఊహించని లోపం"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "మీరు {name} ను సెటప్ చేయాలనుకుంటున్నారా?\n\nఈ ఇంటిగ్రేషన్‌ను అభివృద్ధి చేయడానికి మరియు నిర్వహించడానికి నేను చాలా సమయం మరియు శ్రమను వెచ్చించాను. ఇది మీకు ఉపయోగకరంగా ఉంటే, [GitHub లో నన్ను స్పాన్సర్ చేయడం ద్వారా]({github_sponsors_url}) లేదా [నాకు ఒక కాఫీ కొనిపెట్టడం ద్వారా ☕️]({buymeacoffee_url}) దీని నిరంతర అభివృద్ధికి మద్దతు ఇవ్వడాన్ని పరిగణించండి.\n\nమీ మద్దతు ఎంతో విలువైనది మరియు ఈ ఇంటిగ్రేషన్‌ను అభివృద్ధి చేస్తూ, నిర్వహిస్తూ ఉండటానికి నాకు ప్రేరణనిస్తుంది!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "సీరియల్ పోర్ట్"
+                },
+                "data_description": {
+                    "serial_port": "NAD పరికరం కనెక్ట్ చేయబడిన సీరియల్ పోర్ట్, లేదా telnet కనెక్షన్ లేదా సీరియల్-నెట్‌వర్క్ బ్రిడ్జ్ కోసం URL (ఉదా. socket://192.0.2.1:23)."
+                },
+                "description": "ఈ ఇంటిగ్రేషన్‌ను అభివృద్ధి చేయడానికి మరియు నిర్వహించడానికి నేను చాలా సమయం మరియు శ్రమను వెచ్చించాను. ఇది మీకు ఉపయోగకరంగా ఉంటే, [GitHub లో నన్ను స్పాన్సర్ చేయడం ద్వారా]({github_sponsors_url}) లేదా [నాకు ఒక కాఫీ కొనిపెట్టడం ద్వారా ☕️]({buymeacoffee_url}) దీని నిరంతర అభివృద్ధికి మద్దతు ఇవ్వడాన్ని పరిగణించండి.\n\nమీ మద్దతు ఎంతో విలువైనది మరియు ఈ ఇంటిగ్రేషన్‌ను అభివృద్ధి చేస్తూ, నిర్వహిస్తూ ఉండటానికి నాకు ప్రేరణనిస్తుంది!",
+                "title": "{title} ను మళ్లీ కాన్ఫిగర్ చేయండి"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "సీరియల్ పోర్ట్"
+                },
+                "data_description": {
+                    "serial_port": "NAD పరికరం కనెక్ట్ చేయబడిన సీరియల్ పోర్ట్, లేదా telnet కనెక్షన్ లేదా సీరియల్-నెట్‌వర్క్ బ్రిడ్జ్ కోసం URL (ఉదా. socket://192.0.2.1:23)."
+                },
+                "description": "ఈ ఇంటిగ్రేషన్‌ను అభివృద్ధి చేయడానికి మరియు నిర్వహించడానికి నేను చాలా సమయం మరియు శ్రమను వెచ్చించాను. ఇది మీకు ఉపయోగకరంగా ఉంటే, [GitHub లో నన్ను స్పాన్సర్ చేయడం ద్వారా]({github_sponsors_url}) లేదా [నాకు ఒక కాఫీ కొనిపెట్టడం ద్వారా ☕️]({buymeacoffee_url}) దీని నిరంతర అభివృద్ధికి మద్దతు ఇవ్వడాన్ని పరిగణించండి.\n\nమీ మద్దతు ఎంతో విలువైనది మరియు ఈ ఇంటిగ్రేషన్‌ను అభివృద్ధి చేస్తూ, నిర్వహిస్తూ ఉండటానికి నాకు ప్రేరణనిస్తుంది!",
+                "title": "NAD పరికరానికి కనెక్ట్ చేయండి"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "యాంప్లిఫైయర్ అధికంగా వేడెక్కింది"
+            },
+            "main_audio_lock": {
+                "name": "ఆడియో లాక్"
+            },
+            "main_error_amp": {
+                "name": "యాంప్లిఫైయర్ లోపం"
+            },
+            "main_error_misc_left": {
+                "name": "ఎడమ ఛానెల్ లోపం"
+            },
+            "main_error_misc_right": {
+                "name": "కుడి ఛానెల్ లోపం"
+            },
+            "main_error_overload_left": {
+                "name": "ఎడమ ఛానెల్ ఓవర్‌లోడ్"
+            },
+            "main_error_overload_right": {
+                "name": "కుడి ఛానెల్ ఓవర్‌లోడ్"
+            },
+            "main_error_temp_left": {
+                "name": "ఎడమ ఛానెల్ ఉష్ణోగ్రత"
+            },
+            "main_error_temp_right": {
+                "name": "కుడి ఛానెల్ ఉష్ణోగ్రత"
+            },
+            "main_error_voltage": {
+                "name": "వోల్టేజ్ లోపం"
+            },
+            "main_fatal_ac_detect": {
+                "name": "AC గుర్తింపు వైఫల్యం"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "ఎడమ యాంప్లిఫైయర్ రక్షణ"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "కుడి యాంప్లిఫైయర్ రక్షణ"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "పవర్ సప్లై వైఫల్యం"
+            },
+            "main_headphone": {
+                "name": "హెడ్‌ఫోన్‌లు"
+            },
+            "main_video_hdr": {
+                "name": "వీడియో HDR"
+            },
+            "main_video_lock": {
+                "name": "వీడియో లాక్"
+            },
+            "ui_upgrade_available": {
+                "name": "ఫర్మ్‌వేర్ అప్‌గ్రేడ్ అందుబాటులో ఉంది"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ ఆఫ్‌సెట్"
+            },
+            "main_bass": {
+                "name": "బాస్"
+            },
+            "main_brightness": {
+                "name": "డిస్‌ప్లే ప్రకాశం"
+            },
+            "main_center_dialog": {
+                "name": "సెంటర్ డైలాగ్"
+            },
+            "main_crossover": {
+                "name": "సబ్‌వూఫర్ క్రాస్‌ఓవర్"
+            },
+            "main_dirac": {
+                "name": "Dirac ఫిల్టర్"
+            },
+            "main_distance_back_left": {
+                "name": "దూరం వెనుక ఎడమ"
+            },
+            "main_distance_back_right": {
+                "name": "దూరం వెనుక కుడి"
+            },
+            "main_distance_center": {
+                "name": "దూరం సెంటర్"
+            },
+            "main_distance_left": {
+                "name": "దూరం ఎడమ"
+            },
+            "main_distance_right": {
+                "name": "దూరం కుడి"
+            },
+            "main_distance_sub": {
+                "name": "దూరం సబ్‌వూఫర్"
+            },
+            "main_distance_surround_left": {
+                "name": "దూరం సరౌండ్ ఎడమ"
+            },
+            "main_distance_surround_right": {
+                "name": "దూరం సరౌండ్ కుడి"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby డైనమిక్ రేంజ్ నియంత్రణ"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS డైనమిక్ రేంజ్ నియంత్రణ"
+            },
+            "main_ir_channel": {
+                "name": "IR ఛానెల్"
+            },
+            "main_level_back_left": {
+                "name": "స్పీకర్ స్థాయి వెనుక ఎడమ"
+            },
+            "main_level_back_right": {
+                "name": "స్పీకర్ స్థాయి వెనుక కుడి"
+            },
+            "main_level_center": {
+                "name": "స్పీకర్ స్థాయి సెంటర్"
+            },
+            "main_level_left": {
+                "name": "స్పీకర్ స్థాయి ఎడమ"
+            },
+            "main_level_right": {
+                "name": "స్పీకర్ స్థాయి కుడి"
+            },
+            "main_level_sub": {
+                "name": "సబ్‌వూఫర్ స్థాయి"
+            },
+            "main_level_surround_left": {
+                "name": "స్పీకర్ స్థాయి సరౌండ్ ఎడమ"
+            },
+            "main_level_surround_right": {
+                "name": "స్పీకర్ స్థాయి సరౌండ్ కుడి"
+            },
+            "main_lip_sync_delay": {
+                "name": "లిప్ సింక్ ఆలస్యం"
+            },
+            "main_sleep": {
+                "name": "స్లీప్ టైమర్"
+            },
+            "main_speaker_back_config1": {
+                "name": "వెనుక స్పీకర్ల సంఖ్య"
+            },
+            "main_speaker_back_frequency": {
+                "name": "వెనుక స్పీకర్ల క్రాస్‌ఓవర్"
+            },
+            "main_speaker_center_frequency": {
+                "name": "సెంటర్ స్పీకర్ క్రాస్‌ఓవర్"
+            },
+            "main_speaker_front_frequency": {
+                "name": "ముందు స్పీకర్ల క్రాస్‌ఓవర్"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "సరౌండ్ స్పీకర్ల క్రాస్‌ఓవర్"
+            },
+            "main_subwoofer": {
+                "name": "సబ్‌వూఫర్‌ల సంఖ్య"
+            },
+            "main_treble": {
+                "name": "ట్రెబుల్"
+            },
+            "main_trigger1_delay": {
+                "name": "ట్రిగ్గర్ 1 ఆలస్యం"
+            },
+            "main_trigger2_delay": {
+                "name": "ట్రిగ్గర్ 2 ఆలస్యం"
+            },
+            "main_trigger3_delay": {
+                "name": "ట్రిగ్గర్ 3 ఆలస్యం"
+            },
+            "main_trim_center": {
+                "name": "ట్రిమ్ స్థాయి సెంటర్"
+            },
+            "main_trim_sub": {
+                "name": "ట్రిమ్ స్థాయి సబ్‌వూఫర్"
+            },
+            "main_trim_surround": {
+                "name": "ట్రిమ్ స్థాయి సరౌండ్"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD ఉష్ణోగ్రత పంక్తి"
+            },
+            "main_video_brightness": {
+                "name": "వీడియో ప్రకాశం"
+            },
+            "main_video_contrast": {
+                "name": "వీడియో కాంట్రాస్ట్"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "వీడియో అంచు మెరుగుదల స్థాయి"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "వీడియో అంచు మెరుగుదల పరిమితి"
+            },
+            "main_video_noise_reduction": {
+                "name": "వీడియో శబ్దం తగ్గింపు"
+            },
+            "source_analog_gain": {
+                "name": "మూలం {source} అనలాగ్ గెయిన్"
+            },
+            "source_volume_fixed": {
+                "name": "మూలం {source} స్థిర వాల్యూమ్"
+            },
+            "tuner_am_frequency": {
+                "name": "ట్యూనర్ AM ఫ్రీక్వెన్సీ"
+            },
+            "tuner_fm_frequency": {
+                "name": "ట్యూనర్ FM ఫ్రీక్వెన్సీ"
+            },
+            "tuner_preset": {
+                "name": "ట్యూనర్ ప్రీసెట్"
+            },
+            "tuner_xm_channel": {
+                "name": "ట్యూనర్ XM ఛానెల్"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "ట్రిగ్గర్ ఇన్‌పుట్",
+                "state": {
+                    "all": "అన్నీ",
+                    "main": "ప్రధాన",
+                    "zone2": "జోన్ 2",
+                    "zone3": "జోన్ 3",
+                    "zone4": "జోన్ 4"
+                }
+            },
+            "main_balance": {
+                "name": "బ్యాలెన్స్",
+                "state": {
+                    "0": "మధ్యలో",
+                    "1_0l": "ఎడమ −1 dB",
+                    "1_0r": "కుడి −1 dB",
+                    "1l": "ఎడమ −1 dB",
+                    "1r": "కుడి −1 dB",
+                    "2_0l": "ఎడమ −2 dB",
+                    "2_0r": "కుడి −2 dB",
+                    "2l": "ఎడమ −2 dB",
+                    "2r": "కుడి −2 dB",
+                    "3_0l": "ఎడమ −3 dB",
+                    "3_0r": "కుడి −3 dB",
+                    "3l": "ఎడమ −3 dB",
+                    "3r": "కుడి −3 dB",
+                    "4_0l": "ఎడమ −4 dB",
+                    "4_0r": "కుడి −4 dB",
+                    "4l": "ఎడమ −4 dB",
+                    "4r": "కుడి −4 dB",
+                    "5_0l": "ఎడమ −5 dB",
+                    "5_0r": "కుడి −5 dB",
+                    "5l": "ఎడమ −5 dB",
+                    "5r": "కుడి −5 dB",
+                    "6_0l": "ఎడమ −6 dB",
+                    "6_0r": "కుడి −6 dB",
+                    "6l": "ఎడమ −6 dB",
+                    "6r": "కుడి −6 dB",
+                    "7_0l": "ఎడమ −7 dB",
+                    "7_0r": "కుడి −7 dB",
+                    "7l": "ఎడమ −7 dB",
+                    "7r": "కుడి −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "డిస్‌ప్లే",
+                "state": {
+                    "on": "ఎల్లప్పుడూ ఆన్",
+                    "temp": "తాత్కాలికం"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "అనలాగ్ సిగ్నల్ వినే మోడ్",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby స్టీరియో వినే మోడ్",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby సరౌండ్ వినే మోడ్",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS స్టీరియో వినే మోడ్",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS సరౌండ్ వినే మోడ్",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM స్టీరియో వినే మోడ్",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM సరౌండ్ వినే మోడ్",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "వెనుక స్పీకర్ల పరిమాణం",
+                "state": {
+                    "large": "పెద్దది",
+                    "off": "ఆఫ్",
+                    "small": "చిన్నది"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "సెంటర్ స్పీకర్ పరిమాణం",
+                "state": {
+                    "large": "పెద్దది",
+                    "off": "ఆఫ్",
+                    "small": "చిన్నది"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "ముందు స్పీకర్ల పరిమాణం",
+                "state": {
+                    "large": "పెద్దది",
+                    "off": "ఆఫ్",
+                    "small": "చిన్నది"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "సరౌండ్ స్పీకర్ల పరిమాణం",
+                "state": {
+                    "large": "పెద్దది",
+                    "off": "ఆఫ్",
+                    "small": "చిన్నది"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "ట్రిగ్గర్ 1",
+                "state": {
+                    "main": "ప్రధాన",
+                    "source": "మూలం",
+                    "zone2": "జోన్ 2",
+                    "zone234": "జోన్ 2, 3 మరియు 4",
+                    "zone3": "జోన్ 3",
+                    "zone4": "జోన్ 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "ట్రిగ్గర్ 2",
+                "state": {
+                    "main": "ప్రధాన",
+                    "source": "మూలం",
+                    "zone2": "జోన్ 2",
+                    "zone234": "జోన్ 2, 3 మరియు 4",
+                    "zone3": "జోన్ 3",
+                    "zone4": "జోన్ 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "ట్రిగ్గర్ 3",
+                "state": {
+                    "main": "ప్రధాన",
+                    "source": "మూలం",
+                    "zone2": "జోన్ 2",
+                    "zone234": "జోన్ 2, 3 మరియు 4",
+                    "zone3": "జోన్ 3",
+                    "zone4": "జోన్ 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "ప్రధాన VFD డిస్‌ప్లే",
+                "state": {
+                    "on": "ఆన్",
+                    "temp": "తాత్కాలికం"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD పంక్తి 1",
+                "state": {
+                    "audiocodec": "ఆడియో కోడెక్",
+                    "audiosourceformat": "ఆడియో మూలం ఫార్మాట్",
+                    "listeningmode": "వినే మోడ్",
+                    "mainsource": "ప్రధాన మూలం",
+                    "off": "ఆఫ్",
+                    "volume": "వాల్యూమ్",
+                    "zone2source": "జోన్ 2 మూలం",
+                    "zone3source": "జోన్ 3 మూలం",
+                    "zone4source": "జోన్ 4 మూలం"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD పంక్తి 2",
+                "state": {
+                    "audiocodec": "ఆడియో కోడెక్",
+                    "audiosourceformat": "ఆడియో మూలం ఫార్మాట్",
+                    "listeningmode": "వినే మోడ్",
+                    "mainsource": "ప్రధాన మూలం",
+                    "off": "ఆఫ్",
+                    "volume": "వాల్యూమ్",
+                    "zone2source": "జోన్ 2 మూలం",
+                    "zone3source": "జోన్ 3 మూలం",
+                    "zone4source": "జోన్ 4 మూలం"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "వీడియో యాస్పెక్ట్ మోడ్",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "సాగదీయండి",
+                    "zoom": "జూమ్"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "వీడియో యాస్పెక్ట్ నిష్పత్తి",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "వీడియో మోడ్",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "వీడియో ఫ్రేమ్ రేట్",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "వీడియో రిజల్యూషన్",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "వాల్యూమ్ ప్రదర్శన మోడ్",
+                "state": {
+                    "decibel": "డెసిబెల్",
+                    "percent": "శాతం"
+                }
+            },
+            "source_volume_control": {
+                "name": "మూలం {source} వాల్యూమ్ నియంత్రణ",
+                "state": {
+                    "fixed": "స్థిరం",
+                    "variable": "మారే"
+                }
+            },
+            "tuner_band": {
+                "name": "ట్యూనర్ బ్యాండ్",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP వెర్షన్"
+            },
+            "fpga_version": {
+                "name": "FPGA వెర్షన్"
+            },
+            "main_audio_channels": {
+                "name": "ఆడియో ఛానెల్‌లు"
+            },
+            "main_audio_codec": {
+                "name": "ఆడియో కోడెక్"
+            },
+            "main_audio_rate": {
+                "name": "ఆడియో నమూనా రేటు"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth కోడెక్"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth పరికరం"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth స్వీకర్త పరికరం"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth స్థితి"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth వెర్షన్"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth పని మోడ్"
+            },
+            "main_temp_amp_left": {
+                "name": "ఎడమ యాంప్లిఫైయర్ ఉష్ణోగ్రత"
+            },
+            "main_temp_amp_right": {
+                "name": "కుడి యాంప్లిఫైయర్ ఉష్ణోగ్రత"
+            },
+            "main_video_bits": {
+                "name": "వీడియో రంగు లోతు"
+            },
+            "main_video_color": {
+                "name": "వీడియో రంగు ఫార్మాట్"
+            },
+            "main_video_resolution": {
+                "name": "వీడియో రిజల్యూషన్"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB సేవ"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS పేరు"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS టెక్స్ట్"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM ఛానెల్ పేరు"
+            },
+            "tuner_xm_name": {
+                "name": "XM పేరు"
+            },
+            "tuner_xm_title": {
+                "name": "XM శీర్షిక"
+            },
+            "uart_version": {
+                "name": "UART వెర్షన్"
+            },
+            "ui_ip": {
+                "name": "IP చిరునామా"
+            },
+            "ui_lcd_version": {
+                "name": "LCD వెర్షన్"
+            },
+            "ui_mac_eth0": {
+                "name": "ఈథర్నెట్ MAC చిరునామా"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC చిరునామా"
+            },
+            "ui_version": {
+                "name": "UI వెర్షన్"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "స్వయంచాలక గుర్తింపు"
+            },
+            "main_auto_standby": {
+                "name": "స్వయంచాలక స్టాండ్‌బై"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC సిస్టమ్ ఆడియో"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC పవర్ నియంత్రణ"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC ఇన్‌పుట్ మార్పు"
+            },
+            "main_control_standby": {
+                "name": "నియంత్రిత స్టాండ్‌బై"
+            },
+            "main_dimmer": {
+                "name": "ముందు VFD డిమ్మర్"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "మెరుగైన బాస్"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo వెనుక"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo సెంటర్"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo ముందు"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo సరౌండ్"
+            },
+            "main_lcd_display": {
+                "name": "LCD డిస్‌ప్లే"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD ఉష్ణోగ్రత ప్రదర్శన"
+            },
+            "main_speaker": {
+                "name": "స్పీకర్ అవుట్‌పుట్"
+            },
+            "main_speaker_a": {
+                "name": "స్పీకర్లు A"
+            },
+            "main_speaker_b": {
+                "name": "స్పీకర్లు B"
+            },
+            "main_speaker_sub": {
+                "name": "సబ్‌వూఫర్"
+            },
+            "main_tape1": {
+                "name": "టేప్ 1"
+            },
+            "main_tone_defeat": {
+                "name": "టోన్ నియంత్రణ బైపాస్"
+            },
+            "source_analog_bypass": {
+                "name": "మూలం {source} అనలాగ్ బైపాస్"
+            },
+            "source_auto_sense": {
+                "name": "మూలం {source} స్వయంచాలక గుర్తింపు"
+            },
+            "source_enabled": {
+                "name": "మూలం {source} ప్రారంభించబడింది"
+            },
+            "tuner_fm_mute": {
+                "name": "ట్యూనర్ FM మ్యూట్"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth పేరు"
+            },
+            "source10_name": {
+                "name": "మూలం 10 పేరు"
+            },
+            "source1_name": {
+                "name": "మూలం 1 పేరు"
+            },
+            "source2_name": {
+                "name": "మూలం 2 పేరు"
+            },
+            "source3_name": {
+                "name": "మూలం 3 పేరు"
+            },
+            "source4_name": {
+                "name": "మూలం 4 పేరు"
+            },
+            "source5_name": {
+                "name": "మూలం 5 పేరు"
+            },
+            "source6_name": {
+                "name": "మూలం 6 పేరు"
+            },
+            "source7_name": {
+                "name": "మూలం 7 పేరు"
+            },
+            "source8_name": {
+                "name": "మూలం 8 పేరు"
+            },
+            "source9_name": {
+                "name": "మూలం 9 పేరు"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "D సిరీస్ వంటి కొన్ని NAD పరికరాలు TCP పోర్ట్ 50001 లో ఉపయోగించే బైనరీ ప్రోటోకాల్‌కు ప్రస్తుతం మద్దతు లేదు."
+        },
+        "cannot_connect": {
+            "message": "{url} వద్ద ఉన్న NAD పరికరానికి కనెక్ట్ చేయలేకపోయాము."
+        },
+        "command_failed": {
+            "message": "కమాండ్ పంపడం విఫలమైంది: {error}"
+        },
+        "communication_error": {
+            "message": "NAD {name} తో కమ్యూనికేషన్‌లో లోపం."
+        },
+        "device_not_found": {
+            "message": "పరికరం {device_id} కనుగొనబడలేదు."
+        },
+        "downgrade_not_supported": {
+            "message": "ఈ కాన్ఫిగరేషన్ NAD ఇంటిగ్రేషన్ యొక్క కొత్త వెర్షన్ ద్వారా సృష్టించబడింది మరియు ఈ వెర్షన్ దీన్ని ఉపయోగించలేదు."
+        },
+        "invalid_command": {
+            "message": "చెల్లని కమాండ్: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} {setting} తో IR కోడ్‌లను పంపడానికి మద్దతు ఇవ్వదు."
+        },
+        "not_same_device": {
+            "message": "మీరు కనెక్ట్ చేసిన పరికరం ఇంతకు ముందు కాన్ఫిగర్ చేసిన NAD పరికరం కాదు."
+        },
+        "timeout_error": {
+            "message": "NAD {name} తో కమ్యూనికేషన్ సమయం ముగిసింది."
+        },
+        "unknown_error": {
+            "message": "తెలియని లోపం: {error}"
+        },
+        "unknown_source": {
+            "message": "తెలియని మూలం {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} ను చేరుకోలేము."
+        },
+        "volume_range_unknown": {
+            "message": "పరికరం యొక్క వాల్యూమ్ పరిధి తెలియదు, వాల్యూమ్‌ను సెట్ చేయలేము."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD పరికరం {title} బైనరీ TCP ప్రోటోకాల్‌ను ఉపయోగించి ఈ కస్టమ్ ఇంటిగ్రేషన్ యొక్క మునుపటి వెర్షన్‌తో కాన్ఫిగర్ చేయబడింది (ఉదా. D 7050). ఈ కస్టమ్ ఇంటిగ్రేషన్ ఈ ప్రోటోకాల్‌కు మద్దతు ఇవ్వదు, కాబట్టి పరికరం అందుబాటులో లేదు.\n\nNAD ఇంటిగ్రేషన్ నుండి ఈ పరికరాన్ని తీసివేయండి. బదులుగా అంతర్నిర్మిత NAD ఇంటిగ్రేషన్‌తో పరికరాన్ని ఉపయోగించడానికి, ఈ కస్టమ్ ఇంటిగ్రేషన్‌ను అన్‌ఇన్‌స్టాల్ చేసి, YAML లో పరికరాన్ని కాన్ఫిగర్ చేయండి.",
+            "title": "{title} మద్దతు లేని ప్రోటోకాల్‌ను ఉపయోగిస్తోంది"
+        },
+        "deprecated_yaml": {
+            "description": "YAML ఉపయోగించి NAD ను కాన్ఫిగర్ చేయడానికి ఈ కస్టమ్ ఇంటిగ్రేషన్ మద్దతు ఇవ్వదు.\n\nమీ ప్రస్తుత YAML కాన్ఫిగరేషన్ స్వయంచాలకంగా UI లోకి దిగుమతి చేయబడింది.\n\nఈ సమస్యను పరిష్కరించడానికి మీ configuration.yaml ఫైల్ నుండి `nad` కాన్ఫిగరేషన్‌ను తీసివేసి, Home Assistant ను పునఃప్రారంభించండి.",
+            "title": "NAD YAML కాన్ఫిగరేషన్‌కు మద్దతు లేదు"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "YAML ఉపయోగించి NAD ను కాన్ఫిగర్ చేయడానికి ఈ కస్టమ్ ఇంటిగ్రేషన్ మద్దతు ఇవ్వదు. మీ YAML కాన్ఫిగరేషన్‌ను దిగుమతి చేస్తున్నప్పుడు {url} వద్ద ఉన్న పరికరాన్ని చేరుకోలేకపోయాము.\n\nపరికరం అందుబాటులో ఉందని నిర్ధారించుకుని మళ్లీ ప్రయత్నించడానికి Home Assistant ను పునఃప్రారంభించండి, లేదా configuration.yaml నుండి `nad` కాన్ఫిగరేషన్‌ను తీసివేసి UI ద్వారా ఇంటిగ్రేషన్‌ను సెటప్ చేయండి.",
+            "title": "NAD YAML కాన్ఫిగరేషన్‌కు మద్దతు లేదు"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "మీ NAD YAML కాన్ఫిగరేషన్ `type: TCP` ను ఉపయోగిస్తుంది, దీనికి ఈ కస్టమ్ ఇంటిగ్రేషన్ మద్దతు ఇవ్వదు. ఈ కస్టమ్ ఇంటిగ్రేషన్ అంతర్నిర్మిత NAD ఇంటిగ్రేషన్‌ను భర్తీ చేస్తుంది, కాబట్టి ఈ పరికరం ఇకపై అందుబాటులో లేదు.\n\nఅంతర్నిర్మిత ఇంటిగ్రేషన్‌ను మళ్లీ ఉపయోగించడానికి NAD కస్టమ్ ఇంటిగ్రేషన్‌ను అన్‌ఇన్‌స్టాల్ చేసి, Home Assistant ను పునఃప్రారంభించండి.",
+            "title": "NAD TCP ప్రోటోకాల్‌కు మద్దతు లేదు"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "ఛానెల్ 0 (కస్టమర్ కోడ్ 0x877C)",
+                "1": "ఛానెల్ 1 (కస్టమర్ కోడ్ 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "NAD పరికరానికి కమాండ్ పంపి దాని ప్రతిస్పందనను తిరిగి ఇస్తుంది.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "కమాండ్ పంపాల్సిన NAD పరికరం.",
+                    "name": "పరికరం"
+                },
+                "operator": {
+                    "description": "? ప్రశ్నించడానికి, = సెట్ చేయడానికి, + పెంచడానికి, - తగ్గించడానికి.",
+                    "name": "ఆపరేటర్"
+                },
+                "setting": {
+                    "description": "సెట్టింగ్, ఉదా. Main.Volume.",
+                    "name": "సెట్టింగ్"
+                },
+                "value": {
+                    "description": "విలువ, = ఆపరేటర్‌తో మాత్రమే ఉపయోగించబడుతుంది.",
+                    "name": "విలువ"
+                }
+            },
+            "name": "కమాండ్ పంపండి"
+        },
+        "send_ir": {
+            "description": "సీరియల్ లేదా నెట్‌వర్క్ కనెక్షన్ ద్వారా NAD పరికరానికి లేదా జోన్‌కు IR కోడ్‌ను పంపుతుంది.",
+            "fields": {
+                "channel": {
+                    "description": "కోడ్‌ను పంపాల్సిన IR ఛానెల్. ఛానెల్ ఎంచుకోకుండా కోడ్‌ను పంపడానికి ఖాళీగా ఉంచండి.",
+                    "name": "ఛానెల్"
+                },
+                "code": {
+                    "description": "పంపాల్సిన IR కోడ్, దశాంశంలో.",
+                    "name": "కోడ్"
+                },
+                "device_id": {
+                    "description": "IR కోడ్‌ను పంపాల్సిన NAD పరికరం లేదా జోన్.",
+                    "name": "పరికరం"
+                }
+            },
+            "name": "IR కోడ్ పంపండి"
+        }
+    }
+}

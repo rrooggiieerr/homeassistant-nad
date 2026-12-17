@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Seade on juba häälestatud",
+            "cannot_connect": "Ühendamine nurjus"
+        },
+        "error": {
+            "cannot_connect": "Ühendamine nurjus",
+            "not_same_device": "Seade, millega ühendusite, ei ole sama NAD-seade, mis varem seadistati.",
+            "unknown": "Ootamatu tõrge"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Kas soovid seadistada seadme {name}?\n\nOlen selle sidumise arendamisse ja hooldamisse panustanud palju aega ja vaeva. Kui pead seda kasulikuks, kaalu selle edasise arenduse toetamist, [sponsoreerides mind GitHubis]({github_sponsors_url}) või [ostes mulle kohvi ☕️]({buymeacoffee_url}).\n\nSinu toetust hinnatakse väga ja see motiveerib mind seda sidumist edasi arendama ja hooldama!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Jadaport"
+                },
+                "data_description": {
+                    "serial_port": "Jadaport, millega NAD-seade on ühendatud, või URL telneti-ühenduse või jada-võrgusilla jaoks (nt socket://192.0.2.1:23)."
+                },
+                "description": "Olen selle sidumise arendamisse ja hooldamisse panustanud palju aega ja vaeva. Kui pead seda kasulikuks, kaalu selle edasise arenduse toetamist, [sponsoreerides mind GitHubis]({github_sponsors_url}) või [ostes mulle kohvi ☕️]({buymeacoffee_url}).\n\nSinu toetust hinnatakse väga ja see motiveerib mind seda sidumist edasi arendama ja hooldama!",
+                "title": "Seadista {title} uuesti"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Jadaport"
+                },
+                "data_description": {
+                    "serial_port": "Jadaport, millega NAD-seade on ühendatud, või URL telneti-ühenduse või jada-võrgusilla jaoks (nt socket://192.0.2.1:23)."
+                },
+                "description": "Olen selle sidumise arendamisse ja hooldamisse panustanud palju aega ja vaeva. Kui pead seda kasulikuks, kaalu selle edasise arenduse toetamist, [sponsoreerides mind GitHubis]({github_sponsors_url}) või [ostes mulle kohvi ☕️]({buymeacoffee_url}).\n\nSinu toetust hinnatakse väga ja see motiveerib mind seda sidumist edasi arendama ja hooldama!",
+                "title": "Ühenda NAD-seadmega"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Võimendi ülekuumenenud"
+            },
+            "main_audio_lock": {
+                "name": "Heli lukustus"
+            },
+            "main_error_amp": {
+                "name": "Võimendi viga"
+            },
+            "main_error_misc_left": {
+                "name": "Vasaku kanali viga"
+            },
+            "main_error_misc_right": {
+                "name": "Parema kanali viga"
+            },
+            "main_error_overload_left": {
+                "name": "Vasaku kanali ülekoormus"
+            },
+            "main_error_overload_right": {
+                "name": "Parema kanali ülekoormus"
+            },
+            "main_error_temp_left": {
+                "name": "Vasaku kanali temperatuur"
+            },
+            "main_error_temp_right": {
+                "name": "Parema kanali temperatuur"
+            },
+            "main_error_voltage": {
+                "name": "Pingeviga"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Vahelduvvoolu tuvastamise tõrge"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Vasaku võimendi kaitse"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Parema võimendi kaitse"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Toiteallika rike"
+            },
+            "main_headphone": {
+                "name": "Kõrvaklapid"
+            },
+            "main_video_hdr": {
+                "name": "Video HDR"
+            },
+            "main_video_lock": {
+                "name": "Video lukustus"
+            },
+            "ui_upgrade_available": {
+                "name": "Püsivara uuendus on saadaval"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ nihe"
+            },
+            "main_bass": {
+                "name": "Bass"
+            },
+            "main_brightness": {
+                "name": "Ekraani heledus"
+            },
+            "main_center_dialog": {
+                "name": "Keskmine dialoog"
+            },
+            "main_crossover": {
+                "name": "Bassikõlari jagamissagedus"
+            },
+            "main_dirac": {
+                "name": "Dirac-filter"
+            },
+            "main_distance_back_left": {
+                "name": "Kaugus taga vasak"
+            },
+            "main_distance_back_right": {
+                "name": "Kaugus taga parem"
+            },
+            "main_distance_center": {
+                "name": "Kaugus kesk"
+            },
+            "main_distance_left": {
+                "name": "Kaugus vasak"
+            },
+            "main_distance_right": {
+                "name": "Kaugus parem"
+            },
+            "main_distance_sub": {
+                "name": "Kaugus bassikõlar"
+            },
+            "main_distance_surround_left": {
+                "name": "Kaugus ruumiline vasak"
+            },
+            "main_distance_surround_right": {
+                "name": "Kaugus ruumiline parem"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby dünaamilise ulatuse juhtimine"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS dünaamilise ulatuse juhtimine"
+            },
+            "main_ir_channel": {
+                "name": "IR-kanal"
+            },
+            "main_level_back_left": {
+                "name": "Kõlari tase taga vasak"
+            },
+            "main_level_back_right": {
+                "name": "Kõlari tase taga parem"
+            },
+            "main_level_center": {
+                "name": "Kõlari tase kesk"
+            },
+            "main_level_left": {
+                "name": "Kõlari tase vasak"
+            },
+            "main_level_right": {
+                "name": "Kõlari tase parem"
+            },
+            "main_level_sub": {
+                "name": "Bassikõlari tase"
+            },
+            "main_level_surround_left": {
+                "name": "Kõlari tase ruumiline vasak"
+            },
+            "main_level_surround_right": {
+                "name": "Kõlari tase ruumiline parem"
+            },
+            "main_lip_sync_delay": {
+                "name": "Huulte sünkroonimise viivitus"
+            },
+            "main_sleep": {
+                "name": "Unetaimer"
+            },
+            "main_speaker_back_config1": {
+                "name": "Tagakõlarite arv"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Tagakõlarite jagamissagedus"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Keskkõlari jagamissagedus"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Esikõlarite jagamissagedus"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Ruumiliste kõlarite jagamissagedus"
+            },
+            "main_subwoofer": {
+                "name": "Bassikõlarite arv"
+            },
+            "main_treble": {
+                "name": "Kõrged"
+            },
+            "main_trigger1_delay": {
+                "name": "Päästiku 1 viivitus"
+            },
+            "main_trigger2_delay": {
+                "name": "Päästiku 2 viivitus"
+            },
+            "main_trigger3_delay": {
+                "name": "Päästiku 3 viivitus"
+            },
+            "main_trim_center": {
+                "name": "Peenhäälestuse tase kesk"
+            },
+            "main_trim_sub": {
+                "name": "Peenhäälestuse tase bassikõlar"
+            },
+            "main_trim_surround": {
+                "name": "Peenhäälestuse tase ruumiline"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD temperatuuririda"
+            },
+            "main_video_brightness": {
+                "name": "Video heledus"
+            },
+            "main_video_contrast": {
+                "name": "Video kontrastsus"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Video servade teravustamise tase"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Video servade teravustamise lävi"
+            },
+            "main_video_noise_reduction": {
+                "name": "Video müra vähendamine"
+            },
+            "source_analog_gain": {
+                "name": "Allika {source} analoogvõimendus"
+            },
+            "source_volume_fixed": {
+                "name": "Allika {source} fikseeritud helitugevus"
+            },
+            "tuner_am_frequency": {
+                "name": "Tuuneri AM-sagedus"
+            },
+            "tuner_fm_frequency": {
+                "name": "Tuuneri FM-sagedus"
+            },
+            "tuner_preset": {
+                "name": "Tuuneri eelseadistus"
+            },
+            "tuner_xm_channel": {
+                "name": "Tuuneri XM-kanal"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Päästiku sisend",
+                "state": {
+                    "all": "Kõik",
+                    "main": "Peamine",
+                    "zone2": "Tsoon 2",
+                    "zone3": "Tsoon 3",
+                    "zone4": "Tsoon 4"
+                }
+            },
+            "main_balance": {
+                "name": "Tasakaal",
+                "state": {
+                    "0": "Keskel",
+                    "1_0l": "Vasak −1 dB",
+                    "1_0r": "Parem −1 dB",
+                    "1l": "Vasak −1 dB",
+                    "1r": "Parem −1 dB",
+                    "2_0l": "Vasak −2 dB",
+                    "2_0r": "Parem −2 dB",
+                    "2l": "Vasak −2 dB",
+                    "2r": "Parem −2 dB",
+                    "3_0l": "Vasak −3 dB",
+                    "3_0r": "Parem −3 dB",
+                    "3l": "Vasak −3 dB",
+                    "3r": "Parem −3 dB",
+                    "4_0l": "Vasak −4 dB",
+                    "4_0r": "Parem −4 dB",
+                    "4l": "Vasak −4 dB",
+                    "4r": "Parem −4 dB",
+                    "5_0l": "Vasak −5 dB",
+                    "5_0r": "Parem −5 dB",
+                    "5l": "Vasak −5 dB",
+                    "5r": "Parem −5 dB",
+                    "6_0l": "Vasak −6 dB",
+                    "6_0r": "Parem −6 dB",
+                    "6l": "Vasak −6 dB",
+                    "6r": "Parem −6 dB",
+                    "7_0l": "Vasak −7 dB",
+                    "7_0r": "Parem −7 dB",
+                    "7l": "Vasak −7 dB",
+                    "7r": "Parem −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Kuva",
+                "state": {
+                    "on": "Alati sisse lülitatud",
+                    "temp": "Ajutine"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Analoogsignaali kuulamisrežiim",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby stereo kuulamisrežiim",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby ruumilise heli kuulamisrežiim",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS stereo kuulamisrežiim",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS ruumilise heli kuulamisrežiim",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM stereo kuulamisrežiim",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM ruumilise heli kuulamisrežiim",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Tagakõlarite suurus",
+                "state": {
+                    "large": "Suur",
+                    "off": "Väljas",
+                    "small": "Väike"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Keskkõlari suurus",
+                "state": {
+                    "large": "Suur",
+                    "off": "Väljas",
+                    "small": "Väike"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Esikõlarite suurus",
+                "state": {
+                    "large": "Suur",
+                    "off": "Väljas",
+                    "small": "Väike"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Ruumiliste kõlarite suurus",
+                "state": {
+                    "large": "Suur",
+                    "off": "Väljas",
+                    "small": "Väike"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Päästik 1",
+                "state": {
+                    "main": "Peamine",
+                    "source": "Allikas",
+                    "zone2": "Tsoon 2",
+                    "zone234": "Tsoonid 2, 3 ja 4",
+                    "zone3": "Tsoon 3",
+                    "zone4": "Tsoon 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Päästik 2",
+                "state": {
+                    "main": "Peamine",
+                    "source": "Allikas",
+                    "zone2": "Tsoon 2",
+                    "zone234": "Tsoonid 2, 3 ja 4",
+                    "zone3": "Tsoon 3",
+                    "zone4": "Tsoon 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Päästik 3",
+                "state": {
+                    "main": "Peamine",
+                    "source": "Allikas",
+                    "zone2": "Tsoon 2",
+                    "zone234": "Tsoonid 2, 3 ja 4",
+                    "zone3": "Tsoon 3",
+                    "zone4": "Tsoon 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Peamine VFD-ekraan",
+                "state": {
+                    "on": "Sees",
+                    "temp": "Ajutine"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD rida 1",
+                "state": {
+                    "audiocodec": "Heli koodek",
+                    "audiosourceformat": "Heliallika vorming",
+                    "listeningmode": "Kuulamisrežiim",
+                    "mainsource": "Peamine allikas",
+                    "off": "Väljas",
+                    "volume": "Maht",
+                    "zone2source": "Tsooni 2 allikas",
+                    "zone3source": "Tsooni 3 allikas",
+                    "zone4source": "Tsooni 4 allikas"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD rida 2",
+                "state": {
+                    "audiocodec": "Heli koodek",
+                    "audiosourceformat": "Heliallika vorming",
+                    "listeningmode": "Kuulamisrežiim",
+                    "mainsource": "Peamine allikas",
+                    "off": "Väljas",
+                    "volume": "Maht",
+                    "zone2source": "Tsooni 2 allikas",
+                    "zone3source": "Tsooni 3 allikas",
+                    "zone4source": "Tsooni 4 allikas"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Video kuvasuhte režiim",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Venitatud",
+                    "zoom": "Suumi"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Video kuvasuhe",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Video režiim",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Video kaadrisagedus",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Video eraldusvõime",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Helitugevuse kuvamise režiim",
+                "state": {
+                    "decibel": "Detsibell",
+                    "percent": "Protsent"
+                }
+            },
+            "source_volume_control": {
+                "name": "Allika {source} helitugevuse juhtimine",
+                "state": {
+                    "fixed": "Fikseeritud",
+                    "variable": "Muutuja"
+                }
+            },
+            "tuner_band": {
+                "name": "Tuuneri sagedusala",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP versioon"
+            },
+            "fpga_version": {
+                "name": "FPGA versioon"
+            },
+            "main_audio_channels": {
+                "name": "Helikanalid"
+            },
+            "main_audio_codec": {
+                "name": "Heli koodek"
+            },
+            "main_audio_rate": {
+                "name": "Heli diskreetimissagedus"
+            },
+            "main_bt_codec": {
+                "name": "Bluetoothi kodek"
+            },
+            "main_bt_device": {
+                "name": "Bluetoothi seade"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetoothi vastuvõtuseade"
+            },
+            "main_bt_status": {
+                "name": "Bluetoothi olek"
+            },
+            "main_bt_version": {
+                "name": "Bluetoothi versioon"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetoothi töörežiim"
+            },
+            "main_temp_amp_left": {
+                "name": "Vasaku võimendi temperatuur"
+            },
+            "main_temp_amp_right": {
+                "name": "Parema võimendi temperatuur"
+            },
+            "main_video_bits": {
+                "name": "Video värvisügavus"
+            },
+            "main_video_color": {
+                "name": "Video värvivorming"
+            },
+            "main_video_resolution": {
+                "name": "Video eraldusvõime"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB-teenus"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS-nimi"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS-tekst"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM-kanali nimi"
+            },
+            "tuner_xm_name": {
+                "name": "XM-nimi"
+            },
+            "tuner_xm_title": {
+                "name": "XM-pealkiri"
+            },
+            "uart_version": {
+                "name": "UART versioon"
+            },
+            "ui_ip": {
+                "name": "IP-aadress"
+            },
+            "ui_lcd_version": {
+                "name": "LCD versioon"
+            },
+            "ui_mac_eth0": {
+                "name": "Etherneti MAC-aadress"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC-aadress"
+            },
+            "ui_version": {
+                "name": "Kasutajaliidese versioon"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Automaatne tuvastus"
+            },
+            "main_auto_standby": {
+                "name": "Automaatne ooterežiim"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC süsteemiheli"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC toitejuhtimine"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC sisendi vahetamine"
+            },
+            "main_control_standby": {
+                "name": "Juhitav ooterežiim"
+            },
+            "main_dimmer": {
+                "name": "Eesmise VFD hämardi"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Võimendatud bass"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo taga"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo kesk"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo ees"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo ruumiline"
+            },
+            "main_lcd_display": {
+                "name": "LCD-ekraan"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD temperatuuri kuvamine"
+            },
+            "main_speaker": {
+                "name": "Kõlariväljund"
+            },
+            "main_speaker_a": {
+                "name": "Kõlarid A"
+            },
+            "main_speaker_b": {
+                "name": "Kõlarid B"
+            },
+            "main_speaker_sub": {
+                "name": "Bassikõlar"
+            },
+            "main_tape1": {
+                "name": "Lint 1"
+            },
+            "main_tone_defeat": {
+                "name": "Tooniregulaatori möödaviik"
+            },
+            "source_analog_bypass": {
+                "name": "Allika {source} analoogmöödaviik"
+            },
+            "source_auto_sense": {
+                "name": "Allika {source} automaatne tuvastus"
+            },
+            "source_enabled": {
+                "name": "Allikas {source} lubatud"
+            },
+            "tuner_fm_mute": {
+                "name": "Tuuneri FM-vaigistus"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetoothi nimi"
+            },
+            "source10_name": {
+                "name": "Allika 10 nimi"
+            },
+            "source1_name": {
+                "name": "Allika 1 nimi"
+            },
+            "source2_name": {
+                "name": "Allika 2 nimi"
+            },
+            "source3_name": {
+                "name": "Allika 3 nimi"
+            },
+            "source4_name": {
+                "name": "Allika 4 nimi"
+            },
+            "source5_name": {
+                "name": "Allika 5 nimi"
+            },
+            "source6_name": {
+                "name": "Allika 6 nimi"
+            },
+            "source7_name": {
+                "name": "Allika 7 nimi"
+            },
+            "source8_name": {
+                "name": "Allika 8 nimi"
+            },
+            "source9_name": {
+                "name": "Allika 9 nimi"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Binaarprotokolli, mida mõned NAD-seadmed, näiteks D-seeria, kasutavad TCP-pordil 50001, praegu ei toetata."
+        },
+        "cannot_connect": {
+            "message": "NAD-seadmega aadressil {url} ei saa ühendust."
+        },
+        "command_failed": {
+            "message": "Käsu saatmine ebaõnnestus: {error}"
+        },
+        "communication_error": {
+            "message": "Viga sideühenduses NAD {name} seadmega."
+        },
+        "device_not_found": {
+            "message": "Seadet {device_id} ei leitud."
+        },
+        "downgrade_not_supported": {
+            "message": "See seadistus loodi NAD-i sidumise uuema versiooniga ja seda ei saa selle versiooniga kasutada."
+        },
+        "invalid_command": {
+            "message": "Vigane käsk: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} ei toeta IR-koodide saatmist sättega {setting}."
+        },
+        "not_same_device": {
+            "message": "Seade, millega ühendusite, ei ole sama NAD-seade, mis varem seadistati."
+        },
+        "timeout_error": {
+            "message": "Side NAD {name} seadmega aegus."
+        },
+        "unknown_error": {
+            "message": "Tundmatu viga: {error}"
+        },
+        "unknown_source": {
+            "message": "Tundmatu allikas {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} ei ole kättesaadav."
+        },
+        "volume_range_unknown": {
+            "message": "Seadme helitugevuse vahemik on teadmata, helitugevust ei saa määrata."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD-seade {title} seadistati selle kohandatud sidumise varasema versiooniga binaarse TCP-protokolli abil (nt D 7050). See kohandatud sidumine ei toeta seda protokolli, seega pole seade saadaval.\n\nEemalda see seade NAD-i sidumisest. Kui soovid seadet hoopis sisseehitatud NAD-i sidumisega kasutada, desinstalli see kohandatud sidumine ja seadista seade YAML-is.",
+            "title": "{title} kasutab toetamata protokolli"
+        },
+        "deprecated_yaml": {
+            "description": "See kohandatud sidumine ei toeta NAD-i seadistamist YAML-iga.\n\nSinu olemasolev YAML-i seadistus imporditi automaatselt kasutajaliidesesse.\n\nSelle probleemi lahendamiseks eemalda `nad`-seadistus failist configuration.yaml ja taaskäivita Home Assistant.",
+            "title": "NAD-i YAML-seadistust ei toetata"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "See kohandatud sidumine ei toeta NAD-i seadistamist YAML-iga. YAML-i seadistuse importimisel ei olnud seade aadressil {url} kättesaadav.\n\nVeendu, et seade on kättesaadav, ja taaskäivita Home Assistant, et uuesti proovida, või eemalda `nad`-seadistus failist configuration.yaml ja seadista sidumine kasutajaliidese kaudu.",
+            "title": "NAD-i YAML-seadistust ei toetata"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Sinu NAD-i YAML-seadistus kasutab `type: TCP`, mida see kohandatud sidumine ei toeta. See kohandatud sidumine asendab sisseehitatud NAD-i sidumise, seega pole see seade enam saadaval.\n\nSisseehitatud sidumise uuesti kasutamiseks desinstalli NAD-i kohandatud sidumine ja taaskäivita Home Assistant.",
+            "title": "NAD-i TCP-protokolli ei toetata"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Kanal 0 (kliendikood 0x877C)",
+                "1": "Kanal 1 (kliendikood 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Saadab NAD-seadmele käsu ja tagastab selle vastuse.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "NAD-seade, millele käsk saadetakse.",
+                    "name": "Seade"
+                },
+                "operator": {
+                    "description": "? päringuks, = määramiseks, + suurendamiseks, - vähendamiseks.",
+                    "name": "Kasutaja"
+                },
+                "setting": {
+                    "description": "Säte, näiteks Main.Volume.",
+                    "name": "Säte"
+                },
+                "value": {
+                    "description": "Väärtus, kasutatakse ainult operaatoriga =.",
+                    "name": "Väärtus"
+                }
+            },
+            "name": "Saada käsk"
+        },
+        "send_ir": {
+            "description": "Saadab IR-koodi NAD-seadmele või tsoonile jada- või võrguühenduse kaudu.",
+            "fields": {
+                "channel": {
+                    "description": "IR-kanal, millel kood saadetakse. Jäta tühjaks, et saata kood kanalit valimata.",
+                    "name": "Kanal"
+                },
+                "code": {
+                    "description": "Saadetav IR-kood kümnendsüsteemis.",
+                    "name": "Kood"
+                },
+                "device_id": {
+                    "description": "NAD-seade või tsoon, millele IR-kood saadetakse.",
+                    "name": "Seade"
+                }
+            },
+            "name": "Saada IR-kood"
+        }
+    }
+}

@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Tækið er þegar skráð",
+            "cannot_connect": "Tókst ekki að tengjast"
+        },
+        "error": {
+            "cannot_connect": "Tókst ekki að tengjast",
+            "not_same_device": "Tækið sem þú tengdist er ekki sama NAD-tækið og var stillt áður.",
+            "unknown": "Óvænt villa"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Viltu setja upp {name}?\n\nÉg hef lagt mikinn tíma og vinnu í að þróa og viðhalda þessari samþættingu. Ef þér finnst hún gagnleg skaltu íhuga að styðja áframhaldandi þróun hennar með því að [styrkja mig á GitHub]({github_sponsors_url}) eða [kaupa handa mér kaffibolla ☕️]({buymeacoffee_url}).\n\nStuðningur þinn er mjög vel þeginn og hvetur mig til að halda áfram að þróa og viðhalda þessari samþættingu!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Raðtengi"
+                },
+                "data_description": {
+                    "serial_port": "Raðtengið sem NAD-tækið er tengt við, eða vefslóð fyrir telnet-tenginguna eða brú á milli raðtengis og netkerfis (t.d. socket://192.0.2.1:23)."
+                },
+                "description": "Ég hef lagt mikinn tíma og vinnu í að þróa og viðhalda þessari samþættingu. Ef þér finnst hún gagnleg skaltu íhuga að styðja áframhaldandi þróun hennar með því að [styrkja mig á GitHub]({github_sponsors_url}) eða [kaupa handa mér kaffibolla ☕️]({buymeacoffee_url}).\n\nStuðningur þinn er mjög vel þeginn og hvetur mig til að halda áfram að þróa og viðhalda þessari samþættingu!",
+                "title": "Endurstilla {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Raðtengi"
+                },
+                "data_description": {
+                    "serial_port": "Raðtengið sem NAD-tækið er tengt við, eða vefslóð fyrir telnet-tenginguna eða brú á milli raðtengis og netkerfis (t.d. socket://192.0.2.1:23)."
+                },
+                "description": "Ég hef lagt mikinn tíma og vinnu í að þróa og viðhalda þessari samþættingu. Ef þér finnst hún gagnleg skaltu íhuga að styðja áframhaldandi þróun hennar með því að [styrkja mig á GitHub]({github_sponsors_url}) eða [kaupa handa mér kaffibolla ☕️]({buymeacoffee_url}).\n\nStuðningur þinn er mjög vel þeginn og hvetur mig til að halda áfram að þróa og viðhalda þessari samþættingu!",
+                "title": "Tengjast NAD-tæki"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Magnari ofhitnaður"
+            },
+            "main_audio_lock": {
+                "name": "Hljóðlás"
+            },
+            "main_error_amp": {
+                "name": "Villa í magnara"
+            },
+            "main_error_misc_left": {
+                "name": "Villa í vinstri rás"
+            },
+            "main_error_misc_right": {
+                "name": "Villa í hægri rás"
+            },
+            "main_error_overload_left": {
+                "name": "Yfirálag á vinstri rás"
+            },
+            "main_error_overload_right": {
+                "name": "Yfirálag á hægri rás"
+            },
+            "main_error_temp_left": {
+                "name": "Hiti vinstri rásar"
+            },
+            "main_error_temp_right": {
+                "name": "Hiti hægri rásar"
+            },
+            "main_error_voltage": {
+                "name": "Spennuvilla"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Bilun í greiningu riðstraums"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Vörn vinstri magnara"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Vörn hægri magnara"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Bilun í aflgjafa"
+            },
+            "main_headphone": {
+                "name": "Heyrnartól"
+            },
+            "main_video_hdr": {
+                "name": "HDR myndskeiðs"
+            },
+            "main_video_lock": {
+                "name": "Myndlás"
+            },
+            "ui_upgrade_available": {
+                "name": "Fastbúnaðaruppfærsla í boði"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Hliðrun Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Bassi"
+            },
+            "main_brightness": {
+                "name": "Birtustig skjás"
+            },
+            "main_center_dialog": {
+                "name": "Miðjusamtal"
+            },
+            "main_crossover": {
+                "name": "Skiltíðni bassahátalara"
+            },
+            "main_dirac": {
+                "name": "Dirac-sía"
+            },
+            "main_distance_back_left": {
+                "name": "Fjarlægð aftan vinstri"
+            },
+            "main_distance_back_right": {
+                "name": "Fjarlægð aftan hægri"
+            },
+            "main_distance_center": {
+                "name": "Fjarlægð miðja"
+            },
+            "main_distance_left": {
+                "name": "Fjarlægð vinstri"
+            },
+            "main_distance_right": {
+                "name": "Fjarlægð hægri"
+            },
+            "main_distance_sub": {
+                "name": "Fjarlægð bassahátalari"
+            },
+            "main_distance_surround_left": {
+                "name": "Fjarlægð umhverfis vinstri"
+            },
+            "main_distance_surround_right": {
+                "name": "Fjarlægð umhverfis hægri"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Stjórnun kraftsviðs Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Stjórnun kraftsviðs DTS"
+            },
+            "main_ir_channel": {
+                "name": "IR-rás"
+            },
+            "main_level_back_left": {
+                "name": "Hátalarastig aftan vinstri"
+            },
+            "main_level_back_right": {
+                "name": "Hátalarastig aftan hægri"
+            },
+            "main_level_center": {
+                "name": "Hátalarastig miðja"
+            },
+            "main_level_left": {
+                "name": "Hátalarastig vinstri"
+            },
+            "main_level_right": {
+                "name": "Hátalarastig hægri"
+            },
+            "main_level_sub": {
+                "name": "Stig bassahátalara"
+            },
+            "main_level_surround_left": {
+                "name": "Hátalarastig umhverfis vinstri"
+            },
+            "main_level_surround_right": {
+                "name": "Hátalarastig umhverfis hægri"
+            },
+            "main_lip_sync_delay": {
+                "name": "Seinkun varasamstillingar"
+            },
+            "main_sleep": {
+                "name": "Svefnteljari"
+            },
+            "main_speaker_back_config1": {
+                "name": "Fjöldi afturhátalara"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Skiltíðni afturhátalara"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Skiltíðni miðjuhátalara"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Skiltíðni framhátalara"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Skiltíðni umhverfishátalara"
+            },
+            "main_subwoofer": {
+                "name": "Fjöldi bassahátalara"
+            },
+            "main_treble": {
+                "name": "Diskant"
+            },
+            "main_trigger1_delay": {
+                "name": "Seinkun gikks 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Seinkun gikks 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Seinkun gikks 3"
+            },
+            "main_trim_center": {
+                "name": "Fínstillingarstig miðja"
+            },
+            "main_trim_sub": {
+                "name": "Fínstillingarstig bassahátalari"
+            },
+            "main_trim_surround": {
+                "name": "Fínstillingarstig umhverfis"
+            },
+            "main_vfd_temp_line": {
+                "name": "Hitalína VFD"
+            },
+            "main_video_brightness": {
+                "name": "Birtustig myndskeiðs"
+            },
+            "main_video_contrast": {
+                "name": "Birtuskil myndskeiðs"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Stig brúnaskerpingar myndskeiðs"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Þröskuldur brúnaskerpingar myndskeiðs"
+            },
+            "main_video_noise_reduction": {
+                "name": "Suðdeyfing myndskeiðs"
+            },
+            "source_analog_gain": {
+                "name": "Hliðræn mögnun upprunans {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Fastur hljóðstyrkur upprunans {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "AM-tíðni útvarps"
+            },
+            "tuner_fm_frequency": {
+                "name": "FM-tíðni útvarps"
+            },
+            "tuner_preset": {
+                "name": "Forstilling útvarps"
+            },
+            "tuner_xm_channel": {
+                "name": "XM-rás útvarps"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Gikkinntak",
+                "state": {
+                    "all": "Allt",
+                    "main": "Aðal",
+                    "zone2": "Svæði 2",
+                    "zone3": "Svæði 3",
+                    "zone4": "Svæði 4"
+                }
+            },
+            "main_balance": {
+                "name": "Jafnvægi",
+                "state": {
+                    "0": "Miðja",
+                    "1_0l": "Vinstri −1 dB",
+                    "1_0r": "Hægri −1 dB",
+                    "1l": "Vinstri −1 dB",
+                    "1r": "Hægri −1 dB",
+                    "2_0l": "Vinstri −2 dB",
+                    "2_0r": "Hægri −2 dB",
+                    "2l": "Vinstri −2 dB",
+                    "2r": "Hægri −2 dB",
+                    "3_0l": "Vinstri −3 dB",
+                    "3_0r": "Hægri −3 dB",
+                    "3l": "Vinstri −3 dB",
+                    "3r": "Hægri −3 dB",
+                    "4_0l": "Vinstri −4 dB",
+                    "4_0r": "Hægri −4 dB",
+                    "4l": "Vinstri −4 dB",
+                    "4r": "Hægri −4 dB",
+                    "5_0l": "Vinstri −5 dB",
+                    "5_0r": "Hægri −5 dB",
+                    "5l": "Vinstri −5 dB",
+                    "5r": "Hægri −5 dB",
+                    "6_0l": "Vinstri −6 dB",
+                    "6_0r": "Hægri −6 dB",
+                    "6l": "Vinstri −6 dB",
+                    "6r": "Hægri −6 dB",
+                    "7_0l": "Vinstri −7 dB",
+                    "7_0r": "Hægri −7 dB",
+                    "7l": "Vinstri −7 dB",
+                    "7r": "Hægri −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Skjár",
+                "state": {
+                    "on": "Alltaf kveikt",
+                    "temp": "Tímabundið"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Hlustunarstilling hliðræns merkis",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Hlustunarstilling Dolby steríó",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Hlustunarstilling Dolby umhverfis",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Hlustunarstilling DTS steríó",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Hlustunarstilling DTS umhverfis",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Hlustunarstilling PCM steríó",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Hlustunarstilling PCM umhverfis",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Stærð afturhátalara",
+                "state": {
+                    "large": "Stór",
+                    "off": "Slökkt",
+                    "small": "Lítill"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Stærð miðjuhátalara",
+                "state": {
+                    "large": "Stór",
+                    "off": "Slökkt",
+                    "small": "Lítill"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Stærð framhátalara",
+                "state": {
+                    "large": "Stór",
+                    "off": "Slökkt",
+                    "small": "Lítill"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Stærð umhverfishátalara",
+                "state": {
+                    "large": "Stór",
+                    "off": "Slökkt",
+                    "small": "Lítill"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Gikkur 1",
+                "state": {
+                    "main": "Aðal",
+                    "source": "Uppruni",
+                    "zone2": "Svæði 2",
+                    "zone234": "Svæði 2, 3 og 4",
+                    "zone3": "Svæði 3",
+                    "zone4": "Svæði 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Gikkur 2",
+                "state": {
+                    "main": "Aðal",
+                    "source": "Uppruni",
+                    "zone2": "Svæði 2",
+                    "zone234": "Svæði 2, 3 og 4",
+                    "zone3": "Svæði 3",
+                    "zone4": "Svæði 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Gikkur 3",
+                "state": {
+                    "main": "Aðal",
+                    "source": "Uppruni",
+                    "zone2": "Svæði 2",
+                    "zone234": "Svæði 2, 3 og 4",
+                    "zone3": "Svæði 3",
+                    "zone4": "Svæði 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Aðal-VFD-skjár",
+                "state": {
+                    "on": "Kveikt",
+                    "temp": "Tímabundið"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD-lína 1",
+                "state": {
+                    "audiocodec": "Hljóðkóðari",
+                    "audiosourceformat": "Snið hljóðuppruna",
+                    "listeningmode": "Hlustunarstilling",
+                    "mainsource": "Aðaluppruni",
+                    "off": "Slökkt",
+                    "volume": "Hljóðstyrkur",
+                    "zone2source": "Uppruni svæðis 2",
+                    "zone3source": "Uppruni svæðis 3",
+                    "zone4source": "Uppruni svæðis 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD-lína 2",
+                "state": {
+                    "audiocodec": "Hljóðkóðari",
+                    "audiosourceformat": "Snið hljóðuppruna",
+                    "listeningmode": "Hlustunarstilling",
+                    "mainsource": "Aðaluppruni",
+                    "off": "Slökkt",
+                    "volume": "Hljóðstyrkur",
+                    "zone2source": "Uppruni svæðis 2",
+                    "zone3source": "Uppruni svæðis 3",
+                    "zone4source": "Uppruni svæðis 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Stilling myndhlutfalls",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Teygja",
+                    "zoom": "Aðdráttur"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Myndhlutfall",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Myndskeiðsstilling",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Rammatíðni myndskeiðs",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Upplausn myndskeiðs",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Birtingarstilling hljóðstyrks",
+                "state": {
+                    "decibel": "Desíbel",
+                    "percent": "Prósent"
+                }
+            },
+            "source_volume_control": {
+                "name": "Hljóðstyrksstýring upprunans {source}",
+                "state": {
+                    "fixed": "Fastur",
+                    "variable": "Breytilegur"
+                }
+            },
+            "tuner_band": {
+                "name": "Tíðnisvið útvarps",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP-útgáfa"
+            },
+            "fpga_version": {
+                "name": "FPGA-útgáfa"
+            },
+            "main_audio_channels": {
+                "name": "Hljóðrásir"
+            },
+            "main_audio_codec": {
+                "name": "Hljóðkóðari"
+            },
+            "main_audio_rate": {
+                "name": "Sýnatökutíðni hljóðs"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth-kóðari"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth-tæki"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth-móttökutæki"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth-staða"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth-útgáfa"
+            },
+            "main_bt_work_mode": {
+                "name": "Vinnslustilling Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Hiti vinstri magnara"
+            },
+            "main_temp_amp_right": {
+                "name": "Hiti hægri magnara"
+            },
+            "main_video_bits": {
+                "name": "Litadýpt myndskeiðs"
+            },
+            "main_video_color": {
+                "name": "Litasnið myndskeiðs"
+            },
+            "main_video_resolution": {
+                "name": "Upplausn myndskeiðs"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB-þjónusta"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS-heiti"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS-texti"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Heiti XM-rásar"
+            },
+            "tuner_xm_name": {
+                "name": "XM-heiti"
+            },
+            "tuner_xm_title": {
+                "name": "XM-titill"
+            },
+            "uart_version": {
+                "name": "UART-útgáfa"
+            },
+            "ui_ip": {
+                "name": "IP-tala"
+            },
+            "ui_lcd_version": {
+                "name": "LCD-útgáfa"
+            },
+            "ui_mac_eth0": {
+                "name": "Ethernet MAC-vistfang"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC-vistfang"
+            },
+            "ui_version": {
+                "name": "Útgáfa viðmóts"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Sjálfvirk greining"
+            },
+            "main_auto_standby": {
+                "name": "Sjálfvirk biðstaða"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC kerfishljóð"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC aflstýring"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC inntaksskipting"
+            },
+            "main_control_standby": {
+                "name": "Stýrð biðstaða"
+            },
+            "main_dimmer": {
+                "name": "Ljósdeyfir fram-VFD"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Aukinn bassi"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo aftur"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo miðja"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo fram"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo umhverfis"
+            },
+            "main_lcd_display": {
+                "name": "LCD-skjár"
+            },
+            "main_osd_temp_display": {
+                "name": "Hitabirting OSD"
+            },
+            "main_speaker": {
+                "name": "Hátalaraúttak"
+            },
+            "main_speaker_a": {
+                "name": "Hátalarar A"
+            },
+            "main_speaker_b": {
+                "name": "Hátalarar B"
+            },
+            "main_speaker_sub": {
+                "name": "Bassahátalari"
+            },
+            "main_tape1": {
+                "name": "Segulband 1"
+            },
+            "main_tone_defeat": {
+                "name": "Framhjáhlaup tónstýringar"
+            },
+            "source_analog_bypass": {
+                "name": "Hliðrænt framhjáhlaup upprunans {source}"
+            },
+            "source_auto_sense": {
+                "name": "Sjálfvirk greining upprunans {source}"
+            },
+            "source_enabled": {
+                "name": "Uppruni {source} virkur"
+            },
+            "tuner_fm_mute": {
+                "name": "FM-þöggun útvarps"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth-heiti"
+            },
+            "source10_name": {
+                "name": "Heiti uppruna 10"
+            },
+            "source1_name": {
+                "name": "Heiti uppruna 1"
+            },
+            "source2_name": {
+                "name": "Heiti uppruna 2"
+            },
+            "source3_name": {
+                "name": "Heiti uppruna 3"
+            },
+            "source4_name": {
+                "name": "Heiti uppruna 4"
+            },
+            "source5_name": {
+                "name": "Heiti uppruna 5"
+            },
+            "source6_name": {
+                "name": "Heiti uppruna 6"
+            },
+            "source7_name": {
+                "name": "Heiti uppruna 7"
+            },
+            "source8_name": {
+                "name": "Heiti uppruna 8"
+            },
+            "source9_name": {
+                "name": "Heiti uppruna 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Tvíundasamskiptareglan sem sum NAD-tæki, eins og D-línan, nota á TCP-gátt 50001 er ekki studd sem stendur."
+        },
+        "cannot_connect": {
+            "message": "Ekki tókst að tengjast NAD-tækinu á {url}."
+        },
+        "command_failed": {
+            "message": "Ekki tókst að senda skipunina: {error}"
+        },
+        "communication_error": {
+            "message": "Villa í samskiptum við NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Tækið {device_id} fannst ekki."
+        },
+        "downgrade_not_supported": {
+            "message": "Þessi stilling var búin til með nýrri útgáfu af NAD-samþættingunni og þessi útgáfa getur ekki notað hana."
+        },
+        "invalid_command": {
+            "message": "Ógild skipun: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} styður ekki sendingu IR-kóða með {setting}."
+        },
+        "not_same_device": {
+            "message": "Tækið sem þú tengdist er ekki sama NAD-tækið og var stillt áður."
+        },
+        "timeout_error": {
+            "message": "Tímamörk runnu út í samskiptum við NAD {name}."
+        },
+        "unknown_error": {
+            "message": "Óþekkt villa: {error}"
+        },
+        "unknown_source": {
+            "message": "Óþekktur uppruni {source}."
+        },
+        "unreachable": {
+            "message": "Ekki næst í NAD {name}."
+        },
+        "volume_range_unknown": {
+            "message": "Hljóðstyrkssvið tækisins er óþekkt, ekki er hægt að stilla hljóðstyrkinn."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD-tækið {title} var stillt með eldri útgáfu af þessari sérsniðnu samþættingu sem notaði tvíunda TCP-samskiptaregluna (t.d. D 7050). Þessi sérsniðna samþætting styður ekki þessa samskiptareglu, svo tækið er ekki tiltækt.\n\nFjarlægðu þetta tæki úr NAD-samþættingunni. Til að nota tækið með innbyggðu NAD-samþættingunni í staðinn skaltu fjarlægja þessa sérsniðnu samþættingu og stilla tækið í YAML.",
+            "title": "{title} notar óstudda samskiptareglu"
+        },
+        "deprecated_yaml": {
+            "description": "Þessi sérsniðna samþætting styður ekki að NAD sé stillt með YAML.\n\nNúverandi YAML-stillingar þínar voru sjálfkrafa fluttar inn í notendaviðmótið.\n\nFjarlægðu `nad`-stillinguna úr configuration.yaml-skránni og endurræstu Home Assistant til að laga þetta vandamál.",
+            "title": "YAML-stillingar fyrir NAD eru ekki studdar"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Þessi sérsniðna samþætting styður ekki að NAD sé stillt með YAML. Við innflutning YAML-stillinganna þinna náðist ekki í tækið á {url}.\n\nGakktu úr skugga um að hægt sé að ná í tækið og endurræstu Home Assistant til að reyna aftur, eða fjarlægðu `nad`-stillinguna úr configuration.yaml og settu samþættinguna upp í gegnum notendaviðmótið.",
+            "title": "YAML-stillingar fyrir NAD eru ekki studdar"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "YAML-stillingar þínar fyrir NAD nota `type: TCP`, sem þessi sérsniðna samþætting styður ekki. Þessi sérsniðna samþætting kemur í stað innbyggðu NAD-samþættingarinnar, svo þetta tæki er ekki lengur tiltækt.\n\nFjarlægðu sérsniðnu NAD-samþættinguna og endurræstu Home Assistant til að nota innbyggðu samþættinguna aftur.",
+            "title": "TCP-samskiptaregla NAD er ekki studd"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Rás 0 (viðskiptavinakóði 0x877C)",
+                "1": "Rás 1 (viðskiptavinakóði 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Sendir skipun til NAD-tækisins og skilar svari þess.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "NAD-tækið sem skipunin er send til.",
+                    "name": "Tæki"
+                },
+                "operator": {
+                    "description": "? til að spyrja, = til að stilla, + til að hækka, - til að lækka.",
+                    "name": "Virki"
+                },
+                "setting": {
+                    "description": "Stillingin, eins og Main.Volume.",
+                    "name": "Stilling"
+                },
+                "value": {
+                    "description": "Gildið, aðeins notað með virkjanum =.",
+                    "name": "Gildi"
+                }
+            },
+            "name": "Senda skipun"
+        },
+        "send_ir": {
+            "description": "Sendir IR-kóða til NAD-tækisins eða svæðisins í gegnum raðtengingu eða nettengingu.",
+            "fields": {
+                "channel": {
+                    "description": "IR-rásin sem kóðinn er sendur á. Skildu eftir autt til að senda kóðann án þess að velja rás.",
+                    "name": "Rás"
+                },
+                "code": {
+                    "description": "IR-kóðinn sem á að senda, í tugakerfi.",
+                    "name": "Kóði"
+                },
+                "device_id": {
+                    "description": "NAD-tækið eða svæðið sem IR-kóðinn er sendur til.",
+                    "name": "Tæki"
+                }
+            },
+            "name": "Senda IR-kóða"
+        }
+    }
+}

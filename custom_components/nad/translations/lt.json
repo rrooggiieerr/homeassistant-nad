@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Prietaisas jau sukonfigūruotas",
+            "cannot_connect": "Nepavyko prisijungti"
+        },
+        "error": {
+            "cannot_connect": "Nepavyko prisijungti",
+            "not_same_device": "Įrenginys, prie kurio prisijungėte, nėra tas pats NAD įrenginys, kuris buvo sukonfigūruotas anksčiau.",
+            "unknown": "Netikėta klaida"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Ar norite nustatyti {name}?\n\nĮ šios integracijos kūrimą ir priežiūrą įdėjau daug laiko ir pastangų. Jei ji jums naudinga, apsvarstykite galimybę paremti tolesnį jos kūrimą [tapdami mano rėmėju „GitHub“]({github_sponsors_url}) arba [nupirkdami man kavos ☕️]({buymeacoffee_url}).\n\nLabai vertinu jūsų paramą – ji padeda man išlikti motyvuotam toliau kurti ir prižiūrėti šią integraciją!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Nuoseklusis prievadas"
+                },
+                "data_description": {
+                    "serial_port": "Nuoseklusis prievadas, prie kurio prijungtas NAD įrenginys, arba telnet ryšio ar nuosekliojo prievado–tinklo tilto URL (pvz., socket://192.0.2.1:23)."
+                },
+                "description": "Į šios integracijos kūrimą ir priežiūrą įdėjau daug laiko ir pastangų. Jei ji jums naudinga, apsvarstykite galimybę paremti tolesnį jos kūrimą [tapdami mano rėmėju „GitHub“]({github_sponsors_url}) arba [nupirkdami man kavos ☕️]({buymeacoffee_url}).\n\nLabai vertinu jūsų paramą – ji padeda man išlikti motyvuotam toliau kurti ir prižiūrėti šią integraciją!",
+                "title": "Iš naujo konfigūruoti {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Nuoseklusis prievadas"
+                },
+                "data_description": {
+                    "serial_port": "Nuoseklusis prievadas, prie kurio prijungtas NAD įrenginys, arba telnet ryšio ar nuosekliojo prievado–tinklo tilto URL (pvz., socket://192.0.2.1:23)."
+                },
+                "description": "Į šios integracijos kūrimą ir priežiūrą įdėjau daug laiko ir pastangų. Jei ji jums naudinga, apsvarstykite galimybę paremti tolesnį jos kūrimą [tapdami mano rėmėju „GitHub“]({github_sponsors_url}) arba [nupirkdami man kavos ☕️]({buymeacoffee_url}).\n\nLabai vertinu jūsų paramą – ji padeda man išlikti motyvuotam toliau kurti ir prižiūrėti šią integraciją!",
+                "title": "Prisijungti prie NAD įrenginio"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Stiprintuvas perkaito"
+            },
+            "main_audio_lock": {
+                "name": "Garso užrakinimas"
+            },
+            "main_error_amp": {
+                "name": "Stiprintuvo klaida"
+            },
+            "main_error_misc_left": {
+                "name": "Kairiojo kanalo klaida"
+            },
+            "main_error_misc_right": {
+                "name": "Dešiniojo kanalo klaida"
+            },
+            "main_error_overload_left": {
+                "name": "Kairiojo kanalo perkrova"
+            },
+            "main_error_overload_right": {
+                "name": "Dešiniojo kanalo perkrova"
+            },
+            "main_error_temp_left": {
+                "name": "Kairiojo kanalo temperatūra"
+            },
+            "main_error_temp_right": {
+                "name": "Dešiniojo kanalo temperatūra"
+            },
+            "main_error_voltage": {
+                "name": "Įtampos klaida"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Kintamosios srovės aptikimo gedimas"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Kairiojo stiprintuvo apsauga"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Dešiniojo stiprintuvo apsauga"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Maitinimo šaltinio gedimas"
+            },
+            "main_headphone": {
+                "name": "Ausinės"
+            },
+            "main_video_hdr": {
+                "name": "Vaizdo HDR"
+            },
+            "main_video_lock": {
+                "name": "Vaizdo užrakinimas"
+            },
+            "ui_upgrade_available": {
+                "name": "Galimas programinės įrangos atnaujinimas"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ poslinkis"
+            },
+            "main_bass": {
+                "name": "Žemi dažniai"
+            },
+            "main_brightness": {
+                "name": "Ekrano ryškumas"
+            },
+            "main_center_dialog": {
+                "name": "Centrinis dialogas"
+            },
+            "main_crossover": {
+                "name": "Žemųjų dažnių garsiakalbio kryžminis skirstytuvas"
+            },
+            "main_dirac": {
+                "name": "Dirac filtras"
+            },
+            "main_distance_back_left": {
+                "name": "Atstumas galinis kairysis"
+            },
+            "main_distance_back_right": {
+                "name": "Atstumas galinis dešinysis"
+            },
+            "main_distance_center": {
+                "name": "Atstumas centrinis"
+            },
+            "main_distance_left": {
+                "name": "Atstumas kairysis"
+            },
+            "main_distance_right": {
+                "name": "Atstumas dešinysis"
+            },
+            "main_distance_sub": {
+                "name": "Atstumas žemųjų dažnių garsiakalbis"
+            },
+            "main_distance_surround_left": {
+                "name": "Atstumas erdvinis kairysis"
+            },
+            "main_distance_surround_right": {
+                "name": "Atstumas erdvinis dešinysis"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby dinaminio diapazono valdymas"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS dinaminio diapazono valdymas"
+            },
+            "main_ir_channel": {
+                "name": "IR kanalas"
+            },
+            "main_level_back_left": {
+                "name": "Garsiakalbio lygis galinis kairysis"
+            },
+            "main_level_back_right": {
+                "name": "Garsiakalbio lygis galinis dešinysis"
+            },
+            "main_level_center": {
+                "name": "Garsiakalbio lygis centrinis"
+            },
+            "main_level_left": {
+                "name": "Garsiakalbio lygis kairysis"
+            },
+            "main_level_right": {
+                "name": "Garsiakalbio lygis dešinysis"
+            },
+            "main_level_sub": {
+                "name": "Žemųjų dažnių garsiakalbio lygis"
+            },
+            "main_level_surround_left": {
+                "name": "Garsiakalbio lygis erdvinis kairysis"
+            },
+            "main_level_surround_right": {
+                "name": "Garsiakalbio lygis erdvinis dešinysis"
+            },
+            "main_lip_sync_delay": {
+                "name": "Lūpų sinchronizavimo delsa"
+            },
+            "main_sleep": {
+                "name": "Miego laikmatis"
+            },
+            "main_speaker_back_config1": {
+                "name": "Galinių garsiakalbių skaičius"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Galinių garsiakalbių skyrimo dažnis"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Centrinio garsiakalbio skyrimo dažnis"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Priekinių garsiakalbių skyrimo dažnis"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Erdvinių garsiakalbių skyrimo dažnis"
+            },
+            "main_subwoofer": {
+                "name": "Žemųjų dažnių garsiakalbių skaičius"
+            },
+            "main_treble": {
+                "name": "Aukšti dažniai"
+            },
+            "main_trigger1_delay": {
+                "name": "1 trigerio delsa"
+            },
+            "main_trigger2_delay": {
+                "name": "2 trigerio delsa"
+            },
+            "main_trigger3_delay": {
+                "name": "3 trigerio delsa"
+            },
+            "main_trim_center": {
+                "name": "Tikslinimo lygis centrinis"
+            },
+            "main_trim_sub": {
+                "name": "Tikslinimo lygis žemųjų dažnių garsiakalbis"
+            },
+            "main_trim_surround": {
+                "name": "Tikslinimo lygis erdvinis"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD temperatūros eilutė"
+            },
+            "main_video_brightness": {
+                "name": "Vaizdo įrašo ryškumas"
+            },
+            "main_video_contrast": {
+                "name": "Vaizdo kontrastas"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Vaizdo kraštų paryškinimo lygis"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Vaizdo kraštų paryškinimo slenkstis"
+            },
+            "main_video_noise_reduction": {
+                "name": "Vaizdo triukšmo mažinimas"
+            },
+            "source_analog_gain": {
+                "name": "Šaltinio {source} analoginis stiprinimas"
+            },
+            "source_volume_fixed": {
+                "name": "Šaltinio {source} fiksuotas garsumas"
+            },
+            "tuner_am_frequency": {
+                "name": "Imtuvo AM dažnis"
+            },
+            "tuner_fm_frequency": {
+                "name": "Imtuvo FM dažnis"
+            },
+            "tuner_preset": {
+                "name": "Imtuvo išankstinis nustatymas"
+            },
+            "tuner_xm_channel": {
+                "name": "Imtuvo XM kanalas"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Trigerio įvestis",
+                "state": {
+                    "all": "Visi",
+                    "main": "Pagrindinis",
+                    "zone2": "Zona 2",
+                    "zone3": "Zona 3",
+                    "zone4": "4 zona"
+                }
+            },
+            "main_balance": {
+                "name": "Balansas",
+                "state": {
+                    "0": "Centras",
+                    "1_0l": "Kairė −1 dB",
+                    "1_0r": "Dešinė −1 dB",
+                    "1l": "Kairė −1 dB",
+                    "1r": "Dešinė −1 dB",
+                    "2_0l": "Kairė −2 dB",
+                    "2_0r": "Dešinė −2 dB",
+                    "2l": "Kairė −2 dB",
+                    "2r": "Dešinė −2 dB",
+                    "3_0l": "Kairė −3 dB",
+                    "3_0r": "Dešinė −3 dB",
+                    "3l": "Kairė −3 dB",
+                    "3r": "Dešinė −3 dB",
+                    "4_0l": "Kairė −4 dB",
+                    "4_0r": "Dešinė −4 dB",
+                    "4l": "Kairė −4 dB",
+                    "4r": "Dešinė −4 dB",
+                    "5_0l": "Kairė −5 dB",
+                    "5_0r": "Dešinė −5 dB",
+                    "5l": "Kairė −5 dB",
+                    "5r": "Dešinė −5 dB",
+                    "6_0l": "Kairė −6 dB",
+                    "6_0r": "Dešinė −6 dB",
+                    "6l": "Kairė −6 dB",
+                    "6r": "Dešinė −6 dB",
+                    "7_0l": "Kairė −7 dB",
+                    "7_0r": "Dešinė −7 dB",
+                    "7l": "Kairė −7 dB",
+                    "7r": "Dešinė −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Ekranas",
+                "state": {
+                    "on": "Visada įjungta",
+                    "temp": "Laikinai"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Analoginio signalo klausymo režimas",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby stereo klausymo režimas",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby erdvinio garso klausymo režimas",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS stereo klausymo režimas",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS erdvinio garso klausymo režimas",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM stereo klausymo režimas",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM erdvinio garso klausymo režimas",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Galinių garsiakalbių dydis",
+                "state": {
+                    "large": "Didelis",
+                    "off": "Išjungta",
+                    "small": "Mažas"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Centrinio garsiakalbio dydis",
+                "state": {
+                    "large": "Didelis",
+                    "off": "Išjungta",
+                    "small": "Mažas"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Priekinių garsiakalbių dydis",
+                "state": {
+                    "large": "Didelis",
+                    "off": "Išjungta",
+                    "small": "Mažas"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Erdvinių garsiakalbių dydis",
+                "state": {
+                    "large": "Didelis",
+                    "off": "Išjungta",
+                    "small": "Mažas"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Trigeris 1",
+                "state": {
+                    "main": "Pagrindinis",
+                    "source": "Šaltinis",
+                    "zone2": "Zona 2",
+                    "zone234": "2, 3 ir 4 zonos",
+                    "zone3": "Zona 3",
+                    "zone4": "4 zona"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Trigeris 2",
+                "state": {
+                    "main": "Pagrindinis",
+                    "source": "Šaltinis",
+                    "zone2": "Zona 2",
+                    "zone234": "2, 3 ir 4 zonos",
+                    "zone3": "Zona 3",
+                    "zone4": "4 zona"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Trigeris 3",
+                "state": {
+                    "main": "Pagrindinis",
+                    "source": "Šaltinis",
+                    "zone2": "Zona 2",
+                    "zone234": "2, 3 ir 4 zonos",
+                    "zone3": "Zona 3",
+                    "zone4": "4 zona"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Pagrindinis VFD ekranas",
+                "state": {
+                    "on": "Įjungta",
+                    "temp": "Laikinai"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD 1 eilutė",
+                "state": {
+                    "audiocodec": "Garso kodekas",
+                    "audiosourceformat": "Garso šaltinio formatas",
+                    "listeningmode": "Klausymo režimas",
+                    "mainsource": "Pagrindinis šaltinis",
+                    "off": "Išjungta",
+                    "volume": "Garsas",
+                    "zone2source": "2 zonos šaltinis",
+                    "zone3source": "3 zonos šaltinis",
+                    "zone4source": "4 zonos šaltinis"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD 2 eilutė",
+                "state": {
+                    "audiocodec": "Garso kodekas",
+                    "audiosourceformat": "Garso šaltinio formatas",
+                    "listeningmode": "Klausymo režimas",
+                    "mainsource": "Pagrindinis šaltinis",
+                    "off": "Išjungta",
+                    "volume": "Garsas",
+                    "zone2source": "2 zonos šaltinis",
+                    "zone3source": "3 zonos šaltinis",
+                    "zone4source": "4 zonos šaltinis"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Vaizdo kraštinių santykio režimas",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Ištempimas",
+                    "zoom": "Padidinti"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Vaizdo kraštinių santykis",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Vaizdo įrašo režimas",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Vaizdo kadrų dažnis",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Vaizdo raiška",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Garsumo rodymo režimas",
+                "state": {
+                    "decibel": "Decibelas",
+                    "percent": "Procentai"
+                }
+            },
+            "source_volume_control": {
+                "name": "Šaltinio {source} garsumo valdymas",
+                "state": {
+                    "fixed": "Fiksuotas",
+                    "variable": "Kintamasis"
+                }
+            },
+            "tuner_band": {
+                "name": "Imtuvo juosta",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP versija"
+            },
+            "fpga_version": {
+                "name": "FPGA versija"
+            },
+            "main_audio_channels": {
+                "name": "Garso kanalai"
+            },
+            "main_audio_codec": {
+                "name": "Garso kodekas"
+            },
+            "main_audio_rate": {
+                "name": "Garso diskretizavimo dažnis"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth kodekas"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth įrenginys"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth imtuvo įrenginys"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth būsena"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth versija"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth veikimo režimas"
+            },
+            "main_temp_amp_left": {
+                "name": "Kairiojo stiprintuvo temperatūra"
+            },
+            "main_temp_amp_right": {
+                "name": "Dešiniojo stiprintuvo temperatūra"
+            },
+            "main_video_bits": {
+                "name": "Vaizdo spalvų gylis"
+            },
+            "main_video_color": {
+                "name": "Vaizdo spalvų formatas"
+            },
+            "main_video_resolution": {
+                "name": "Vaizdo raiška"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB paslauga"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS pavadinimas"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS tekstas"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM kanalo pavadinimas"
+            },
+            "tuner_xm_name": {
+                "name": "XM pavadinimas"
+            },
+            "tuner_xm_title": {
+                "name": "XM antraštė"
+            },
+            "uart_version": {
+                "name": "UART versija"
+            },
+            "ui_ip": {
+                "name": "IP adresas"
+            },
+            "ui_lcd_version": {
+                "name": "LCD versija"
+            },
+            "ui_mac_eth0": {
+                "name": "Ethernet MAC adresas"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC adresas"
+            },
+            "ui_version": {
+                "name": "Sąsajos versija"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Automatinis pojūtis"
+            },
+            "main_auto_standby": {
+                "name": "Automatinis budėjimo režimas"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC sistemos garsas"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC maitinimo valdymas"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC įvesties perjungimas"
+            },
+            "main_control_standby": {
+                "name": "Valdomas budėjimo režimas"
+            },
+            "main_dimmer": {
+                "name": "Priekinio VFD pritemdymas"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Sustiprinti žemi dažniai"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo galiniai"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo centrinis"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo priekiniai"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo erdviniai"
+            },
+            "main_lcd_display": {
+                "name": "LCD ekranas"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD temperatūros rodymas"
+            },
+            "main_speaker": {
+                "name": "Garsiakalbių išvestis"
+            },
+            "main_speaker_a": {
+                "name": "Garsiakalbiai A"
+            },
+            "main_speaker_b": {
+                "name": "Garsiakalbiai B"
+            },
+            "main_speaker_sub": {
+                "name": "Žemųjų dažnių garsiakalbis"
+            },
+            "main_tape1": {
+                "name": "Juosta 1"
+            },
+            "main_tone_defeat": {
+                "name": "Tembro valdymo apėjimas"
+            },
+            "source_analog_bypass": {
+                "name": "Šaltinio {source} analoginis apėjimas"
+            },
+            "source_auto_sense": {
+                "name": "Šaltinio {source} automatinis aptikimas"
+            },
+            "source_enabled": {
+                "name": "Šaltinis {source} įjungtas"
+            },
+            "tuner_fm_mute": {
+                "name": "Imtuvo FM nutildymas"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth pavadinimas"
+            },
+            "source10_name": {
+                "name": "10 šaltinio pavadinimas"
+            },
+            "source1_name": {
+                "name": "1 šaltinio pavadinimas"
+            },
+            "source2_name": {
+                "name": "2 šaltinio pavadinimas"
+            },
+            "source3_name": {
+                "name": "3 šaltinio pavadinimas"
+            },
+            "source4_name": {
+                "name": "4 šaltinio pavadinimas"
+            },
+            "source5_name": {
+                "name": "5 šaltinio pavadinimas"
+            },
+            "source6_name": {
+                "name": "6 šaltinio pavadinimas"
+            },
+            "source7_name": {
+                "name": "7 šaltinio pavadinimas"
+            },
+            "source8_name": {
+                "name": "8 šaltinio pavadinimas"
+            },
+            "source9_name": {
+                "name": "9 šaltinio pavadinimas"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Dvejetainis protokolas, kurį kai kurie NAD įrenginiai, pvz., D serija, naudoja TCP prievade 50001, šiuo metu nepalaikomas."
+        },
+        "cannot_connect": {
+            "message": "Nepavyksta prisijungti prie NAD įrenginio adresu {url}."
+        },
+        "command_failed": {
+            "message": "Nepavyko išsiųsti komandos: {error}"
+        },
+        "communication_error": {
+            "message": "Ryšio su NAD {name} klaida."
+        },
+        "device_not_found": {
+            "message": "Įrenginys {device_id} nerastas."
+        },
+        "downgrade_not_supported": {
+            "message": "Ši konfigūracija buvo sukurta naujesne NAD integracijos versija ir šios versijos negali būti naudojama."
+        },
+        "invalid_command": {
+            "message": "Neteisinga komanda: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} nepalaiko IR kodų siuntimo naudojant {setting}."
+        },
+        "not_same_device": {
+            "message": "Įrenginys, prie kurio prisijungėte, nėra tas pats NAD įrenginys, kuris buvo sukonfigūruotas anksčiau."
+        },
+        "timeout_error": {
+            "message": "Baigėsi ryšio su NAD {name} laikas."
+        },
+        "unknown_error": {
+            "message": "Nežinoma klaida: {error}"
+        },
+        "unknown_source": {
+            "message": "Nežinomas šaltinis {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} nepasiekiamas."
+        },
+        "volume_range_unknown": {
+            "message": "Įrenginio garsumo diapazonas nežinomas, garsumo nustatyti negalima."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD įrenginys {title} buvo sukonfigūruotas ankstesne šios pasirinktinės integracijos versija naudojant dvejetainį TCP protokolą (pvz., D 7050). Ši pasirinktinė integracija šio protokolo nepalaiko, todėl įrenginys nepasiekiamas.\n\nPašalinkite šį įrenginį iš NAD integracijos. Jei norite įrenginį naudoti su įtaisytąja NAD integracija, pašalinkite šią pasirinktinę integraciją ir sukonfigūruokite įrenginį YAML.",
+            "title": "{title} naudoja nepalaikomą protokolą"
+        },
+        "deprecated_yaml": {
+            "description": "Ši pasirinktinė integracija nepalaiko NAD konfigūravimo naudojant YAML.\n\nJūsų esama YAML konfigūracija buvo automatiškai importuota į naudotojo sąsają.\n\nPašalinkite `nad` konfigūraciją iš configuration.yaml failo ir paleiskite Home Assistant iš naujo, kad išspręstumėte šią problemą.",
+            "title": "NAD YAML konfigūracija nepalaikoma"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Ši pasirinktinė integracija nepalaiko NAD konfigūravimo naudojant YAML. Importuojant jūsų YAML konfigūraciją, įrenginys adresu {url} buvo nepasiekiamas.\n\nĮsitikinkite, kad įrenginys pasiekiamas, ir paleiskite Home Assistant iš naujo, kad bandytumėte dar kartą, arba pašalinkite `nad` konfigūraciją iš configuration.yaml ir nustatykite integraciją per naudotojo sąsają.",
+            "title": "NAD YAML konfigūracija nepalaikoma"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Jūsų NAD YAML konfigūracija naudoja `type: TCP`, kurio ši pasirinktinė integracija nepalaiko. Ši pasirinktinė integracija pakeičia įtaisytąją NAD integraciją, todėl šis įrenginys nebepasiekiamas.\n\nPašalinkite NAD pasirinktinę integraciją ir paleiskite Home Assistant iš naujo, kad vėl naudotumėte įtaisytąją integraciją.",
+            "title": "NAD TCP protokolas nepalaikomas"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Kanalas 0 (kliento kodas 0x877C)",
+                "1": "Kanalas 1 (kliento kodas 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Siunčia komandą NAD įrenginiui ir grąžina jo atsakymą.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "NAD įrenginys, kuriam siunčiama komanda.",
+                    "name": "Prietaisas"
+                },
+                "operator": {
+                    "description": "? užklausai, = nustatymui, + padidinimui, - sumažinimui.",
+                    "name": "Operatorius"
+                },
+                "setting": {
+                    "description": "Nustatymas, pvz., Main.Volume.",
+                    "name": "Nustatymas"
+                },
+                "value": {
+                    "description": "Reikšmė, naudojama tik su operatoriumi =.",
+                    "name": "Vertė"
+                }
+            },
+            "name": "Siųsti komandą"
+        },
+        "send_ir": {
+            "description": "Siunčia IR kodą NAD įrenginiui ar zonai per nuoseklųjį arba tinklo ryšį.",
+            "fields": {
+                "channel": {
+                    "description": "IR kanalas, kuriuo siunčiamas kodas. Palikite tuščią, kad kodas būtų siunčiamas nepasirinkus kanalo.",
+                    "name": "Kanalas"
+                },
+                "code": {
+                    "description": "Siunčiamas IR kodas, dešimtainiu formatu.",
+                    "name": "Kodas"
+                },
+                "device_id": {
+                    "description": "NAD įrenginys arba zona, kuriai siunčiamas IR kodas.",
+                    "name": "Prietaisas"
+                }
+            },
+            "name": "Siųsti IR kodą"
+        }
+    }
+}

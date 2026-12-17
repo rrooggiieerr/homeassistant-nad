@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Zariadenie už je nakonfigurované",
+            "cannot_connect": "Nepodarilo sa pripojiť"
+        },
+        "error": {
+            "cannot_connect": "Nepodarilo sa pripojiť",
+            "not_same_device": "Zariadenie, ku ktorému ste sa pripojili, nie je to isté zariadenie NAD, ktoré bolo predtým nakonfigurované.",
+            "unknown": "Neočakávaná chyba"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Chcete nastaviť {name}?\n\nDo vývoja a údržby tejto integrácie som vložil veľa času a úsilia. Ak je pre vás užitočná, zvážte, prosím, podporu jej ďalšieho vývoja tým, že [ma budete sponzorovať na GitHube]({github_sponsors_url}) alebo [mi kúpite kávu ☕️]({buymeacoffee_url}).\n\nVašu podporu si veľmi vážim a pomáha mi zostať motivovaný pokračovať vo vývoji a údržbe tejto integrácie!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Sériový port"
+                },
+                "data_description": {
+                    "serial_port": "Sériový port, ku ktorému je pripojené zariadenie NAD, alebo URL pre pripojenie telnet alebo sériový sieťový most (napr. socket://192.0.2.1:23)."
+                },
+                "description": "Do vývoja a údržby tejto integrácie som vložil veľa času a úsilia. Ak je pre vás užitočná, zvážte, prosím, podporu jej ďalšieho vývoja tým, že [ma budete sponzorovať na GitHube]({github_sponsors_url}) alebo [mi kúpite kávu ☕️]({buymeacoffee_url}).\n\nVašu podporu si veľmi vážim a pomáha mi zostať motivovaný pokračovať vo vývoji a údržbe tejto integrácie!",
+                "title": "Znova nakonfigurovať {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Sériový port"
+                },
+                "data_description": {
+                    "serial_port": "Sériový port, ku ktorému je pripojené zariadenie NAD, alebo URL pre pripojenie telnet alebo sériový sieťový most (napr. socket://192.0.2.1:23)."
+                },
+                "description": "Do vývoja a údržby tejto integrácie som vložil veľa času a úsilia. Ak je pre vás užitočná, zvážte, prosím, podporu jej ďalšieho vývoja tým, že [ma budete sponzorovať na GitHube]({github_sponsors_url}) alebo [mi kúpite kávu ☕️]({buymeacoffee_url}).\n\nVašu podporu si veľmi vážim a pomáha mi zostať motivovaný pokračovať vo vývoji a údržbe tejto integrácie!",
+                "title": "Pripojiť k zariadeniu NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Zosilňovač prehriaty"
+            },
+            "main_audio_lock": {
+                "name": "Zámok zvuku"
+            },
+            "main_error_amp": {
+                "name": "Chyba zosilňovača"
+            },
+            "main_error_misc_left": {
+                "name": "Chyba ľavého kanála"
+            },
+            "main_error_misc_right": {
+                "name": "Chyba pravého kanála"
+            },
+            "main_error_overload_left": {
+                "name": "Preťaženie ľavého kanála"
+            },
+            "main_error_overload_right": {
+                "name": "Preťaženie pravého kanála"
+            },
+            "main_error_temp_left": {
+                "name": "Teplota ľavého kanála"
+            },
+            "main_error_temp_right": {
+                "name": "Teplota pravého kanála"
+            },
+            "main_error_voltage": {
+                "name": "Chyba napätia"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Zlyhanie detekcie striedavého napätia"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Ochrana ľavého zosilňovača"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Ochrana pravého zosilňovača"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Porucha napájacieho zdroja"
+            },
+            "main_headphone": {
+                "name": "Slúchadlá"
+            },
+            "main_video_hdr": {
+                "name": "HDR videa"
+            },
+            "main_video_lock": {
+                "name": "Zámok videa"
+            },
+            "ui_upgrade_available": {
+                "name": "K dispozícii je aktualizácia firmvéru"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Posun Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Basy"
+            },
+            "main_brightness": {
+                "name": "Jas displeja"
+            },
+            "main_center_dialog": {
+                "name": "Stredový dialóg"
+            },
+            "main_crossover": {
+                "name": "Rozdeľovač frekvencií pre subwoofer"
+            },
+            "main_dirac": {
+                "name": "Filter Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Vzdialenosť zadný ľavý"
+            },
+            "main_distance_back_right": {
+                "name": "Vzdialenosť zadný pravý"
+            },
+            "main_distance_center": {
+                "name": "Vzdialenosť stredový"
+            },
+            "main_distance_left": {
+                "name": "Vzdialenosť ľavý"
+            },
+            "main_distance_right": {
+                "name": "Vzdialenosť pravý"
+            },
+            "main_distance_sub": {
+                "name": "Vzdialenosť subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Vzdialenosť priestorový ľavý"
+            },
+            "main_distance_surround_right": {
+                "name": "Vzdialenosť priestorový pravý"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Riadenie dynamického rozsahu Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Riadenie dynamického rozsahu DTS"
+            },
+            "main_ir_channel": {
+                "name": "IR kanál"
+            },
+            "main_level_back_left": {
+                "name": "Úroveň reproduktora zadný ľavý"
+            },
+            "main_level_back_right": {
+                "name": "Úroveň reproduktora zadný pravý"
+            },
+            "main_level_center": {
+                "name": "Úroveň reproduktora stredový"
+            },
+            "main_level_left": {
+                "name": "Úroveň reproduktora ľavý"
+            },
+            "main_level_right": {
+                "name": "Úroveň reproduktora pravý"
+            },
+            "main_level_sub": {
+                "name": "Úroveň subwoofera"
+            },
+            "main_level_surround_left": {
+                "name": "Úroveň reproduktora priestorový ľavý"
+            },
+            "main_level_surround_right": {
+                "name": "Úroveň reproduktora priestorový pravý"
+            },
+            "main_lip_sync_delay": {
+                "name": "Oneskorenie synchronizácie pier"
+            },
+            "main_sleep": {
+                "name": "Časovač spánku"
+            },
+            "main_speaker_back_config1": {
+                "name": "Počet zadných reproduktorov"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Deliaca frekvencia zadných reproduktorov"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Deliaca frekvencia stredového reproduktora"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Deliaca frekvencia predných reproduktorov"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Deliaca frekvencia priestorových reproduktorov"
+            },
+            "main_subwoofer": {
+                "name": "Počet subwooferov"
+            },
+            "main_treble": {
+                "name": "Výšky"
+            },
+            "main_trigger1_delay": {
+                "name": "Oneskorenie spúšťača 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Oneskorenie spúšťača 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Oneskorenie spúšťača 3"
+            },
+            "main_trim_center": {
+                "name": "Úroveň doladenia stredový"
+            },
+            "main_trim_sub": {
+                "name": "Úroveň doladenia subwoofer"
+            },
+            "main_trim_surround": {
+                "name": "Úroveň doladenia priestorový"
+            },
+            "main_vfd_temp_line": {
+                "name": "Riadok teploty VFD"
+            },
+            "main_video_brightness": {
+                "name": "Jas videa"
+            },
+            "main_video_contrast": {
+                "name": "Kontrast videa"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Úroveň zvýraznenia hrán videa"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Prah zvýraznenia hrán videa"
+            },
+            "main_video_noise_reduction": {
+                "name": "Redukcia šumu videa"
+            },
+            "source_analog_gain": {
+                "name": "Analógové zosilnenie zdroja {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Pevná hlasitosť zdroja {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Frekvencia AM tunera"
+            },
+            "tuner_fm_frequency": {
+                "name": "Frekvencia FM tunera"
+            },
+            "tuner_preset": {
+                "name": "Predvoľba tunera"
+            },
+            "tuner_xm_channel": {
+                "name": "Kanál XM tunera"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Vstup spúšťača",
+                "state": {
+                    "all": "Všetko",
+                    "main": "Hlavná",
+                    "zone2": "Zóna 2",
+                    "zone3": "Zóna 3",
+                    "zone4": "Zóna 4"
+                }
+            },
+            "main_balance": {
+                "name": "Zostatok",
+                "state": {
+                    "0": "Stred",
+                    "1_0l": "Vľavo −1 dB",
+                    "1_0r": "Vpravo −1 dB",
+                    "1l": "Vľavo −1 dB",
+                    "1r": "Vpravo −1 dB",
+                    "2_0l": "Vľavo −2 dB",
+                    "2_0r": "Vpravo −2 dB",
+                    "2l": "Vľavo −2 dB",
+                    "2r": "Vpravo −2 dB",
+                    "3_0l": "Vľavo −3 dB",
+                    "3_0r": "Vpravo −3 dB",
+                    "3l": "Vľavo −3 dB",
+                    "3r": "Vpravo −3 dB",
+                    "4_0l": "Vľavo −4 dB",
+                    "4_0r": "Vpravo −4 dB",
+                    "4l": "Vľavo −4 dB",
+                    "4r": "Vpravo −4 dB",
+                    "5_0l": "Vľavo −5 dB",
+                    "5_0r": "Vpravo −5 dB",
+                    "5l": "Vľavo −5 dB",
+                    "5r": "Vpravo −5 dB",
+                    "6_0l": "Vľavo −6 dB",
+                    "6_0r": "Vpravo −6 dB",
+                    "6l": "Vľavo −6 dB",
+                    "6r": "Vpravo −6 dB",
+                    "7_0l": "Vľavo −7 dB",
+                    "7_0r": "Vpravo −7 dB",
+                    "7l": "Vľavo −7 dB",
+                    "7r": "Vpravo −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Displej",
+                "state": {
+                    "on": "Vždy zapnuté",
+                    "temp": "Dočasne"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Režim počúvania analógového signálu",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Režim počúvania Dolby stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Režim počúvania Dolby surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Režim počúvania DTS stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Režim počúvania DTS surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Režim počúvania PCM stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Režim počúvania PCM surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Veľkosť zadných reproduktorov",
+                "state": {
+                    "large": "Veľký",
+                    "off": "Neaktívny",
+                    "small": "Malý"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Veľkosť stredového reproduktora",
+                "state": {
+                    "large": "Veľký",
+                    "off": "Neaktívny",
+                    "small": "Malý"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Veľkosť predných reproduktorov",
+                "state": {
+                    "large": "Veľký",
+                    "off": "Neaktívny",
+                    "small": "Malý"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Veľkosť priestorových reproduktorov",
+                "state": {
+                    "large": "Veľký",
+                    "off": "Neaktívny",
+                    "small": "Malý"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Spúšťač 1",
+                "state": {
+                    "main": "Hlavná",
+                    "source": "Zdroj",
+                    "zone2": "Zóna 2",
+                    "zone234": "Zóny 2, 3 a 4",
+                    "zone3": "Zóna 3",
+                    "zone4": "Zóna 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Spúšťač 2",
+                "state": {
+                    "main": "Hlavná",
+                    "source": "Zdroj",
+                    "zone2": "Zóna 2",
+                    "zone234": "Zóny 2, 3 a 4",
+                    "zone3": "Zóna 3",
+                    "zone4": "Zóna 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Spúšťač 3",
+                "state": {
+                    "main": "Hlavná",
+                    "source": "Zdroj",
+                    "zone2": "Zóna 2",
+                    "zone234": "Zóny 2, 3 a 4",
+                    "zone3": "Zóna 3",
+                    "zone4": "Zóna 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Hlavný displej VFD",
+                "state": {
+                    "on": "Aktívny",
+                    "temp": "Dočasne"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Riadok VFD 1",
+                "state": {
+                    "audiocodec": "Zvukový kodek",
+                    "audiosourceformat": "Formát zdroja zvuku",
+                    "listeningmode": "Režim počúvania",
+                    "mainsource": "Hlavný zdroj",
+                    "off": "Neaktívny",
+                    "volume": "Hlasitosť",
+                    "zone2source": "Zdroj zóny 2",
+                    "zone3source": "Zdroj zóny 3",
+                    "zone4source": "Zdroj zóny 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Riadok VFD 2",
+                "state": {
+                    "audiocodec": "Zvukový kodek",
+                    "audiosourceformat": "Formát zdroja zvuku",
+                    "listeningmode": "Režim počúvania",
+                    "mainsource": "Hlavný zdroj",
+                    "off": "Neaktívny",
+                    "volume": "Hlasitosť",
+                    "zone2source": "Zdroj zóny 2",
+                    "zone3source": "Zdroj zóny 3",
+                    "zone4source": "Zdroj zóny 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Režim pomeru strán videa",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Natiahnuť",
+                    "zoom": "Priblíženie"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Pomer strán videa",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Režim videa",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Snímková frekvencia videa",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Rozlíšenie videa",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Režim zobrazenia hlasitosti",
+                "state": {
+                    "decibel": "Decibel",
+                    "percent": "Percento"
+                }
+            },
+            "source_volume_control": {
+                "name": "Ovládanie hlasitosti zdroja {source}",
+                "state": {
+                    "fixed": "Pevná",
+                    "variable": "Premenná"
+                }
+            },
+            "tuner_band": {
+                "name": "Pásmo tunera",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Verzia DSP"
+            },
+            "fpga_version": {
+                "name": "Verzia FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Zvukové kanály"
+            },
+            "main_audio_codec": {
+                "name": "Zvukový kodek"
+            },
+            "main_audio_rate": {
+                "name": "Vzorkovacia frekvencia zvuku"
+            },
+            "main_bt_codec": {
+                "name": "Kodek Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Zariadenie Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Prijímacie zariadenie Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Stav Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Verzia Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Pracovný režim Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Teplota ľavého zosilňovača"
+            },
+            "main_temp_amp_right": {
+                "name": "Teplota pravého zosilňovača"
+            },
+            "main_video_bits": {
+                "name": "Hĺbka farieb videa"
+            },
+            "main_video_color": {
+                "name": "Farebný formát videa"
+            },
+            "main_video_resolution": {
+                "name": "Rozlíšenie videa"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Služba DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Názov FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Text FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Názov kanála XM"
+            },
+            "tuner_xm_name": {
+                "name": "Názov XM"
+            },
+            "tuner_xm_title": {
+                "name": "Titul XM"
+            },
+            "uart_version": {
+                "name": "Verzia UART"
+            },
+            "ui_ip": {
+                "name": "IP adresa"
+            },
+            "ui_lcd_version": {
+                "name": "Verzia LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "MAC adresa Ethernetu"
+            },
+            "ui_mac_wlan0": {
+                "name": "MAC adresa Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Verzia rozhrania"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Automatické snímanie"
+            },
+            "main_auto_standby": {
+                "name": "Automatický pohotovostný režim"
+            },
+            "main_cec_audio": {
+                "name": "Systémový zvuk HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Ovládanie napájania HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Prepínanie vstupov HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Riadený pohotovostný režim"
+            },
+            "main_dimmer": {
+                "name": "Stmievač predného VFD"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Zosilnené basy"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo zadné"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo stredový"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo predné"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo priestorové"
+            },
+            "main_lcd_display": {
+                "name": "Displej LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Zobrazenie teploty OSD"
+            },
+            "main_speaker": {
+                "name": "Výstup reproduktorov"
+            },
+            "main_speaker_a": {
+                "name": "Reproduktory A"
+            },
+            "main_speaker_b": {
+                "name": "Reproduktory B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Páska 1"
+            },
+            "main_tone_defeat": {
+                "name": "Vyradenie korekcií"
+            },
+            "source_analog_bypass": {
+                "name": "Analógový bypass zdroja {source}"
+            },
+            "source_auto_sense": {
+                "name": "Automatická detekcia zdroja {source}"
+            },
+            "source_enabled": {
+                "name": "Zdroj {source} povolený"
+            },
+            "tuner_fm_mute": {
+                "name": "Stlmenie FM tunera"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Názov Bluetooth"
+            },
+            "source10_name": {
+                "name": "Názov zdroja 10"
+            },
+            "source1_name": {
+                "name": "Názov zdroja 1"
+            },
+            "source2_name": {
+                "name": "Názov zdroja 2"
+            },
+            "source3_name": {
+                "name": "Názov zdroja 3"
+            },
+            "source4_name": {
+                "name": "Názov zdroja 4"
+            },
+            "source5_name": {
+                "name": "Názov zdroja 5"
+            },
+            "source6_name": {
+                "name": "Názov zdroja 6"
+            },
+            "source7_name": {
+                "name": "Názov zdroja 7"
+            },
+            "source8_name": {
+                "name": "Názov zdroja 8"
+            },
+            "source9_name": {
+                "name": "Názov zdroja 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Binárny protokol, ktorý niektoré zariadenia NAD, napríklad rad D, používajú na porte TCP 50001, momentálne nie je podporovaný."
+        },
+        "cannot_connect": {
+            "message": "Nedá sa pripojiť k zariadeniu NAD na {url}."
+        },
+        "command_failed": {
+            "message": "Odoslanie príkazu zlyhalo: {error}"
+        },
+        "communication_error": {
+            "message": "Chyba komunikácie s NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Zariadenie {device_id} sa nenašlo."
+        },
+        "downgrade_not_supported": {
+            "message": "Táto konfigurácia bola vytvorená novšou verziou integrácie NAD a táto verzia ju nemôže použiť."
+        },
+        "invalid_command": {
+            "message": "Neplatný príkaz: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} nepodporuje odosielanie IR kódov pomocou {setting}."
+        },
+        "not_same_device": {
+            "message": "Zariadenie, ku ktorému ste sa pripojili, nie je to isté zariadenie NAD, ktoré bolo predtým nakonfigurované."
+        },
+        "timeout_error": {
+            "message": "Vypršal časový limit komunikácie s NAD {name}."
+        },
+        "unknown_error": {
+            "message": "Neznáma chyba: {error}"
+        },
+        "unknown_source": {
+            "message": "Neznámy zdroj {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} je nedostupné."
+        },
+        "volume_range_unknown": {
+            "message": "Rozsah hlasitosti zariadenia nie je známy, hlasitosť sa nedá nastaviť."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Zariadenie NAD {title} bolo nakonfigurované staršou verziou tejto vlastnej integrácie pomocou binárneho protokolu TCP (napr. D 7050). Tento protokol táto vlastná integrácia nepodporuje, preto zariadenie nie je k dispozícii.\n\nOdstráňte toto zariadenie z integrácie NAD. Ak chcete zariadenie namiesto toho používať so vstavanou integráciou NAD, odinštalujte túto vlastnú integráciu a nakonfigurujte zariadenie v YAML.",
+            "title": "{title} používa nepodporovaný protokol"
+        },
+        "deprecated_yaml": {
+            "description": "Konfiguráciu NAD pomocou YAML táto vlastná integrácia nepodporuje.\n\nVaša existujúca konfigurácia YAML bola automaticky importovaná do používateľského rozhrania.\n\nOdstráňte konfiguráciu `nad` zo súboru configuration.yaml a reštartujte Home Assistant, aby ste tento problém vyriešili.",
+            "title": "Konfigurácia NAD v YAML nie je podporovaná"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Konfiguráciu NAD pomocou YAML táto vlastná integrácia nepodporuje. Pri importe vašej konfigurácie YAML nebolo zariadenie na {url} dostupné.\n\nUistite sa, že je zariadenie dostupné, a reštartujte Home Assistant na nový pokus, alebo odstráňte konfiguráciu `nad` zo súboru configuration.yaml a nastavte integráciu cez používateľské rozhranie.",
+            "title": "Konfigurácia NAD v YAML nie je podporovaná"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Vaša konfigurácia NAD v YAML používa `type: TCP`, ktorý táto vlastná integrácia nepodporuje. Táto vlastná integrácia nahrádza vstavanú integráciu NAD, preto toto zariadenie už nie je k dispozícii.\n\nOdinštalujte vlastnú integráciu NAD a reštartujte Home Assistant, aby ste znova používali vstavanú integráciu.",
+            "title": "Protokol NAD TCP nie je podporovaný"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Kanál 0 (kód zákazníka 0x877C)",
+                "1": "Kanál 1 (kód zákazníka 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Odošle príkaz do zariadenia NAD a vráti jeho odpoveď.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Zariadenie NAD, ktorému sa má príkaz odoslať.",
+                    "name": "Zariadenie"
+                },
+                "operator": {
+                    "description": "? na dopyt, = na nastavenie, + na zvýšenie, - na zníženie.",
+                    "name": "Operátor"
+                },
+                "setting": {
+                    "description": "Nastavenie, napríklad Main.Volume.",
+                    "name": "Nastavenie"
+                },
+                "value": {
+                    "description": "Hodnota, používa sa iba s operátorom =.",
+                    "name": "Hodnota"
+                }
+            },
+            "name": "Odoslať príkaz"
+        },
+        "send_ir": {
+            "description": "Odošle IR kód do zariadenia NAD alebo zóny cez sériové alebo sieťové pripojenie.",
+            "fields": {
+                "channel": {
+                    "description": "IR kanál, na ktorom sa má kód odoslať. Nechajte prázdne na odoslanie kódu bez výberu kanála.",
+                    "name": "Kanál"
+                },
+                "code": {
+                    "description": "IR kód na odoslanie, v desiatkovej sústave.",
+                    "name": "Kód"
+                },
+                "device_id": {
+                    "description": "Zariadenie NAD alebo zóna, ktorej sa má IR kód odoslať.",
+                    "name": "Zariadenie"
+                }
+            },
+            "name": "Odoslať IR kód"
+        }
+    }
+}

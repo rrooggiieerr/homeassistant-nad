@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "الجهاز تم إعداده مسبقا",
+            "cannot_connect": "فشل في الاتصال"
+        },
+        "error": {
+            "cannot_connect": "فشل في الاتصال",
+            "not_same_device": "الجهاز الذي اتصلت به ليس نفس جهاز NAD الذي تمت تهيئته سابقًا.",
+            "unknown": "خطأ غير متوقع"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "هل تريد إعداد {name}؟\n\nلقد بذلت الكثير من الوقت والجهد في تطوير هذا التكامل وصيانته. إذا وجدته مفيدًا، فيرجى التفكير في دعم تطويره المستمر عن طريق [رعايتي على GitHub]({github_sponsors_url}) أو [شراء فنجان قهوة لي ☕️]({buymeacoffee_url}).\n\nدعمك محل تقدير كبير ويساعدني على البقاء متحمسًا لمواصلة تطوير هذا التكامل وصيانته!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "المنفذ التسلسلي"
+                },
+                "data_description": {
+                    "serial_port": "المنفذ التسلسلي المتصل به جهاز NAD، أو عنوان URL لاتصال telnet أو جسر تسلسلي إلى الشبكة (مثل socket://192.0.2.1:23)."
+                },
+                "description": "لقد بذلت الكثير من الوقت والجهد في تطوير هذا التكامل وصيانته. إذا وجدته مفيدًا، فيرجى التفكير في دعم تطويره المستمر عن طريق [رعايتي على GitHub]({github_sponsors_url}) أو [شراء فنجان قهوة لي ☕️]({buymeacoffee_url}).\n\nدعمك محل تقدير كبير ويساعدني على البقاء متحمسًا لمواصلة تطوير هذا التكامل وصيانته!",
+                "title": "إعادة تهيئة {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "المنفذ التسلسلي"
+                },
+                "data_description": {
+                    "serial_port": "المنفذ التسلسلي المتصل به جهاز NAD، أو عنوان URL لاتصال telnet أو جسر تسلسلي إلى الشبكة (مثل socket://192.0.2.1:23)."
+                },
+                "description": "لقد بذلت الكثير من الوقت والجهد في تطوير هذا التكامل وصيانته. إذا وجدته مفيدًا، فيرجى التفكير في دعم تطويره المستمر عن طريق [رعايتي على GitHub]({github_sponsors_url}) أو [شراء فنجان قهوة لي ☕️]({buymeacoffee_url}).\n\nدعمك محل تقدير كبير ويساعدني على البقاء متحمسًا لمواصلة تطوير هذا التكامل وصيانته!",
+                "title": "الاتصال بجهاز NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "ارتفاع حرارة المضخم"
+            },
+            "main_audio_lock": {
+                "name": "قفل الصوت"
+            },
+            "main_error_amp": {
+                "name": "خطأ في المضخم"
+            },
+            "main_error_misc_left": {
+                "name": "خطأ في القناة اليسرى"
+            },
+            "main_error_misc_right": {
+                "name": "خطأ في القناة اليمنى"
+            },
+            "main_error_overload_left": {
+                "name": "حمل زائد على القناة اليسرى"
+            },
+            "main_error_overload_right": {
+                "name": "حمل زائد على القناة اليمنى"
+            },
+            "main_error_temp_left": {
+                "name": "حرارة القناة اليسرى"
+            },
+            "main_error_temp_right": {
+                "name": "حرارة القناة اليمنى"
+            },
+            "main_error_voltage": {
+                "name": "خطأ في الجهد"
+            },
+            "main_fatal_ac_detect": {
+                "name": "فشل اكتشاف التيار المتردد"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "حماية المضخم الأيسر"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "حماية المضخم الأيمن"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "عطل في مزود الطاقة"
+            },
+            "main_headphone": {
+                "name": "سماعات الرأس"
+            },
+            "main_video_hdr": {
+                "name": "HDR الفيديو"
+            },
+            "main_video_lock": {
+                "name": "قفل الفيديو"
+            },
+            "ui_upgrade_available": {
+                "name": "تحديث البرنامج الثابت متاح"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "إزاحة Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "الجهير"
+            },
+            "main_brightness": {
+                "name": "سطوع الشاشة"
+            },
+            "main_center_dialog": {
+                "name": "الحوار المركزي"
+            },
+            "main_crossover": {
+                "name": "تردد فصل مضخم الجهير"
+            },
+            "main_dirac": {
+                "name": "مرشح Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "المسافة الخلفي الأيسر"
+            },
+            "main_distance_back_right": {
+                "name": "المسافة الخلفي الأيمن"
+            },
+            "main_distance_center": {
+                "name": "المسافة المركزي"
+            },
+            "main_distance_left": {
+                "name": "المسافة الأيسر"
+            },
+            "main_distance_right": {
+                "name": "المسافة الأيمن"
+            },
+            "main_distance_sub": {
+                "name": "المسافة مضخم الجهير"
+            },
+            "main_distance_surround_left": {
+                "name": "المسافة المحيطي الأيسر"
+            },
+            "main_distance_surround_right": {
+                "name": "المسافة المحيطي الأيمن"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "التحكم في النطاق الديناميكي Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "التحكم في النطاق الديناميكي DTS"
+            },
+            "main_ir_channel": {
+                "name": "قناة الأشعة تحت الحمراء"
+            },
+            "main_level_back_left": {
+                "name": "مستوى السماعة الخلفية اليسرى"
+            },
+            "main_level_back_right": {
+                "name": "مستوى السماعة الخلفية اليمنى"
+            },
+            "main_level_center": {
+                "name": "مستوى السماعة المركزية"
+            },
+            "main_level_left": {
+                "name": "مستوى السماعة اليسرى"
+            },
+            "main_level_right": {
+                "name": "مستوى السماعة اليمنى"
+            },
+            "main_level_sub": {
+                "name": "مستوى مضخم الجهير"
+            },
+            "main_level_surround_left": {
+                "name": "مستوى السماعة المحيطية اليسرى"
+            },
+            "main_level_surround_right": {
+                "name": "مستوى السماعة المحيطية اليمنى"
+            },
+            "main_lip_sync_delay": {
+                "name": "تأخير مزامنة الشفاه"
+            },
+            "main_sleep": {
+                "name": "مؤقت النوم"
+            },
+            "main_speaker_back_config1": {
+                "name": "عدد السماعات الخلفية"
+            },
+            "main_speaker_back_frequency": {
+                "name": "تردد فصل السماعات الخلفية"
+            },
+            "main_speaker_center_frequency": {
+                "name": "تردد فصل السماعة المركزية"
+            },
+            "main_speaker_front_frequency": {
+                "name": "تردد فصل السماعات الأمامية"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "تردد فصل السماعات المحيطية"
+            },
+            "main_subwoofer": {
+                "name": "عدد مضخمات الجهير"
+            },
+            "main_treble": {
+                "name": "الطبقات العالية"
+            },
+            "main_trigger1_delay": {
+                "name": "تأخير المشغل 1"
+            },
+            "main_trigger2_delay": {
+                "name": "تأخير المشغل 2"
+            },
+            "main_trigger3_delay": {
+                "name": "تأخير المشغل 3"
+            },
+            "main_trim_center": {
+                "name": "مستوى الضبط المركزي"
+            },
+            "main_trim_sub": {
+                "name": "مستوى ضبط مضخم الجهير"
+            },
+            "main_trim_surround": {
+                "name": "مستوى الضبط المحيطي"
+            },
+            "main_vfd_temp_line": {
+                "name": "سطر حرارة VFD"
+            },
+            "main_video_brightness": {
+                "name": "سطوع الفيديو"
+            },
+            "main_video_contrast": {
+                "name": "تباين الفيديو"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "مستوى تحسين حواف الفيديو"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "عتبة تحسين حواف الفيديو"
+            },
+            "main_video_noise_reduction": {
+                "name": "تقليل ضوضاء الفيديو"
+            },
+            "source_analog_gain": {
+                "name": "الكسب التناظري للمصدر {source}"
+            },
+            "source_volume_fixed": {
+                "name": "مستوى الصوت الثابت للمصدر {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "تردد AM للموالف"
+            },
+            "tuner_fm_frequency": {
+                "name": "تردد FM للموالف"
+            },
+            "tuner_preset": {
+                "name": "الإعداد المسبق للموالف"
+            },
+            "tuner_xm_channel": {
+                "name": "قناة XM للموالف"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "دخل المشغل",
+                "state": {
+                    "all": "الكل",
+                    "main": "الرئيسية",
+                    "zone2": "المنطقة 2",
+                    "zone3": "المنطقة 3",
+                    "zone4": "المنطقة 4"
+                }
+            },
+            "main_balance": {
+                "name": "التوازن",
+                "state": {
+                    "0": "الوسط",
+                    "1_0l": "يسار −1 dB",
+                    "1_0r": "يمين −1 dB",
+                    "1l": "يسار −1 dB",
+                    "1r": "يمين −1 dB",
+                    "2_0l": "يسار −2 dB",
+                    "2_0r": "يمين −2 dB",
+                    "2l": "يسار −2 dB",
+                    "2r": "يمين −2 dB",
+                    "3_0l": "يسار −3 dB",
+                    "3_0r": "يمين −3 dB",
+                    "3l": "يسار −3 dB",
+                    "3r": "يمين −3 dB",
+                    "4_0l": "يسار −4 dB",
+                    "4_0r": "يمين −4 dB",
+                    "4l": "يسار −4 dB",
+                    "4r": "يمين −4 dB",
+                    "5_0l": "يسار −5 dB",
+                    "5_0r": "يمين −5 dB",
+                    "5l": "يسار −5 dB",
+                    "5r": "يمين −5 dB",
+                    "6_0l": "يسار −6 dB",
+                    "6_0r": "يمين −6 dB",
+                    "6l": "يسار −6 dB",
+                    "6r": "يمين −6 dB",
+                    "7_0l": "يسار −7 dB",
+                    "7_0r": "يمين −7 dB",
+                    "7l": "يسار −7 dB",
+                    "7r": "يمين −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "الشاشة",
+                "state": {
+                    "on": "قيد التشغيل دائمًا",
+                    "temp": "مؤقت"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "وضع الاستماع للإشارة التناظرية",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "وضع الاستماع Dolby ستيريو",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "وضع الاستماع Dolby محيطي",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "وضع الاستماع DTS ستيريو",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "وضع الاستماع DTS محيطي",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "وضع الاستماع PCM ستيريو",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "وضع الاستماع PCM محيطي",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "حجم السماعات الخلفية",
+                "state": {
+                    "large": "كبير",
+                    "off": "إيقاف",
+                    "small": "صغير"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "حجم السماعة المركزية",
+                "state": {
+                    "large": "كبير",
+                    "off": "إيقاف",
+                    "small": "صغير"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "حجم السماعات الأمامية",
+                "state": {
+                    "large": "كبير",
+                    "off": "إيقاف",
+                    "small": "صغير"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "حجم السماعات المحيطية",
+                "state": {
+                    "large": "كبير",
+                    "off": "إيقاف",
+                    "small": "صغير"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "المشغل 1",
+                "state": {
+                    "main": "الرئيسية",
+                    "source": "المصدر",
+                    "zone2": "المنطقة 2",
+                    "zone234": "المناطق 2 و3 و4",
+                    "zone3": "المنطقة 3",
+                    "zone4": "المنطقة 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "المشغل 2",
+                "state": {
+                    "main": "الرئيسية",
+                    "source": "المصدر",
+                    "zone2": "المنطقة 2",
+                    "zone234": "المناطق 2 و3 و4",
+                    "zone3": "المنطقة 3",
+                    "zone4": "المنطقة 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "المشغل 3",
+                "state": {
+                    "main": "الرئيسية",
+                    "source": "المصدر",
+                    "zone2": "المنطقة 2",
+                    "zone234": "المناطق 2 و3 و4",
+                    "zone3": "المنطقة 3",
+                    "zone4": "المنطقة 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "شاشة VFD الرئيسية",
+                "state": {
+                    "on": "تشغيل",
+                    "temp": "مؤقت"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "سطر VFD 1",
+                "state": {
+                    "audiocodec": "ترميز الصوت",
+                    "audiosourceformat": "تنسيق مصدر الصوت",
+                    "listeningmode": "وضع الاستماع",
+                    "mainsource": "المصدر الرئيسي",
+                    "off": "إيقاف",
+                    "volume": "مستوى الصوت",
+                    "zone2source": "مصدر المنطقة 2",
+                    "zone3source": "مصدر المنطقة 3",
+                    "zone4source": "مصدر المنطقة 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "سطر VFD 2",
+                "state": {
+                    "audiocodec": "ترميز الصوت",
+                    "audiosourceformat": "تنسيق مصدر الصوت",
+                    "listeningmode": "وضع الاستماع",
+                    "mainsource": "المصدر الرئيسي",
+                    "off": "إيقاف",
+                    "volume": "مستوى الصوت",
+                    "zone2source": "مصدر المنطقة 2",
+                    "zone3source": "مصدر المنطقة 3",
+                    "zone4source": "مصدر المنطقة 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "وضع نسبة العرض إلى الارتفاع للفيديو",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "تمديد",
+                    "zoom": "تكبير"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "نسبة العرض إلى الارتفاع للفيديو",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "وضع الفيديو",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "معدل إطارات الفيديو",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "دقة الفيديو",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "وضع عرض مستوى الصوت",
+                "state": {
+                    "decibel": "ديسيبل",
+                    "percent": "نسبة مئوية"
+                }
+            },
+            "source_volume_control": {
+                "name": "التحكم في مستوى صوت المصدر {source}",
+                "state": {
+                    "fixed": "ثابت",
+                    "variable": "متغير"
+                }
+            },
+            "tuner_band": {
+                "name": "نطاق الموالف",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "إصدار DSP"
+            },
+            "fpga_version": {
+                "name": "إصدار FPGA"
+            },
+            "main_audio_channels": {
+                "name": "قنوات الصوت"
+            },
+            "main_audio_codec": {
+                "name": "ترميز الصوت"
+            },
+            "main_audio_rate": {
+                "name": "معدل أخذ عينات الصوت"
+            },
+            "main_bt_codec": {
+                "name": "ترميز Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "جهاز Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "جهاز استقبال Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "حالة Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "إصدار Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "وضع عمل Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "حرارة المضخم الأيسر"
+            },
+            "main_temp_amp_right": {
+                "name": "حرارة المضخم الأيمن"
+            },
+            "main_video_bits": {
+                "name": "عمق ألوان الفيديو"
+            },
+            "main_video_color": {
+                "name": "تنسيق ألوان الفيديو"
+            },
+            "main_video_resolution": {
+                "name": "دقة الفيديو"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "خدمة DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "اسم FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "نص FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "اسم قناة XM"
+            },
+            "tuner_xm_name": {
+                "name": "اسم XM"
+            },
+            "tuner_xm_title": {
+                "name": "عنوان XM"
+            },
+            "uart_version": {
+                "name": "إصدار UART"
+            },
+            "ui_ip": {
+                "name": "عنوان IP"
+            },
+            "ui_lcd_version": {
+                "name": "إصدار LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "عنوان MAC لشبكة Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "عنوان MAC لشبكة Wi-Fi"
+            },
+            "ui_version": {
+                "name": "إصدار الواجهة"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "الاكتشاف التلقائي"
+            },
+            "main_auto_standby": {
+                "name": "الاستعداد التلقائي"
+            },
+            "main_cec_audio": {
+                "name": "صوت النظام HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "التحكم في الطاقة HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "تبديل المدخلات HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "الاستعداد المُتحكم به"
+            },
+            "main_dimmer": {
+                "name": "معتم شاشة VFD الأمامية"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "جهير معزز"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo الخلفية"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo المركزية"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo الأمامية"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo المحيطية"
+            },
+            "main_lcd_display": {
+                "name": "شاشة LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "عرض الحرارة على الشاشة OSD"
+            },
+            "main_speaker": {
+                "name": "خرج السماعات"
+            },
+            "main_speaker_a": {
+                "name": "السماعات A"
+            },
+            "main_speaker_b": {
+                "name": "السماعات B"
+            },
+            "main_speaker_sub": {
+                "name": "مضخم الجهير"
+            },
+            "main_tape1": {
+                "name": "الشريط 1"
+            },
+            "main_tone_defeat": {
+                "name": "تجاوز التحكم بالنغمة"
+            },
+            "source_analog_bypass": {
+                "name": "التجاوز التناظري للمصدر {source}"
+            },
+            "source_auto_sense": {
+                "name": "الاكتشاف التلقائي للمصدر {source}"
+            },
+            "source_enabled": {
+                "name": "المصدر {source} مُفعّل"
+            },
+            "tuner_fm_mute": {
+                "name": "كتم صوت FM للموالف"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "اسم Bluetooth"
+            },
+            "source10_name": {
+                "name": "اسم المصدر 10"
+            },
+            "source1_name": {
+                "name": "اسم المصدر 1"
+            },
+            "source2_name": {
+                "name": "اسم المصدر 2"
+            },
+            "source3_name": {
+                "name": "اسم المصدر 3"
+            },
+            "source4_name": {
+                "name": "اسم المصدر 4"
+            },
+            "source5_name": {
+                "name": "اسم المصدر 5"
+            },
+            "source6_name": {
+                "name": "اسم المصدر 6"
+            },
+            "source7_name": {
+                "name": "اسم المصدر 7"
+            },
+            "source8_name": {
+                "name": "اسم المصدر 8"
+            },
+            "source9_name": {
+                "name": "اسم المصدر 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "البروتوكول الثنائي الذي تستخدمه بعض أجهزة NAD، مثل سلسلة D، على منفذ TCP رقم 50001 غير مدعوم حاليًا."
+        },
+        "cannot_connect": {
+            "message": "تعذر الاتصال بجهاز NAD على {url}."
+        },
+        "command_failed": {
+            "message": "فشل إرسال الأمر: {error}"
+        },
+        "communication_error": {
+            "message": "خطأ في الاتصال بـ NAD {name}."
+        },
+        "device_not_found": {
+            "message": "لم يتم العثور على الجهاز {device_id}."
+        },
+        "downgrade_not_supported": {
+            "message": "تم إنشاء هذه التهيئة بواسطة إصدار أحدث من تكامل NAD ولا يمكن استخدامها بواسطة هذا الإصدار."
+        },
+        "invalid_command": {
+            "message": "أمر غير صالح: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} لا يدعم إرسال رموز الأشعة تحت الحمراء باستخدام {setting}."
+        },
+        "not_same_device": {
+            "message": "الجهاز الذي اتصلت به ليس نفس جهاز NAD الذي تمت تهيئته سابقًا."
+        },
+        "timeout_error": {
+            "message": "انتهت مهلة الاتصال بـ NAD {name}."
+        },
+        "unknown_error": {
+            "message": "خطأ غير معروف: {error}"
+        },
+        "unknown_source": {
+            "message": "مصدر غير معروف {source}."
+        },
+        "unreachable": {
+            "message": "يتعذر الوصول إلى NAD {name}."
+        },
+        "volume_range_unknown": {
+            "message": "نطاق مستوى صوت الجهاز غير معروف، لا يمكن ضبط مستوى الصوت."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "تمت تهيئة جهاز NAD {title} بإصدار سابق من هذا التكامل المخصص باستخدام بروتوكول TCP الثنائي (مثل D 7050). هذا البروتوكول غير مدعوم من هذا التكامل المخصص، لذا فإن الجهاز غير متاح.\n\nأزل هذا الجهاز من تكامل NAD. لاستخدام الجهاز مع تكامل NAD المدمج بدلاً من ذلك، ألغِ تثبيت هذا التكامل المخصص وقم بتهيئة الجهاز في YAML.",
+            "title": "{title} يستخدم بروتوكولًا غير مدعوم"
+        },
+        "deprecated_yaml": {
+            "description": "تهيئة NAD باستخدام YAML غير مدعومة من هذا التكامل المخصص.\n\nتم استيراد تهيئة YAML الحالية تلقائيًا إلى واجهة المستخدم.\n\nأزل تهيئة `nad` من ملف configuration.yaml وأعد تشغيل Home Assistant لإصلاح هذه المشكلة.",
+            "title": "تهيئة YAML لـ NAD غير مدعومة"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "تهيئة NAD باستخدام YAML غير مدعومة من هذا التكامل المخصص. أثناء استيراد تهيئة YAML، تعذر الوصول إلى الجهاز على {url}.\n\nتأكد من إمكانية الوصول إلى الجهاز وأعد تشغيل Home Assistant لإعادة المحاولة، أو أزل تهيئة `nad` من configuration.yaml وقم بإعداد التكامل عبر واجهة المستخدم.",
+            "title": "تهيئة YAML لـ NAD غير مدعومة"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "تستخدم تهيئة YAML لـ NAD لديك `type: TCP`، وهو غير مدعوم من هذا التكامل المخصص. يحل هذا التكامل المخصص محل تكامل NAD المدمج، لذا لم يعد هذا الجهاز متاحًا.\n\nألغِ تثبيت تكامل NAD المخصص وأعد تشغيل Home Assistant لاستخدام التكامل المدمج مرة أخرى.",
+            "title": "بروتوكول TCP الخاص بـ NAD غير مدعوم"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "القناة 0 (رمز العميل 0x877C)",
+                "1": "القناة 1 (رمز العميل 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "يرسل أمرًا إلى جهاز NAD ويعيد استجابته.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "جهاز NAD المراد إرسال الأمر إليه.",
+                    "name": "الجهاز"
+                },
+                "operator": {
+                    "description": "? للاستعلام، = للتعيين، + للزيادة، - للإنقاص.",
+                    "name": "العامل"
+                },
+                "setting": {
+                    "description": "الإعداد، مثل Main.Volume.",
+                    "name": "الإعداد"
+                },
+                "value": {
+                    "description": "القيمة، تُستخدم فقط مع العامل =.",
+                    "name": "القيمة"
+                }
+            },
+            "name": "إرسال أمر"
+        },
+        "send_ir": {
+            "description": "يرسل رمز أشعة تحت حمراء إلى جهاز NAD أو المنطقة عبر الاتصال التسلسلي أو الشبكي.",
+            "fields": {
+                "channel": {
+                    "description": "قناة الأشعة تحت الحمراء التي يُرسل عليها الرمز. اتركه فارغًا لإرسال الرمز دون تحديد قناة.",
+                    "name": "القناة"
+                },
+                "code": {
+                    "description": "رمز الأشعة تحت الحمراء المراد إرساله، بالنظام العشري.",
+                    "name": "الرمز"
+                },
+                "device_id": {
+                    "description": "جهاز NAD أو المنطقة المراد إرسال رمز الأشعة تحت الحمراء إليها.",
+                    "name": "الجهاز"
+                }
+            },
+            "name": "إرسال رمز الأشعة تحت الحمراء"
+        }
+    }
+}

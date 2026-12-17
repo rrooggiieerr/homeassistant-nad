@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "デバイスはすでに設定されています",
+            "cannot_connect": "接続に失敗しました"
+        },
+        "error": {
+            "cannot_connect": "接続に失敗しました",
+            "not_same_device": "接続したデバイスは、以前に設定された NAD デバイスと同じではありません。",
+            "unknown": "予期しないエラー"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "{name} をセットアップしますか？\n\nこの統合の開発とメンテナンスには多くの時間と労力を費やしてきました。役に立つと感じていただけたら、[GitHubでスポンサーになる]({github_sponsors_url})か[コーヒーをおごる ☕️]({buymeacoffee_url})ことで、今後の開発を支援していただけると幸いです。\n\nご支援に心から感謝しています。この統合の開発とメンテナンスを続けるための大きな励みになります！",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "シリアルポート"
+                },
+                "data_description": {
+                    "serial_port": "NAD デバイスが接続されているシリアルポート、または telnet 接続やシリアル-ネットワークブリッジの URL (例: socket://192.0.2.1:23)。"
+                },
+                "description": "この統合の開発とメンテナンスには多くの時間と労力を費やしてきました。役に立つと感じていただけたら、[GitHubでスポンサーになる]({github_sponsors_url})か[コーヒーをおごる ☕️]({buymeacoffee_url})ことで、今後の開発を支援していただけると幸いです。\n\nご支援に心から感謝しています。この統合の開発とメンテナンスを続けるための大きな励みになります！",
+                "title": "{title} を再設定"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "シリアルポート"
+                },
+                "data_description": {
+                    "serial_port": "NAD デバイスが接続されているシリアルポート、または telnet 接続やシリアル-ネットワークブリッジの URL (例: socket://192.0.2.1:23)。"
+                },
+                "description": "この統合の開発とメンテナンスには多くの時間と労力を費やしてきました。役に立つと感じていただけたら、[GitHubでスポンサーになる]({github_sponsors_url})か[コーヒーをおごる ☕️]({buymeacoffee_url})ことで、今後の開発を支援していただけると幸いです。\n\nご支援に心から感謝しています。この統合の開発とメンテナンスを続けるための大きな励みになります！",
+                "title": "NAD デバイスに接続"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "アンプの過熱"
+            },
+            "main_audio_lock": {
+                "name": "オーディオロック"
+            },
+            "main_error_amp": {
+                "name": "アンプエラー"
+            },
+            "main_error_misc_left": {
+                "name": "左チャンネルエラー"
+            },
+            "main_error_misc_right": {
+                "name": "右チャンネルエラー"
+            },
+            "main_error_overload_left": {
+                "name": "左チャンネル過負荷"
+            },
+            "main_error_overload_right": {
+                "name": "右チャンネル過負荷"
+            },
+            "main_error_temp_left": {
+                "name": "左チャンネル温度"
+            },
+            "main_error_temp_right": {
+                "name": "右チャンネル温度"
+            },
+            "main_error_voltage": {
+                "name": "電圧エラー"
+            },
+            "main_fatal_ac_detect": {
+                "name": "AC 検出の失敗"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "左アンプの保護"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "右アンプの保護"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "電源の故障"
+            },
+            "main_headphone": {
+                "name": "ヘッドフォン"
+            },
+            "main_video_hdr": {
+                "name": "ビデオ HDR"
+            },
+            "main_video_lock": {
+                "name": "ビデオロック"
+            },
+            "ui_upgrade_available": {
+                "name": "ファームウェアのアップグレードが利用可能"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ オフセット"
+            },
+            "main_bass": {
+                "name": "低音"
+            },
+            "main_brightness": {
+                "name": "ディスプレイの明るさ"
+            },
+            "main_center_dialog": {
+                "name": "センターダイアログ"
+            },
+            "main_crossover": {
+                "name": "サブウーファークロスオーバー"
+            },
+            "main_dirac": {
+                "name": "Dirac フィルター"
+            },
+            "main_distance_back_left": {
+                "name": "距離 後方左"
+            },
+            "main_distance_back_right": {
+                "name": "距離 後方右"
+            },
+            "main_distance_center": {
+                "name": "距離 センター"
+            },
+            "main_distance_left": {
+                "name": "距離 左"
+            },
+            "main_distance_right": {
+                "name": "距離 右"
+            },
+            "main_distance_sub": {
+                "name": "距離 サブウーファー"
+            },
+            "main_distance_surround_left": {
+                "name": "距離 サラウンド左"
+            },
+            "main_distance_surround_right": {
+                "name": "距離 サラウンド右"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby ダイナミックレンジコントロール"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS ダイナミックレンジコントロール"
+            },
+            "main_ir_channel": {
+                "name": "IR チャンネル"
+            },
+            "main_level_back_left": {
+                "name": "スピーカーレベル 後方左"
+            },
+            "main_level_back_right": {
+                "name": "スピーカーレベル 後方右"
+            },
+            "main_level_center": {
+                "name": "スピーカーレベル センター"
+            },
+            "main_level_left": {
+                "name": "スピーカーレベル 左"
+            },
+            "main_level_right": {
+                "name": "スピーカーレベル 右"
+            },
+            "main_level_sub": {
+                "name": "スピーカーレベル サブウーファー"
+            },
+            "main_level_surround_left": {
+                "name": "スピーカーレベル サラウンド左"
+            },
+            "main_level_surround_right": {
+                "name": "スピーカーレベル サラウンド右"
+            },
+            "main_lip_sync_delay": {
+                "name": "リップシンク遅延"
+            },
+            "main_sleep": {
+                "name": "スリープタイマー"
+            },
+            "main_speaker_back_config1": {
+                "name": "後方スピーカーの数"
+            },
+            "main_speaker_back_frequency": {
+                "name": "後方スピーカーのクロスオーバー"
+            },
+            "main_speaker_center_frequency": {
+                "name": "センタースピーカーのクロスオーバー"
+            },
+            "main_speaker_front_frequency": {
+                "name": "フロントスピーカーのクロスオーバー"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "サラウンドスピーカーのクロスオーバー"
+            },
+            "main_subwoofer": {
+                "name": "サブウーファーの数"
+            },
+            "main_treble": {
+                "name": "高音"
+            },
+            "main_trigger1_delay": {
+                "name": "トリガー 1 の遅延"
+            },
+            "main_trigger2_delay": {
+                "name": "トリガー 2 の遅延"
+            },
+            "main_trigger3_delay": {
+                "name": "トリガー 3 の遅延"
+            },
+            "main_trim_center": {
+                "name": "トリムレベル センター"
+            },
+            "main_trim_sub": {
+                "name": "トリムレベル サブウーファー"
+            },
+            "main_trim_surround": {
+                "name": "トリムレベル サラウンド"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD 温度行"
+            },
+            "main_video_brightness": {
+                "name": "ビデオの明るさ"
+            },
+            "main_video_contrast": {
+                "name": "ビデオコントラスト"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "ビデオのエッジ強調レベル"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "ビデオのエッジ強調しきい値"
+            },
+            "main_video_noise_reduction": {
+                "name": "ビデオのノイズリダクション"
+            },
+            "source_analog_gain": {
+                "name": "ソース {source} のアナログゲイン"
+            },
+            "source_volume_fixed": {
+                "name": "ソース {source} の固定音量"
+            },
+            "tuner_am_frequency": {
+                "name": "チューナー AM 周波数"
+            },
+            "tuner_fm_frequency": {
+                "name": "チューナー FM 周波数"
+            },
+            "tuner_preset": {
+                "name": "チューナープリセット"
+            },
+            "tuner_xm_channel": {
+                "name": "チューナー XM チャンネル"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "トリガー入力",
+                "state": {
+                    "all": "すべて",
+                    "main": "メイン",
+                    "zone2": "ゾーン2",
+                    "zone3": "ゾーン3",
+                    "zone4": "ゾーン 4"
+                }
+            },
+            "main_balance": {
+                "name": "バランス",
+                "state": {
+                    "0": "センター",
+                    "1_0l": "左 −1 dB",
+                    "1_0r": "右 −1 dB",
+                    "1l": "左 −1 dB",
+                    "1r": "右 −1 dB",
+                    "2_0l": "左 −2 dB",
+                    "2_0r": "右 −2 dB",
+                    "2l": "左 −2 dB",
+                    "2r": "右 −2 dB",
+                    "3_0l": "左 −3 dB",
+                    "3_0r": "右 −3 dB",
+                    "3l": "左 −3 dB",
+                    "3r": "右 −3 dB",
+                    "4_0l": "左 −4 dB",
+                    "4_0r": "右 −4 dB",
+                    "4l": "左 −4 dB",
+                    "4r": "右 −4 dB",
+                    "5_0l": "左 −5 dB",
+                    "5_0r": "右 −5 dB",
+                    "5l": "左 −5 dB",
+                    "5r": "右 −5 dB",
+                    "6_0l": "左 −6 dB",
+                    "6_0r": "右 −6 dB",
+                    "6l": "左 −6 dB",
+                    "6r": "右 −6 dB",
+                    "7_0l": "左 −7 dB",
+                    "7_0r": "右 −7 dB",
+                    "7l": "左 −7 dB",
+                    "7r": "右 −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "ディスプレイ",
+                "state": {
+                    "on": "常にオン",
+                    "temp": "一時的"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "アナログ信号のリスニングモード",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby ステレオのリスニングモード",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby サラウンドのリスニングモード",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS ステレオのリスニングモード",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS サラウンドのリスニングモード",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM ステレオのリスニングモード",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM サラウンドのリスニングモード",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "後方スピーカーのサイズ",
+                "state": {
+                    "large": "大",
+                    "off": "オフ",
+                    "small": "小"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "センタースピーカーのサイズ",
+                "state": {
+                    "large": "大",
+                    "off": "オフ",
+                    "small": "小"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "フロントスピーカーのサイズ",
+                "state": {
+                    "large": "大",
+                    "off": "オフ",
+                    "small": "小"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "サラウンドスピーカーのサイズ",
+                "state": {
+                    "large": "大",
+                    "off": "オフ",
+                    "small": "小"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "トリガー 1",
+                "state": {
+                    "main": "メイン",
+                    "source": "ソース",
+                    "zone2": "ゾーン2",
+                    "zone234": "ゾーン 2、3、4",
+                    "zone3": "ゾーン3",
+                    "zone4": "ゾーン 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "トリガー 2",
+                "state": {
+                    "main": "メイン",
+                    "source": "ソース",
+                    "zone2": "ゾーン2",
+                    "zone234": "ゾーン 2、3、4",
+                    "zone3": "ゾーン3",
+                    "zone4": "ゾーン 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "トリガー 3",
+                "state": {
+                    "main": "メイン",
+                    "source": "ソース",
+                    "zone2": "ゾーン2",
+                    "zone234": "ゾーン 2、3、4",
+                    "zone3": "ゾーン3",
+                    "zone4": "ゾーン 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "メイン VFD ディスプレイ",
+                "state": {
+                    "on": "オン",
+                    "temp": "一時的"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD 1 行目",
+                "state": {
+                    "audiocodec": "オーディオコーデック",
+                    "audiosourceformat": "オーディオソース形式",
+                    "listeningmode": "リスニングモード",
+                    "mainsource": "メインソース",
+                    "off": "オフ",
+                    "volume": "ボリューム",
+                    "zone2source": "ゾーン 2 のソース",
+                    "zone3source": "ゾーン 3 のソース",
+                    "zone4source": "ゾーン 4 のソース"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD 2 行目",
+                "state": {
+                    "audiocodec": "オーディオコーデック",
+                    "audiosourceformat": "オーディオソース形式",
+                    "listeningmode": "リスニングモード",
+                    "mainsource": "メインソース",
+                    "off": "オフ",
+                    "volume": "ボリューム",
+                    "zone2source": "ゾーン 2 のソース",
+                    "zone3source": "ゾーン 3 のソース",
+                    "zone4source": "ゾーン 4 のソース"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "ビデオのアスペクトモード",
+                "state": {
+                    "letterbox": "レターボックス",
+                    "stretch": "ストレッチ",
+                    "zoom": "Zoom"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "ビデオのアスペクト比",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "ビデオモード",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "ビデオのフレームレート",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "ビデオ解像度",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "音量表示モード",
+                "state": {
+                    "decibel": "デシベル",
+                    "percent": "パーセント"
+                }
+            },
+            "source_volume_control": {
+                "name": "ソース {source} の音量制御",
+                "state": {
+                    "fixed": "固定",
+                    "variable": "変数"
+                }
+            },
+            "tuner_band": {
+                "name": "チューナーバンド",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP バージョン"
+            },
+            "fpga_version": {
+                "name": "FPGA バージョン"
+            },
+            "main_audio_channels": {
+                "name": "オーディオチャンネル"
+            },
+            "main_audio_codec": {
+                "name": "オーディオコーデック"
+            },
+            "main_audio_rate": {
+                "name": "オーディオサンプルレート"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth コーデック"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth デバイス"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth シンクデバイス"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth の状態"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth バージョン"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth 動作モード"
+            },
+            "main_temp_amp_left": {
+                "name": "左アンプの温度"
+            },
+            "main_temp_amp_right": {
+                "name": "右アンプの温度"
+            },
+            "main_video_bits": {
+                "name": "ビデオの色深度"
+            },
+            "main_video_color": {
+                "name": "ビデオのカラーフォーマット"
+            },
+            "main_video_resolution": {
+                "name": "ビデオ解像度"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB サービス"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS 名"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS テキスト"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM チャンネル名"
+            },
+            "tuner_xm_name": {
+                "name": "XM 名"
+            },
+            "tuner_xm_title": {
+                "name": "XM タイトル"
+            },
+            "uart_version": {
+                "name": "UART バージョン"
+            },
+            "ui_ip": {
+                "name": "IPアドレス"
+            },
+            "ui_lcd_version": {
+                "name": "LCD バージョン"
+            },
+            "ui_mac_eth0": {
+                "name": "イーサネット MAC アドレス"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC アドレス"
+            },
+            "ui_version": {
+                "name": "UI バージョン"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "自動感知"
+            },
+            "main_auto_standby": {
+                "name": "自動スタンバイ"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC システムオーディオ"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC 電源制御"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC 入力切替"
+            },
+            "main_control_standby": {
+                "name": "制御スタンバイ"
+            },
+            "main_dimmer": {
+                "name": "フロント VFD 調光"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "低音強調"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo 後方"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo センター"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo フロント"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo サラウンド"
+            },
+            "main_lcd_display": {
+                "name": "LCD ディスプレイ"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD 温度表示"
+            },
+            "main_speaker": {
+                "name": "スピーカー出力"
+            },
+            "main_speaker_a": {
+                "name": "スピーカー A"
+            },
+            "main_speaker_b": {
+                "name": "スピーカー B"
+            },
+            "main_speaker_sub": {
+                "name": "サブウーファー"
+            },
+            "main_tape1": {
+                "name": "テープ 1"
+            },
+            "main_tone_defeat": {
+                "name": "トーンディフィート"
+            },
+            "source_analog_bypass": {
+                "name": "ソース {source} のアナログバイパス"
+            },
+            "source_auto_sense": {
+                "name": "ソース {source} の自動検出"
+            },
+            "source_enabled": {
+                "name": "ソース {source} 有効"
+            },
+            "tuner_fm_mute": {
+                "name": "チューナー FM ミュート"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth 名"
+            },
+            "source10_name": {
+                "name": "ソース 10 の名前"
+            },
+            "source1_name": {
+                "name": "ソース 1 の名前"
+            },
+            "source2_name": {
+                "name": "ソース 2 の名前"
+            },
+            "source3_name": {
+                "name": "ソース 3 の名前"
+            },
+            "source4_name": {
+                "name": "ソース 4 の名前"
+            },
+            "source5_name": {
+                "name": "ソース 5 の名前"
+            },
+            "source6_name": {
+                "name": "ソース 6 の名前"
+            },
+            "source7_name": {
+                "name": "ソース 7 の名前"
+            },
+            "source8_name": {
+                "name": "ソース 8 の名前"
+            },
+            "source9_name": {
+                "name": "ソース 9 の名前"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "D シリーズなど一部の NAD デバイスが TCP ポート 50001 で使用するバイナリプロトコルは、現在サポートされていません。"
+        },
+        "cannot_connect": {
+            "message": "{url} の NAD デバイスに接続できません。"
+        },
+        "command_failed": {
+            "message": "コマンドの送信に失敗しました: {error}"
+        },
+        "communication_error": {
+            "message": "NAD {name} との通信エラー。"
+        },
+        "device_not_found": {
+            "message": "デバイス {device_id} が見つかりません。"
+        },
+        "downgrade_not_supported": {
+            "message": "この設定は NAD 統合の新しいバージョンで作成されたため、このバージョンでは使用できません。"
+        },
+        "invalid_command": {
+            "message": "無効なコマンド：{error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} は {setting} による IR コードの送信をサポートしていません。"
+        },
+        "not_same_device": {
+            "message": "接続したデバイスは、以前に設定された NAD デバイスと同じではありません。"
+        },
+        "timeout_error": {
+            "message": "NAD {name} との通信がタイムアウトしました。"
+        },
+        "unknown_error": {
+            "message": "不明なエラー: {error}"
+        },
+        "unknown_source": {
+            "message": "不明なソース {source}。"
+        },
+        "unreachable": {
+            "message": "NAD {name} に到達できません。"
+        },
+        "volume_range_unknown": {
+            "message": "デバイスの音量範囲が不明なため、音量を設定できません。"
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD デバイス {title} は、バイナリ TCP プロトコルを使用するこのカスタム統合の以前のバージョンで設定されました (例: D 7050)。このプロトコルはこのカスタム統合ではサポートされていないため、デバイスは利用できません。\n\nこのデバイスを NAD 統合から削除してください。代わりに組み込みの NAD 統合でデバイスを使用するには、このカスタム統合をアンインストールし、YAML でデバイスを設定してください。",
+            "title": "{title} はサポートされていないプロトコルを使用しています"
+        },
+        "deprecated_yaml": {
+            "description": "YAML による NAD の設定は、このカスタム統合ではサポートされていません。\n\n既存の YAML 設定は自動的に UI にインポートされました。\n\nこの問題を解決するには、configuration.yaml ファイルから `nad` の設定を削除し、Home Assistant を再起動してください。",
+            "title": "NAD の YAML 設定はサポートされていません"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "YAML による NAD の設定は、このカスタム統合ではサポートされていません。YAML 設定のインポート中に、{url} のデバイスに到達できませんでした。\n\nデバイスにアクセスできることを確認して Home Assistant を再起動して再試行するか、configuration.yaml から `nad` の設定を削除して UI から統合をセットアップしてください。",
+            "title": "NAD の YAML 設定はサポートされていません"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "NAD の YAML 設定で `type: TCP` が使用されていますが、これはこのカスタム統合ではサポートされていません。このカスタム統合は組み込みの NAD 統合を置き換えるため、このデバイスは利用できなくなりました。\n\n組み込みの統合を再び使用するには、NAD カスタム統合をアンインストールし、Home Assistant を再起動してください。",
+            "title": "NAD の TCP プロトコルはサポートされていません"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "チャンネル 0 (カスタマーコード 0x877C)",
+                "1": "チャンネル 1 (カスタマーコード 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "NAD デバイスにコマンドを送信し、その応答を返します。",
+            "fields": {
+                "config_entry_id": {
+                    "description": "コマンドを送信する NAD デバイス。",
+                    "name": "デバイス"
+                },
+                "operator": {
+                    "description": "? で照会、= で設定、+ で増加、- で減少。",
+                    "name": "オペレーター"
+                },
+                "setting": {
+                    "description": "設定 (例: Main.Volume)。",
+                    "name": "設定"
+                },
+                "value": {
+                    "description": "値。= 演算子でのみ使用されます。",
+                    "name": "値"
+                }
+            },
+            "name": "コマンド送信"
+        },
+        "send_ir": {
+            "description": "シリアルまたはネットワーク接続を介して、NAD デバイスまたはゾーンに IR コードを送信します。",
+            "fields": {
+                "channel": {
+                    "description": "コードを送信する IR チャンネル。チャンネルを選択せずにコードを送信するには空のままにします。",
+                    "name": "チャンネル"
+                },
+                "code": {
+                    "description": "送信する IR コード (10 進数)。",
+                    "name": "コード"
+                },
+                "device_id": {
+                    "description": "IR コードを送信する NAD デバイスまたはゾーン。",
+                    "name": "デバイス"
+                }
+            },
+            "name": "IR コードを送信"
+        }
+    }
+}

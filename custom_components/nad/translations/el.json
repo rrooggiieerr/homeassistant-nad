@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Η συσκευή έχει ήδη διαμορφωθεί",
+            "cannot_connect": "Αποτυχία σύνδεσης"
+        },
+        "error": {
+            "cannot_connect": "Αποτυχία σύνδεσης",
+            "not_same_device": "Η συσκευή στην οποία συνδεθήκατε δεν είναι η ίδια συσκευή NAD που είχε ρυθμιστεί προηγουμένως.",
+            "unknown": "Μη αναμενόμενο σφάλμα"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Θέλετε να ρυθμίσετε το {name};\n\nΈχω αφιερώσει πολύ χρόνο και κόπο στην ανάπτυξη και τη συντήρηση αυτής της ενσωμάτωσης. Αν σας φαίνεται χρήσιμη, σκεφτείτε να υποστηρίξετε τη συνέχιση της ανάπτυξής της [γίνοντας χορηγός μου στο GitHub]({github_sponsors_url}) ή [κερνώντας με έναν καφέ ☕️]({buymeacoffee_url}).\n\nΗ υποστήριξή σας εκτιμάται πολύ και με βοηθά να παραμένω με κίνητρο να συνεχίσω την ανάπτυξη και τη συντήρηση αυτής της ενσωμάτωσης!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Σειριακή θύρα"
+                },
+                "data_description": {
+                    "serial_port": "Η σειριακή θύρα στην οποία είναι συνδεδεμένη η συσκευή NAD ή μια διεύθυνση URL για τη σύνδεση telnet ή μια γέφυρα σειριακής θύρας σε δίκτυο (π.χ. socket://192.0.2.1:23)."
+                },
+                "description": "Έχω αφιερώσει πολύ χρόνο και κόπο στην ανάπτυξη και τη συντήρηση αυτής της ενσωμάτωσης. Αν σας φαίνεται χρήσιμη, σκεφτείτε να υποστηρίξετε τη συνέχιση της ανάπτυξής της [γίνοντας χορηγός μου στο GitHub]({github_sponsors_url}) ή [κερνώντας με έναν καφέ ☕️]({buymeacoffee_url}).\n\nΗ υποστήριξή σας εκτιμάται πολύ και με βοηθά να παραμένω με κίνητρο να συνεχίσω την ανάπτυξη και τη συντήρηση αυτής της ενσωμάτωσης!",
+                "title": "Επαναρύθμιση {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Σειριακή θύρα"
+                },
+                "data_description": {
+                    "serial_port": "Η σειριακή θύρα στην οποία είναι συνδεδεμένη η συσκευή NAD ή μια διεύθυνση URL για τη σύνδεση telnet ή μια γέφυρα σειριακής θύρας σε δίκτυο (π.χ. socket://192.0.2.1:23)."
+                },
+                "description": "Έχω αφιερώσει πολύ χρόνο και κόπο στην ανάπτυξη και τη συντήρηση αυτής της ενσωμάτωσης. Αν σας φαίνεται χρήσιμη, σκεφτείτε να υποστηρίξετε τη συνέχιση της ανάπτυξής της [γίνοντας χορηγός μου στο GitHub]({github_sponsors_url}) ή [κερνώντας με έναν καφέ ☕️]({buymeacoffee_url}).\n\nΗ υποστήριξή σας εκτιμάται πολύ και με βοηθά να παραμένω με κίνητρο να συνεχίσω την ανάπτυξη και τη συντήρηση αυτής της ενσωμάτωσης!",
+                "title": "Σύνδεση σε συσκευή NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Υπερθέρμανση ενισχυτή"
+            },
+            "main_audio_lock": {
+                "name": "Κλείδωμα ήχου"
+            },
+            "main_error_amp": {
+                "name": "Σφάλμα ενισχυτή"
+            },
+            "main_error_misc_left": {
+                "name": "Σφάλμα αριστερού καναλιού"
+            },
+            "main_error_misc_right": {
+                "name": "Σφάλμα δεξιού καναλιού"
+            },
+            "main_error_overload_left": {
+                "name": "Υπερφόρτωση αριστερού καναλιού"
+            },
+            "main_error_overload_right": {
+                "name": "Υπερφόρτωση δεξιού καναλιού"
+            },
+            "main_error_temp_left": {
+                "name": "Θερμοκρασία αριστερού καναλιού"
+            },
+            "main_error_temp_right": {
+                "name": "Θερμοκρασία δεξιού καναλιού"
+            },
+            "main_error_voltage": {
+                "name": "Σφάλμα τάσης"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Αποτυχία ανίχνευσης τάσης δικτύου"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Προστασία αριστερού ενισχυτή"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Προστασία δεξιού ενισχυτή"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Βλάβη τροφοδοτικού"
+            },
+            "main_headphone": {
+                "name": "Ακουστικά"
+            },
+            "main_video_hdr": {
+                "name": "HDR βίντεο"
+            },
+            "main_video_lock": {
+                "name": "Κλείδωμα βίντεο"
+            },
+            "ui_upgrade_available": {
+                "name": "Διαθέσιμη ενημέρωση υλικολογισμικού"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Μετατόπιση Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Μπάσα"
+            },
+            "main_brightness": {
+                "name": "Φωτεινότητα οθόνης"
+            },
+            "main_center_dialog": {
+                "name": "Κεντρικός διάλογος"
+            },
+            "main_crossover": {
+                "name": "Συχνότητα διαχωρισμού subwoofer"
+            },
+            "main_dirac": {
+                "name": "Φίλτρο Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Απόσταση πίσω αριστερό"
+            },
+            "main_distance_back_right": {
+                "name": "Απόσταση πίσω δεξί"
+            },
+            "main_distance_center": {
+                "name": "Απόσταση κεντρικό"
+            },
+            "main_distance_left": {
+                "name": "Απόσταση αριστερό"
+            },
+            "main_distance_right": {
+                "name": "Απόσταση δεξί"
+            },
+            "main_distance_sub": {
+                "name": "Απόσταση subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Απόσταση surround αριστερό"
+            },
+            "main_distance_surround_right": {
+                "name": "Απόσταση surround δεξί"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Έλεγχος δυναμικού εύρους Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Έλεγχος δυναμικού εύρους DTS"
+            },
+            "main_ir_channel": {
+                "name": "Κανάλι IR"
+            },
+            "main_level_back_left": {
+                "name": "Στάθμη ηχείου πίσω αριστερό"
+            },
+            "main_level_back_right": {
+                "name": "Στάθμη ηχείου πίσω δεξί"
+            },
+            "main_level_center": {
+                "name": "Στάθμη ηχείου κεντρικό"
+            },
+            "main_level_left": {
+                "name": "Στάθμη ηχείου αριστερό"
+            },
+            "main_level_right": {
+                "name": "Στάθμη ηχείου δεξί"
+            },
+            "main_level_sub": {
+                "name": "Στάθμη subwoofer"
+            },
+            "main_level_surround_left": {
+                "name": "Στάθμη ηχείου surround αριστερό"
+            },
+            "main_level_surround_right": {
+                "name": "Στάθμη ηχείου surround δεξί"
+            },
+            "main_lip_sync_delay": {
+                "name": "Καθυστέρηση συγχρονισμού χειλιών"
+            },
+            "main_sleep": {
+                "name": "Χρονοδιακόπτης αναστολής λειτουργίας"
+            },
+            "main_speaker_back_config1": {
+                "name": "Αριθμός πίσω ηχείων"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Διαχωρισμός πίσω ηχείων"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Διαχωρισμός κεντρικού ηχείου"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Διαχωρισμός εμπρός ηχείων"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Διαχωρισμός ηχείων surround"
+            },
+            "main_subwoofer": {
+                "name": "Αριθμός subwoofer"
+            },
+            "main_treble": {
+                "name": "Πρίμα"
+            },
+            "main_trigger1_delay": {
+                "name": "Καθυστέρηση σκανδάλης 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Καθυστέρηση σκανδάλης 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Καθυστέρηση σκανδάλης 3"
+            },
+            "main_trim_center": {
+                "name": "Στάθμη ρύθμισης κεντρικού"
+            },
+            "main_trim_sub": {
+                "name": "Στάθμη ρύθμισης subwoofer"
+            },
+            "main_trim_surround": {
+                "name": "Στάθμη ρύθμισης surround"
+            },
+            "main_vfd_temp_line": {
+                "name": "Γραμμή θερμοκρασίας VFD"
+            },
+            "main_video_brightness": {
+                "name": "Φωτεινότητα βίντεο"
+            },
+            "main_video_contrast": {
+                "name": "Αντίθεση βίντεο"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Επίπεδο ενίσχυσης ακμών βίντεο"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Κατώφλι ενίσχυσης ακμών βίντεο"
+            },
+            "main_video_noise_reduction": {
+                "name": "Μείωση θορύβου βίντεο"
+            },
+            "source_analog_gain": {
+                "name": "Αναλογική ενίσχυση πηγής {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Σταθερή ένταση πηγής {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Συχνότητα AM δέκτη"
+            },
+            "tuner_fm_frequency": {
+                "name": "Συχνότητα FM δέκτη"
+            },
+            "tuner_preset": {
+                "name": "Προεπιλογή δέκτη"
+            },
+            "tuner_xm_channel": {
+                "name": "Κανάλι XM δέκτη"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Είσοδος σκανδάλης",
+                "state": {
+                    "all": "Ολα",
+                    "main": "Κύρια",
+                    "zone2": "Ζώνη 2",
+                    "zone3": "Ζώνη 3",
+                    "zone4": "Ζώνη 4"
+                }
+            },
+            "main_balance": {
+                "name": "Υπόλοιπο",
+                "state": {
+                    "0": "Κέντρο",
+                    "1_0l": "Αριστερά −1 dB",
+                    "1_0r": "Δεξιά −1 dB",
+                    "1l": "Αριστερά −1 dB",
+                    "1r": "Δεξιά −1 dB",
+                    "2_0l": "Αριστερά −2 dB",
+                    "2_0r": "Δεξιά −2 dB",
+                    "2l": "Αριστερά −2 dB",
+                    "2r": "Δεξιά −2 dB",
+                    "3_0l": "Αριστερά −3 dB",
+                    "3_0r": "Δεξιά −3 dB",
+                    "3l": "Αριστερά −3 dB",
+                    "3r": "Δεξιά −3 dB",
+                    "4_0l": "Αριστερά −4 dB",
+                    "4_0r": "Δεξιά −4 dB",
+                    "4l": "Αριστερά −4 dB",
+                    "4r": "Δεξιά −4 dB",
+                    "5_0l": "Αριστερά −5 dB",
+                    "5_0r": "Δεξιά −5 dB",
+                    "5l": "Αριστερά −5 dB",
+                    "5r": "Δεξιά −5 dB",
+                    "6_0l": "Αριστερά −6 dB",
+                    "6_0r": "Δεξιά −6 dB",
+                    "6l": "Αριστερά −6 dB",
+                    "6r": "Δεξιά −6 dB",
+                    "7_0l": "Αριστερά −7 dB",
+                    "7_0r": "Δεξιά −7 dB",
+                    "7l": "Αριστερά −7 dB",
+                    "7r": "Δεξιά −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Εμφάνιση",
+                "state": {
+                    "on": "Πάντα ενεργό",
+                    "temp": "Προσωρινά"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Λειτουργία ακρόασης αναλογικού σήματος",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Λειτουργία ακρόασης Dolby stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Λειτουργία ακρόασης Dolby surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Λειτουργία ακρόασης DTS stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Λειτουργία ακρόασης DTS surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Λειτουργία ακρόασης PCM stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Λειτουργία ακρόασης PCM surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Μέγεθος πίσω ηχείων",
+                "state": {
+                    "large": "Μεγάλο",
+                    "off": "Ανενεργό",
+                    "small": "Μικρό"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Μέγεθος κεντρικού ηχείου",
+                "state": {
+                    "large": "Μεγάλο",
+                    "off": "Ανενεργό",
+                    "small": "Μικρό"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Μέγεθος εμπρός ηχείων",
+                "state": {
+                    "large": "Μεγάλο",
+                    "off": "Ανενεργό",
+                    "small": "Μικρό"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Μέγεθος ηχείων surround",
+                "state": {
+                    "large": "Μεγάλο",
+                    "off": "Ανενεργό",
+                    "small": "Μικρό"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Σκανδάλη 1",
+                "state": {
+                    "main": "Κύρια",
+                    "source": "Πηγή",
+                    "zone2": "Ζώνη 2",
+                    "zone234": "Ζώνες 2, 3 και 4",
+                    "zone3": "Ζώνη 3",
+                    "zone4": "Ζώνη 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Σκανδάλη 2",
+                "state": {
+                    "main": "Κύρια",
+                    "source": "Πηγή",
+                    "zone2": "Ζώνη 2",
+                    "zone234": "Ζώνες 2, 3 και 4",
+                    "zone3": "Ζώνη 3",
+                    "zone4": "Ζώνη 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Σκανδάλη 3",
+                "state": {
+                    "main": "Κύρια",
+                    "source": "Πηγή",
+                    "zone2": "Ζώνη 2",
+                    "zone234": "Ζώνες 2, 3 και 4",
+                    "zone3": "Ζώνη 3",
+                    "zone4": "Ζώνη 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Κύρια οθόνη VFD",
+                "state": {
+                    "on": "Ενεργό",
+                    "temp": "Προσωρινά"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Γραμμή VFD 1",
+                "state": {
+                    "audiocodec": "Κωδικοποιητής ήχου",
+                    "audiosourceformat": "Μορφή πηγής ήχου",
+                    "listeningmode": "Λειτουργία ακρόασης",
+                    "mainsource": "Κύρια πηγή",
+                    "off": "Ανενεργό",
+                    "volume": "Ενταση",
+                    "zone2source": "Πηγή ζώνης 2",
+                    "zone3source": "Πηγή ζώνης 3",
+                    "zone4source": "Πηγή ζώνης 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Γραμμή VFD 2",
+                "state": {
+                    "audiocodec": "Κωδικοποιητής ήχου",
+                    "audiosourceformat": "Μορφή πηγής ήχου",
+                    "listeningmode": "Λειτουργία ακρόασης",
+                    "mainsource": "Κύρια πηγή",
+                    "off": "Ανενεργό",
+                    "volume": "Ενταση",
+                    "zone2source": "Πηγή ζώνης 2",
+                    "zone3source": "Πηγή ζώνης 3",
+                    "zone4source": "Πηγή ζώνης 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Λειτουργία αναλογίας διαστάσεων βίντεο",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Επέκταση",
+                    "zoom": "Μεγέθυνση"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Αναλογία διαστάσεων βίντεο",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Λειτουργία βίντεο",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Ρυθμός καρέ βίντεο",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Ανάλυση βίντεο",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Λειτουργία εμφάνισης έντασης",
+                "state": {
+                    "decibel": "Ντεσιμπέλ",
+                    "percent": "Ποσοστό"
+                }
+            },
+            "source_volume_control": {
+                "name": "Έλεγχος έντασης πηγής {source}",
+                "state": {
+                    "fixed": "Σταθερή",
+                    "variable": "Μεταβλητή"
+                }
+            },
+            "tuner_band": {
+                "name": "Ζώνη δέκτη",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Έκδοση DSP"
+            },
+            "fpga_version": {
+                "name": "Έκδοση FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Κανάλια ήχου"
+            },
+            "main_audio_codec": {
+                "name": "Κωδικοποιητής ήχου"
+            },
+            "main_audio_rate": {
+                "name": "Ρυθμός δειγματοληψίας ήχου"
+            },
+            "main_bt_codec": {
+                "name": "Κωδικοποιητής Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Συσκευή Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Συσκευή λήψης Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Κατάσταση Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Έκδοση Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Λειτουργία Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Θερμοκρασία αριστερού ενισχυτή"
+            },
+            "main_temp_amp_right": {
+                "name": "Θερμοκρασία δεξιού ενισχυτή"
+            },
+            "main_video_bits": {
+                "name": "Βάθος χρώματος βίντεο"
+            },
+            "main_video_color": {
+                "name": "Μορφή χρώματος βίντεο"
+            },
+            "main_video_resolution": {
+                "name": "Ανάλυση βίντεο"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Υπηρεσία DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Όνομα FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Κείμενο FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Όνομα καναλιού XM"
+            },
+            "tuner_xm_name": {
+                "name": "Όνομα XM"
+            },
+            "tuner_xm_title": {
+                "name": "Τίτλος XM"
+            },
+            "uart_version": {
+                "name": "Έκδοση UART"
+            },
+            "ui_ip": {
+                "name": "Διεύθυνση IP"
+            },
+            "ui_lcd_version": {
+                "name": "Έκδοση LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "Διεύθυνση MAC Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "Διεύθυνση MAC Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Έκδοση διεπαφής"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Αυτόματη ανίχνευση"
+            },
+            "main_auto_standby": {
+                "name": "Αυτόματη αναμονή"
+            },
+            "main_cec_audio": {
+                "name": "Ήχος συστήματος HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Έλεγχος τροφοδοσίας HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Εναλλαγή εισόδου HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Ελεγχόμενη αναμονή"
+            },
+            "main_dimmer": {
+                "name": "Ροοστάτης εμπρός VFD"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Ενισχυμένα μπάσα"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo πίσω"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo κεντρικό"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo εμπρός"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo surround"
+            },
+            "main_lcd_display": {
+                "name": "Οθόνη LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Εμφάνιση θερμοκρασίας OSD"
+            },
+            "main_speaker": {
+                "name": "Έξοδος ηχείων"
+            },
+            "main_speaker_a": {
+                "name": "Ηχεία A"
+            },
+            "main_speaker_b": {
+                "name": "Ηχεία B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Κασέτα 1"
+            },
+            "main_tone_defeat": {
+                "name": "Παράκαμψη ρύθμισης τόνου"
+            },
+            "source_analog_bypass": {
+                "name": "Αναλογική παράκαμψη πηγής {source}"
+            },
+            "source_auto_sense": {
+                "name": "Αυτόματη ανίχνευση πηγής {source}"
+            },
+            "source_enabled": {
+                "name": "Πηγή {source} ενεργοποιημένη"
+            },
+            "tuner_fm_mute": {
+                "name": "Σίγαση FM δέκτη"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Όνομα Bluetooth"
+            },
+            "source10_name": {
+                "name": "Όνομα πηγής 10"
+            },
+            "source1_name": {
+                "name": "Όνομα πηγής 1"
+            },
+            "source2_name": {
+                "name": "Όνομα πηγής 2"
+            },
+            "source3_name": {
+                "name": "Όνομα πηγής 3"
+            },
+            "source4_name": {
+                "name": "Όνομα πηγής 4"
+            },
+            "source5_name": {
+                "name": "Όνομα πηγής 5"
+            },
+            "source6_name": {
+                "name": "Όνομα πηγής 6"
+            },
+            "source7_name": {
+                "name": "Όνομα πηγής 7"
+            },
+            "source8_name": {
+                "name": "Όνομα πηγής 8"
+            },
+            "source9_name": {
+                "name": "Όνομα πηγής 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Το δυαδικό πρωτόκολλο που χρησιμοποιούν ορισμένες συσκευές NAD, όπως η σειρά D, στη θύρα TCP 50001 δεν υποστηρίζεται προς το παρόν."
+        },
+        "cannot_connect": {
+            "message": "Δεν είναι δυνατή η σύνδεση στη συσκευή NAD στο {url}."
+        },
+        "command_failed": {
+            "message": "Αποτυχία αποστολής της εντολής: {error}"
+        },
+        "communication_error": {
+            "message": "Σφάλμα επικοινωνίας με το NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Η συσκευή {device_id} δεν βρέθηκε."
+        },
+        "downgrade_not_supported": {
+            "message": "Αυτή η διαμόρφωση δημιουργήθηκε από νεότερη έκδοση της ενσωμάτωσης NAD και δεν μπορεί να χρησιμοποιηθεί από αυτήν την έκδοση."
+        },
+        "invalid_command": {
+            "message": "Μη έγκυρη εντολή: {error}"
+        },
+        "ir_not_supported": {
+            "message": "Το {name} δεν υποστηρίζει την αποστολή κωδικών IR με το {setting}."
+        },
+        "not_same_device": {
+            "message": "Η συσκευή στην οποία συνδεθήκατε δεν είναι η ίδια συσκευή NAD που είχε ρυθμιστεί προηγουμένως."
+        },
+        "timeout_error": {
+            "message": "Λήξη χρόνου επικοινωνίας με το NAD {name}."
+        },
+        "unknown_error": {
+            "message": "Άγνωστο σφάλμα: {error}"
+        },
+        "unknown_source": {
+            "message": "Άγνωστη πηγή {source}."
+        },
+        "unreachable": {
+            "message": "Το NAD {name} δεν είναι προσβάσιμο."
+        },
+        "volume_range_unknown": {
+            "message": "Το εύρος έντασης της συσκευής είναι άγνωστο, η ένταση δεν μπορεί να ρυθμιστεί."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Η συσκευή NAD {title} ρυθμίστηκε με παλαιότερη έκδοση αυτής της προσαρμοσμένης ενσωμάτωσης χρησιμοποιώντας το δυαδικό πρωτόκολλο TCP (π.χ. το D 7050). Αυτό το πρωτόκολλο δεν υποστηρίζεται από αυτήν την προσαρμοσμένη ενσωμάτωση, επομένως η συσκευή δεν είναι διαθέσιμη.\n\nΑφαιρέστε αυτή τη συσκευή από την ενσωμάτωση NAD. Για να χρησιμοποιήσετε τη συσκευή με την ενσωματωμένη ενσωμάτωση NAD, απεγκαταστήστε αυτήν την προσαρμοσμένη ενσωμάτωση και ρυθμίστε τη συσκευή σε YAML.",
+            "title": "Το {title} χρησιμοποιεί μη υποστηριζόμενο πρωτόκολλο"
+        },
+        "deprecated_yaml": {
+            "description": "Η ρύθμιση του NAD μέσω YAML δεν υποστηρίζεται από αυτήν την προσαρμοσμένη ενσωμάτωση.\n\nΗ υπάρχουσα διαμόρφωση YAML εισήχθη αυτόματα στη διεπαφή χρήστη.\n\nΑφαιρέστε τη διαμόρφωση `nad` από το αρχείο configuration.yaml και επανεκκινήστε το Home Assistant για να διορθώσετε αυτό το ζήτημα.",
+            "title": "Η διαμόρφωση YAML του NAD δεν υποστηρίζεται"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Η ρύθμιση του NAD μέσω YAML δεν υποστηρίζεται από αυτήν την προσαρμοσμένη ενσωμάτωση. Κατά την εισαγωγή της διαμόρφωσης YAML, η συσκευή στο {url} δεν ήταν προσβάσιμη.\n\nΒεβαιωθείτε ότι η συσκευή είναι προσβάσιμη και επανεκκινήστε το Home Assistant για να προσπαθήσετε ξανά ή αφαιρέστε τη διαμόρφωση `nad` από το configuration.yaml και ρυθμίστε την ενσωμάτωση μέσω της διεπαφής χρήστη.",
+            "title": "Η διαμόρφωση YAML του NAD δεν υποστηρίζεται"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Η διαμόρφωση YAML του NAD χρησιμοποιεί `type: TCP`, το οποίο δεν υποστηρίζεται από αυτήν την προσαρμοσμένη ενσωμάτωση. Αυτή η προσαρμοσμένη ενσωμάτωση αντικαθιστά την ενσωματωμένη ενσωμάτωση NAD, επομένως αυτή η συσκευή δεν είναι πλέον διαθέσιμη.\n\nΑπεγκαταστήστε την προσαρμοσμένη ενσωμάτωση NAD και επανεκκινήστε το Home Assistant για να χρησιμοποιήσετε ξανά την ενσωματωμένη ενσωμάτωση.",
+            "title": "Το πρωτόκολλο TCP του NAD δεν υποστηρίζεται"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Κανάλι 0 (κωδικός πελάτη 0x877C)",
+                "1": "Κανάλι 1 (κωδικός πελάτη 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Στέλνει μια εντολή στη συσκευή NAD και επιστρέφει την απάντησή της.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Η συσκευή NAD στην οποία θα σταλεί η εντολή.",
+                    "name": "Συσκευή"
+                },
+                "operator": {
+                    "description": "? για ερώτημα, = για ορισμό, + για αύξηση, - για μείωση.",
+                    "name": "Χειριστής"
+                },
+                "setting": {
+                    "description": "Η ρύθμιση, όπως Main.Volume.",
+                    "name": "Ρύθμιση"
+                },
+                "value": {
+                    "description": "Η τιμή, χρησιμοποιείται μόνο με τον τελεστή =.",
+                    "name": "Τιμή"
+                }
+            },
+            "name": "Αποστολή εντολής"
+        },
+        "send_ir": {
+            "description": "Στέλνει έναν κωδικό IR στη συσκευή NAD ή στη ζώνη μέσω της σειριακής ή της δικτυακής σύνδεσης.",
+            "fields": {
+                "channel": {
+                    "description": "Το κανάλι IR στο οποίο θα σταλεί ο κωδικός. Αφήστε κενό για αποστολή του κωδικού χωρίς επιλογή καναλιού.",
+                    "name": "Κανάλι"
+                },
+                "code": {
+                    "description": "Ο κωδικός IR προς αποστολή, σε δεκαδική μορφή.",
+                    "name": "Κωδικός"
+                },
+                "device_id": {
+                    "description": "Η συσκευή NAD ή η ζώνη στην οποία θα σταλεί ο κωδικός IR.",
+                    "name": "Συσκευή"
+                }
+            },
+            "name": "Αποστολή κωδικού IR"
+        }
+    }
+}

@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Dispozitivul a fost configurat deja",
+            "cannot_connect": "A eșuat conectarea"
+        },
+        "error": {
+            "cannot_connect": "A eșuat conectarea",
+            "not_same_device": "Dispozitivul la care v-ați conectat nu este același dispozitiv NAD care a fost configurat anterior.",
+            "unknown": "Eroare neașteptată"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Doriți să configurați {name}?\n\nAm investit mult timp și efort în dezvoltarea și întreținerea acestei integrări. Dacă o găsești utilă, te rog să iei în considerare susținerea dezvoltării ei în continuare [sponsorizându-mă pe GitHub]({github_sponsors_url}) sau [cumpărându-mi o cafea ☕️]({buymeacoffee_url}).\n\nSprijinul tău este foarte apreciat și mă ajută să rămân motivat să continui dezvoltarea și întreținerea acestei integrări!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Port serial"
+                },
+                "data_description": {
+                    "serial_port": "Portul serial la care este conectat dispozitivul NAD sau o adresă URL pentru conexiunea telnet sau o punte serial-rețea (de ex. socket://192.0.2.1:23)."
+                },
+                "description": "Am investit mult timp și efort în dezvoltarea și întreținerea acestei integrări. Dacă o găsești utilă, te rog să iei în considerare susținerea dezvoltării ei în continuare [sponsorizându-mă pe GitHub]({github_sponsors_url}) sau [cumpărându-mi o cafea ☕️]({buymeacoffee_url}).\n\nSprijinul tău este foarte apreciat și mă ajută să rămân motivat să continui dezvoltarea și întreținerea acestei integrări!",
+                "title": "Reconfigurați {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Port serial"
+                },
+                "data_description": {
+                    "serial_port": "Portul serial la care este conectat dispozitivul NAD sau o adresă URL pentru conexiunea telnet sau o punte serial-rețea (de ex. socket://192.0.2.1:23)."
+                },
+                "description": "Am investit mult timp și efort în dezvoltarea și întreținerea acestei integrări. Dacă o găsești utilă, te rog să iei în considerare susținerea dezvoltării ei în continuare [sponsorizându-mă pe GitHub]({github_sponsors_url}) sau [cumpărându-mi o cafea ☕️]({buymeacoffee_url}).\n\nSprijinul tău este foarte apreciat și mă ajută să rămân motivat să continui dezvoltarea și întreținerea acestei integrări!",
+                "title": "Conectați-vă la dispozitivul NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Amplificator supraîncălzit"
+            },
+            "main_audio_lock": {
+                "name": "Blocare audio"
+            },
+            "main_error_amp": {
+                "name": "Eroare amplificator"
+            },
+            "main_error_misc_left": {
+                "name": "Eroare canal stânga"
+            },
+            "main_error_misc_right": {
+                "name": "Eroare canal dreapta"
+            },
+            "main_error_overload_left": {
+                "name": "Suprasarcină canal stânga"
+            },
+            "main_error_overload_right": {
+                "name": "Suprasarcină canal dreapta"
+            },
+            "main_error_temp_left": {
+                "name": "Temperatură canal stânga"
+            },
+            "main_error_temp_right": {
+                "name": "Temperatură canal dreapta"
+            },
+            "main_error_voltage": {
+                "name": "Eroare de tensiune"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Eroare la detectarea tensiunii de rețea"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Protecție amplificator stânga"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Protecție amplificator dreapta"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Defecțiune a sursei de alimentare"
+            },
+            "main_headphone": {
+                "name": "Căști"
+            },
+            "main_video_hdr": {
+                "name": "HDR video"
+            },
+            "main_video_lock": {
+                "name": "Blocare video"
+            },
+            "ui_upgrade_available": {
+                "name": "Actualizare de firmware disponibilă"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Decalaj Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Joase"
+            },
+            "main_brightness": {
+                "name": "Luminozitate afișaj"
+            },
+            "main_center_dialog": {
+                "name": "Dialog central"
+            },
+            "main_crossover": {
+                "name": "Frecvență de separare subwoofer"
+            },
+            "main_dirac": {
+                "name": "Filtru Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Distanță spate stânga"
+            },
+            "main_distance_back_right": {
+                "name": "Distanță spate dreapta"
+            },
+            "main_distance_center": {
+                "name": "Distanță centru"
+            },
+            "main_distance_left": {
+                "name": "Distanță stânga"
+            },
+            "main_distance_right": {
+                "name": "Distanță dreapta"
+            },
+            "main_distance_sub": {
+                "name": "Distanță subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Distanță surround stânga"
+            },
+            "main_distance_surround_right": {
+                "name": "Distanță surround dreapta"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Control gamă dinamică Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Control gamă dinamică DTS"
+            },
+            "main_ir_channel": {
+                "name": "Canal IR"
+            },
+            "main_level_back_left": {
+                "name": "Nivel boxă spate stânga"
+            },
+            "main_level_back_right": {
+                "name": "Nivel boxă spate dreapta"
+            },
+            "main_level_center": {
+                "name": "Nivel boxă centrală"
+            },
+            "main_level_left": {
+                "name": "Nivel boxă stânga"
+            },
+            "main_level_right": {
+                "name": "Nivel boxă dreapta"
+            },
+            "main_level_sub": {
+                "name": "Nivel subwoofer"
+            },
+            "main_level_surround_left": {
+                "name": "Nivel boxă surround stânga"
+            },
+            "main_level_surround_right": {
+                "name": "Nivel boxă surround dreapta"
+            },
+            "main_lip_sync_delay": {
+                "name": "Întârziere sincronizare buze"
+            },
+            "main_sleep": {
+                "name": "Temporizator de oprire"
+            },
+            "main_speaker_back_config1": {
+                "name": "Număr de boxe spate"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Separare frecvență boxe spate"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Separare frecvență boxă centrală"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Separare frecvență boxe față"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Separare frecvență boxe surround"
+            },
+            "main_subwoofer": {
+                "name": "Număr de subwoofere"
+            },
+            "main_treble": {
+                "name": "Înalte"
+            },
+            "main_trigger1_delay": {
+                "name": "Întârziere declanșator 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Întârziere declanșator 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Întârziere declanșator 3"
+            },
+            "main_trim_center": {
+                "name": "Nivel de ajustare centru"
+            },
+            "main_trim_sub": {
+                "name": "Nivel de ajustare subwoofer"
+            },
+            "main_trim_surround": {
+                "name": "Nivel de ajustare surround"
+            },
+            "main_vfd_temp_line": {
+                "name": "Linie temperatură VFD"
+            },
+            "main_video_brightness": {
+                "name": "Luminozitate video"
+            },
+            "main_video_contrast": {
+                "name": "Contrast video"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Nivel de accentuare a contururilor video"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Prag de accentuare a contururilor video"
+            },
+            "main_video_noise_reduction": {
+                "name": "Reducere zgomot video"
+            },
+            "source_analog_gain": {
+                "name": "Câștig analogic sursă {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Volum fix sursă {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Frecvență AM tuner"
+            },
+            "tuner_fm_frequency": {
+                "name": "Frecvență FM tuner"
+            },
+            "tuner_preset": {
+                "name": "Presetare tuner"
+            },
+            "tuner_xm_channel": {
+                "name": "Canal XM tuner"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Intrare declanșator",
+                "state": {
+                    "all": "Toate",
+                    "main": "Principală",
+                    "zone2": "Zona 2",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_balance": {
+                "name": "Echilibru",
+                "state": {
+                    "0": "Centru",
+                    "1_0l": "Stânga −1 dB",
+                    "1_0r": "Dreapta −1 dB",
+                    "1l": "Stânga −1 dB",
+                    "1r": "Dreapta −1 dB",
+                    "2_0l": "Stânga −2 dB",
+                    "2_0r": "Dreapta −2 dB",
+                    "2l": "Stânga −2 dB",
+                    "2r": "Dreapta −2 dB",
+                    "3_0l": "Stânga −3 dB",
+                    "3_0r": "Dreapta −3 dB",
+                    "3l": "Stânga −3 dB",
+                    "3r": "Dreapta −3 dB",
+                    "4_0l": "Stânga −4 dB",
+                    "4_0r": "Dreapta −4 dB",
+                    "4l": "Stânga −4 dB",
+                    "4r": "Dreapta −4 dB",
+                    "5_0l": "Stânga −5 dB",
+                    "5_0r": "Dreapta −5 dB",
+                    "5l": "Stânga −5 dB",
+                    "5r": "Dreapta −5 dB",
+                    "6_0l": "Stânga −6 dB",
+                    "6_0r": "Dreapta −6 dB",
+                    "6l": "Stânga −6 dB",
+                    "6r": "Dreapta −6 dB",
+                    "7_0l": "Stânga −7 dB",
+                    "7_0r": "Dreapta −7 dB",
+                    "7l": "Stânga −7 dB",
+                    "7r": "Dreapta −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Afișaj",
+                "state": {
+                    "on": "Mereu pornit",
+                    "temp": "Temporar"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Mod de ascultare semnal analogic",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Mod de ascultare Dolby stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Mod de ascultare Dolby surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Mod de ascultare DTS stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Mod de ascultare DTS surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Mod de ascultare PCM stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Mod de ascultare PCM surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Dimensiune boxe spate",
+                "state": {
+                    "large": "Mare",
+                    "off": "Oprit",
+                    "small": "Mic"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Dimensiune boxă centrală",
+                "state": {
+                    "large": "Mare",
+                    "off": "Oprit",
+                    "small": "Mic"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Dimensiune boxe față",
+                "state": {
+                    "large": "Mare",
+                    "off": "Oprit",
+                    "small": "Mic"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Dimensiune boxe surround",
+                "state": {
+                    "large": "Mare",
+                    "off": "Oprit",
+                    "small": "Mic"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Declanșator 1",
+                "state": {
+                    "main": "Principală",
+                    "source": "Sursă",
+                    "zone2": "Zona 2",
+                    "zone234": "Zonele 2, 3 și 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Declanșator 2",
+                "state": {
+                    "main": "Principală",
+                    "source": "Sursă",
+                    "zone2": "Zona 2",
+                    "zone234": "Zonele 2, 3 și 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Declanșator 3",
+                "state": {
+                    "main": "Principală",
+                    "source": "Sursă",
+                    "zone2": "Zona 2",
+                    "zone234": "Zonele 2, 3 și 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Afișaj VFD principal",
+                "state": {
+                    "on": "Pornit",
+                    "temp": "Temporar"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Linia VFD 1",
+                "state": {
+                    "audiocodec": "Codec audio",
+                    "audiosourceformat": "Format sursă audio",
+                    "listeningmode": "Mod de ascultare",
+                    "mainsource": "Sursă principală",
+                    "off": "Oprit",
+                    "volume": "Volum",
+                    "zone2source": "Sursă zona 2",
+                    "zone3source": "Sursă zona 3",
+                    "zone4source": "Sursă zona 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Linia VFD 2",
+                "state": {
+                    "audiocodec": "Codec audio",
+                    "audiosourceformat": "Format sursă audio",
+                    "listeningmode": "Mod de ascultare",
+                    "mainsource": "Sursă principală",
+                    "off": "Oprit",
+                    "volume": "Volum",
+                    "zone2source": "Sursă zona 2",
+                    "zone3source": "Sursă zona 3",
+                    "zone4source": "Sursă zona 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Mod raport de aspect video",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Întindere",
+                    "zoom": "Zoom"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Raport de aspect video",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Mod video",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Rată de cadre video",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Rezoluție video",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Mod de afișare a volumului",
+                "state": {
+                    "decibel": "Decibel",
+                    "percent": "Procent"
+                }
+            },
+            "source_volume_control": {
+                "name": "Control volum sursă {source}",
+                "state": {
+                    "fixed": "Fix",
+                    "variable": "Variabil"
+                }
+            },
+            "tuner_band": {
+                "name": "Bandă tuner",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Versiune DSP"
+            },
+            "fpga_version": {
+                "name": "Versiune FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Canale audio"
+            },
+            "main_audio_codec": {
+                "name": "Codec audio"
+            },
+            "main_audio_rate": {
+                "name": "Rată de eșantionare audio"
+            },
+            "main_bt_codec": {
+                "name": "Codec Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Dispozitiv Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Dispozitiv receptor Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Stare Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Versiune Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Mod de funcționare Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Temperatură amplificator stânga"
+            },
+            "main_temp_amp_right": {
+                "name": "Temperatură amplificator dreapta"
+            },
+            "main_video_bits": {
+                "name": "Adâncimea culorii video"
+            },
+            "main_video_color": {
+                "name": "Format de culoare video"
+            },
+            "main_video_resolution": {
+                "name": "Rezoluție video"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Serviciu DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Nume FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Text FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Nume canal XM"
+            },
+            "tuner_xm_name": {
+                "name": "Nume XM"
+            },
+            "tuner_xm_title": {
+                "name": "Titlu XM"
+            },
+            "uart_version": {
+                "name": "Versiune UART"
+            },
+            "ui_ip": {
+                "name": "Adresă IP"
+            },
+            "ui_lcd_version": {
+                "name": "Versiune LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "Adresă MAC Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "Adresă MAC Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Versiune interfață"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Detectare automată"
+            },
+            "main_auto_standby": {
+                "name": "Standby automat"
+            },
+            "main_cec_audio": {
+                "name": "Audio sistem HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Control alimentare HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Comutare intrări HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Standby controlat"
+            },
+            "main_dimmer": {
+                "name": "Dimmer VFD frontal"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Bas îmbunătățit"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo spate"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo centru"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo față"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo surround"
+            },
+            "main_lcd_display": {
+                "name": "Afișaj LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Afișare temperatură OSD"
+            },
+            "main_speaker": {
+                "name": "Ieșire boxe"
+            },
+            "main_speaker_a": {
+                "name": "Boxe A"
+            },
+            "main_speaker_b": {
+                "name": "Boxe B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Casetă 1"
+            },
+            "main_tone_defeat": {
+                "name": "Ocolire control ton"
+            },
+            "source_analog_bypass": {
+                "name": "Ocolire analogică sursă {source}"
+            },
+            "source_auto_sense": {
+                "name": "Detectare automată sursă {source}"
+            },
+            "source_enabled": {
+                "name": "Sursa {source} activată"
+            },
+            "tuner_fm_mute": {
+                "name": "Dezactivare sunet FM tuner"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Nume Bluetooth"
+            },
+            "source10_name": {
+                "name": "Nume sursă 10"
+            },
+            "source1_name": {
+                "name": "Nume sursă 1"
+            },
+            "source2_name": {
+                "name": "Nume sursă 2"
+            },
+            "source3_name": {
+                "name": "Nume sursă 3"
+            },
+            "source4_name": {
+                "name": "Nume sursă 4"
+            },
+            "source5_name": {
+                "name": "Nume sursă 5"
+            },
+            "source6_name": {
+                "name": "Nume sursă 6"
+            },
+            "source7_name": {
+                "name": "Nume sursă 7"
+            },
+            "source8_name": {
+                "name": "Nume sursă 8"
+            },
+            "source9_name": {
+                "name": "Nume sursă 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Protocolul binar pe care unele dispozitive NAD, precum seria D, îl folosesc pe portul TCP 50001 nu este acceptat în prezent."
+        },
+        "cannot_connect": {
+            "message": "Nu se poate conecta la dispozitivul NAD la {url}."
+        },
+        "command_failed": {
+            "message": "Trimiterea comenzii a eșuat: {error}"
+        },
+        "communication_error": {
+            "message": "Eroare de comunicare cu NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Dispozitivul {device_id} nu a fost găsit."
+        },
+        "downgrade_not_supported": {
+            "message": "Această configurație a fost creată de o versiune mai nouă a integrării NAD și nu poate fi utilizată de această versiune."
+        },
+        "invalid_command": {
+            "message": "Comandă nevalidă: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} nu acceptă trimiterea codurilor IR cu {setting}."
+        },
+        "not_same_device": {
+            "message": "Dispozitivul la care v-ați conectat nu este același dispozitiv NAD care a fost configurat anterior."
+        },
+        "timeout_error": {
+            "message": "Comunicarea cu NAD {name} a expirat."
+        },
+        "unknown_error": {
+            "message": "Eroare necunoscută: {error}"
+        },
+        "unknown_source": {
+            "message": "Sursă necunoscută {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} nu poate fi accesat."
+        },
+        "volume_range_unknown": {
+            "message": "Intervalul de volum al dispozitivului este necunoscut, volumul nu poate fi setat."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Dispozitivul NAD {title} a fost configurat cu o versiune anterioară a acestei integrări personalizate folosind protocolul TCP binar (de ex. D 7050). Acest protocol nu este acceptat de această integrare personalizată, așa că dispozitivul nu este disponibil.\n\nEliminați acest dispozitiv din integrarea NAD. Pentru a folosi dispozitivul cu integrarea NAD încorporată, dezinstalați această integrare personalizată și configurați dispozitivul în YAML.",
+            "title": "{title} folosește un protocol neacceptat"
+        },
+        "deprecated_yaml": {
+            "description": "Configurarea NAD prin YAML nu este acceptată de această integrare personalizată.\n\nConfigurația YAML existentă a fost importată automat în interfață.\n\nEliminați configurația `nad` din fișierul configuration.yaml și reporniți Home Assistant pentru a rezolva această problemă.",
+            "title": "Configurația YAML NAD nu este acceptată"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Configurarea NAD prin YAML nu este acceptată de această integrare personalizată. La importul configurației YAML, dispozitivul de la {url} nu a putut fi accesat.\n\nAsigurați-vă că dispozitivul este accesibil și reporniți Home Assistant pentru a reîncerca, sau eliminați configurația `nad` din configuration.yaml și configurați integrarea prin interfață.",
+            "title": "Configurația YAML NAD nu este acceptată"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Configurația YAML NAD folosește `type: TCP`, care nu este acceptat de această integrare personalizată. Această integrare personalizată înlocuiește integrarea NAD încorporată, așa că acest dispozitiv nu mai este disponibil.\n\nDezinstalați integrarea personalizată NAD și reporniți Home Assistant pentru a folosi din nou integrarea încorporată.",
+            "title": "Protocolul TCP NAD nu este acceptat"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Canalul 0 (cod client 0x877C)",
+                "1": "Canalul 1 (cod client 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Trimite o comandă la dispozitivul NAD și returnează răspunsul acestuia.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Dispozitivul NAD căruia i se trimite comanda.",
+                    "name": "Dispozitiv"
+                },
+                "operator": {
+                    "description": "? pentru interogare, = pentru setare, + pentru creștere, - pentru scădere.",
+                    "name": "Operator"
+                },
+                "setting": {
+                    "description": "Setarea, de exemplu Main.Volume.",
+                    "name": "Setare"
+                },
+                "value": {
+                    "description": "Valoarea, folosită doar cu operatorul =.",
+                    "name": "Valoare"
+                }
+            },
+            "name": "Trimite comandă"
+        },
+        "send_ir": {
+            "description": "Trimite un cod IR la dispozitivul NAD sau la zonă prin conexiunea serială sau de rețea.",
+            "fields": {
+                "channel": {
+                    "description": "Canalul IR pe care se trimite codul. Lăsați gol pentru a trimite codul fără a selecta un canal.",
+                    "name": "Canal"
+                },
+                "code": {
+                    "description": "Codul IR de trimis, în zecimal.",
+                    "name": "Cod"
+                },
+                "device_id": {
+                    "description": "Dispozitivul NAD sau zona căreia i se trimite codul IR.",
+                    "name": "Dispozitiv"
+                }
+            },
+            "name": "Trimite cod IR"
+        }
+    }
+}

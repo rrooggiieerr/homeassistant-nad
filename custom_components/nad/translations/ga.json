@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Tá an gléas cumraithe cheana féin",
+            "cannot_connect": "Theip ar an nascadh"
+        },
+        "error": {
+            "cannot_connect": "Theip ar an nascadh",
+            "not_same_device": "Ní hé an gléas lenar cheangail tú an gléas NAD céanna a cumraíodh roimhe seo.",
+            "unknown": "Earráid gan choinne"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Ar mhaith leat {name} a shocrú?\n\nChaith mé go leor ama agus iarrachta ag forbairt agus ag cothabháil an chomhtháthaithe seo. Má tá sé úsáideach duit, smaoinigh le do thoil ar thacú lena fhorbairt leanúnach trí [urraíocht a dhéanamh orm ar GitHub]({github_sponsors_url}) nó trí [chupán caife a cheannach dom ☕️]({buymeacoffee_url}).\n\nIs mór agam do thacaíocht, agus cabhraíonn sí liom fanacht spreagtha chun leanúint ar aghaidh ag forbairt agus ag cothabháil an chomhtháthaithe seo!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Port sraitheach"
+                },
+                "data_description": {
+                    "serial_port": "An port sraitheach a bhfuil an gléas NAD ceangailte leis, nó URL don nasc telnet nó do dhroichead sraitheach-líonra (m.sh. socket://192.0.2.1:23)."
+                },
+                "description": "Chaith mé go leor ama agus iarrachta ag forbairt agus ag cothabháil an chomhtháthaithe seo. Má tá sé úsáideach duit, smaoinigh le do thoil ar thacú lena fhorbairt leanúnach trí [urraíocht a dhéanamh orm ar GitHub]({github_sponsors_url}) nó trí [chupán caife a cheannach dom ☕️]({buymeacoffee_url}).\n\nIs mór agam do thacaíocht, agus cabhraíonn sí liom fanacht spreagtha chun leanúint ar aghaidh ag forbairt agus ag cothabháil an chomhtháthaithe seo!",
+                "title": "Athchumraigh {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Port sraitheach"
+                },
+                "data_description": {
+                    "serial_port": "An port sraitheach a bhfuil an gléas NAD ceangailte leis, nó URL don nasc telnet nó do dhroichead sraitheach-líonra (m.sh. socket://192.0.2.1:23)."
+                },
+                "description": "Chaith mé go leor ama agus iarrachta ag forbairt agus ag cothabháil an chomhtháthaithe seo. Má tá sé úsáideach duit, smaoinigh le do thoil ar thacú lena fhorbairt leanúnach trí [urraíocht a dhéanamh orm ar GitHub]({github_sponsors_url}) nó trí [chupán caife a cheannach dom ☕️]({buymeacoffee_url}).\n\nIs mór agam do thacaíocht, agus cabhraíonn sí liom fanacht spreagtha chun leanúint ar aghaidh ag forbairt agus ag cothabháil an chomhtháthaithe seo!",
+                "title": "Ceangail le gléas NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Aimplitheoir róthéite"
+            },
+            "main_audio_lock": {
+                "name": "Glas fuaime"
+            },
+            "main_error_amp": {
+                "name": "Earráid aimplitheora"
+            },
+            "main_error_misc_left": {
+                "name": "Earráid sa chainéal clé"
+            },
+            "main_error_misc_right": {
+                "name": "Earráid sa chainéal deas"
+            },
+            "main_error_overload_left": {
+                "name": "Ró-ualach ar an gcainéal clé"
+            },
+            "main_error_overload_right": {
+                "name": "Ró-ualach ar an gcainéal deas"
+            },
+            "main_error_temp_left": {
+                "name": "Teocht an chainéil chlé"
+            },
+            "main_error_temp_right": {
+                "name": "Teocht an chainéil dheis"
+            },
+            "main_error_voltage": {
+                "name": "Earráid voltais"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Teip braite AC"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Cosaint an aimplitheora chlé"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Cosaint an aimplitheora dheis"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Teip an tsoláthair cumhachta"
+            },
+            "main_headphone": {
+                "name": "Cluasáin"
+            },
+            "main_video_hdr": {
+                "name": "HDR físe"
+            },
+            "main_video_lock": {
+                "name": "Glas físe"
+            },
+            "ui_upgrade_available": {
+                "name": "Uasghrádú dochtearraí ar fáil"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Fritháireamh Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Dord"
+            },
+            "main_brightness": {
+                "name": "Gile taispeána"
+            },
+            "main_center_dialog": {
+                "name": "Comhrá láir"
+            },
+            "main_crossover": {
+                "name": "Tras-minicíocht an fho-woofer"
+            },
+            "main_dirac": {
+                "name": "Scagaire Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Fad cúl clé"
+            },
+            "main_distance_back_right": {
+                "name": "Fad cúl deas"
+            },
+            "main_distance_center": {
+                "name": "Fad lár"
+            },
+            "main_distance_left": {
+                "name": "Fad clé"
+            },
+            "main_distance_right": {
+                "name": "Fad deas"
+            },
+            "main_distance_sub": {
+                "name": "Fad fodhordaire"
+            },
+            "main_distance_surround_left": {
+                "name": "Fad timpeall clé"
+            },
+            "main_distance_surround_right": {
+                "name": "Fad timpeall deas"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Rialú raoin dhinimiciúil Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Rialú raoin dhinimiciúil DTS"
+            },
+            "main_ir_channel": {
+                "name": "Cainéal IR"
+            },
+            "main_level_back_left": {
+                "name": "Leibhéal callaire cúl clé"
+            },
+            "main_level_back_right": {
+                "name": "Leibhéal callaire cúl deas"
+            },
+            "main_level_center": {
+                "name": "Leibhéal callaire lár"
+            },
+            "main_level_left": {
+                "name": "Leibhéal callaire clé"
+            },
+            "main_level_right": {
+                "name": "Leibhéal callaire deas"
+            },
+            "main_level_sub": {
+                "name": "Leibhéal fodhordaire"
+            },
+            "main_level_surround_left": {
+                "name": "Leibhéal callaire timpeall clé"
+            },
+            "main_level_surround_right": {
+                "name": "Leibhéal callaire timpeall deas"
+            },
+            "main_lip_sync_delay": {
+                "name": "Moill sioncronaithe liopaí"
+            },
+            "main_sleep": {
+                "name": "Uaineadóir codlata"
+            },
+            "main_speaker_back_config1": {
+                "name": "Líon na gcallairí cúil"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Trasnú na gcallairí cúil"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Trasnú an challaire láir"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Trasnú na gcallairí tosaigh"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Trasnú na gcallairí timpeall"
+            },
+            "main_subwoofer": {
+                "name": "Líon na bhfodhordairí"
+            },
+            "main_treble": {
+                "name": "Tribil"
+            },
+            "main_trigger1_delay": {
+                "name": "Moill truicir 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Moill truicir 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Moill truicir 3"
+            },
+            "main_trim_center": {
+                "name": "Leibhéal mionchoigeartaithe lár"
+            },
+            "main_trim_sub": {
+                "name": "Leibhéal mionchoigeartaithe fodhordaire"
+            },
+            "main_trim_surround": {
+                "name": "Leibhéal mionchoigeartaithe timpeall"
+            },
+            "main_vfd_temp_line": {
+                "name": "Líne teochta VFD"
+            },
+            "main_video_brightness": {
+                "name": "Gile físe"
+            },
+            "main_video_contrast": {
+                "name": "Codarsnacht físe"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Leibhéal feabhsaithe imill físe"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Tairseach feabhsaithe imill físe"
+            },
+            "main_video_noise_reduction": {
+                "name": "Laghdú torainn físe"
+            },
+            "source_analog_gain": {
+                "name": "Gnóthachan analógach na foinse {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Airde fuaime sheasta na foinse {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Minicíocht AM an tiúnóra"
+            },
+            "tuner_fm_frequency": {
+                "name": "Minicíocht FM an tiúnóra"
+            },
+            "tuner_preset": {
+                "name": "Réamhshocrú an tiúnóra"
+            },
+            "tuner_xm_channel": {
+                "name": "Cainéal XM an tiúnóra"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Ionchur truicir",
+                "state": {
+                    "all": "Gach",
+                    "main": "Príomh",
+                    "zone2": "Crios 2",
+                    "zone3": "Crios 3",
+                    "zone4": "Crios 4"
+                }
+            },
+            "main_balance": {
+                "name": "Iarmhéid",
+                "state": {
+                    "0": "Ionad",
+                    "1_0l": "Clé −1 dB",
+                    "1_0r": "Deas −1 dB",
+                    "1l": "Clé −1 dB",
+                    "1r": "Deas −1 dB",
+                    "2_0l": "Clé −2 dB",
+                    "2_0r": "Deas −2 dB",
+                    "2l": "Clé −2 dB",
+                    "2r": "Deas −2 dB",
+                    "3_0l": "Clé −3 dB",
+                    "3_0r": "Deas −3 dB",
+                    "3l": "Clé −3 dB",
+                    "3r": "Deas −3 dB",
+                    "4_0l": "Clé −4 dB",
+                    "4_0r": "Deas −4 dB",
+                    "4l": "Clé −4 dB",
+                    "4r": "Deas −4 dB",
+                    "5_0l": "Clé −5 dB",
+                    "5_0r": "Deas −5 dB",
+                    "5l": "Clé −5 dB",
+                    "5r": "Deas −5 dB",
+                    "6_0l": "Clé −6 dB",
+                    "6_0r": "Deas −6 dB",
+                    "6l": "Clé −6 dB",
+                    "6r": "Deas −6 dB",
+                    "7_0l": "Clé −7 dB",
+                    "7_0r": "Deas −7 dB",
+                    "7l": "Clé −7 dB",
+                    "7r": "Deas −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Taispeáin",
+                "state": {
+                    "on": "I gcónaí ar siúl",
+                    "temp": "Sealadach"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Mód éisteachta comhartha analógaigh",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Mód éisteachta Dolby steiréó",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Mód éisteachta Dolby timpeall",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Mód éisteachta DTS steiréó",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Mód éisteachta DTS timpeall",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Mód éisteachta PCM steiréó",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Mód éisteachta PCM timpeall",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Méid na gcallairí cúil",
+                "state": {
+                    "large": "Mór",
+                    "off": "As",
+                    "small": "Beag"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Méid an challaire láir",
+                "state": {
+                    "large": "Mór",
+                    "off": "As",
+                    "small": "Beag"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Méid na gcallairí tosaigh",
+                "state": {
+                    "large": "Mór",
+                    "off": "As",
+                    "small": "Beag"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Méid na gcallairí timpeall",
+                "state": {
+                    "large": "Mór",
+                    "off": "As",
+                    "small": "Beag"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Truicear 1",
+                "state": {
+                    "main": "Príomh",
+                    "source": "Foinse",
+                    "zone2": "Crios 2",
+                    "zone234": "Criosanna 2, 3 agus 4",
+                    "zone3": "Crios 3",
+                    "zone4": "Crios 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Truicear 2",
+                "state": {
+                    "main": "Príomh",
+                    "source": "Foinse",
+                    "zone2": "Crios 2",
+                    "zone234": "Criosanna 2, 3 agus 4",
+                    "zone3": "Crios 3",
+                    "zone4": "Crios 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Truicear 3",
+                "state": {
+                    "main": "Príomh",
+                    "source": "Foinse",
+                    "zone2": "Crios 2",
+                    "zone234": "Criosanna 2, 3 agus 4",
+                    "zone3": "Crios 3",
+                    "zone4": "Crios 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Príomhthaispeántas VFD",
+                "state": {
+                    "on": "Ar siúl",
+                    "temp": "Sealadach"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Líne VFD 1",
+                "state": {
+                    "audiocodec": "Códac fuaime",
+                    "audiosourceformat": "Formáid na foinse fuaime",
+                    "listeningmode": "Mód éisteachta",
+                    "mainsource": "Príomhfhoinse",
+                    "off": "As",
+                    "volume": "Toirt",
+                    "zone2source": "Foinse chrios 2",
+                    "zone3source": "Foinse chrios 3",
+                    "zone4source": "Foinse chrios 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Líne VFD 2",
+                "state": {
+                    "audiocodec": "Códac fuaime",
+                    "audiosourceformat": "Formáid na foinse fuaime",
+                    "listeningmode": "Mód éisteachta",
+                    "mainsource": "Príomhfhoinse",
+                    "off": "As",
+                    "volume": "Toirt",
+                    "zone2source": "Foinse chrios 2",
+                    "zone3source": "Foinse chrios 3",
+                    "zone4source": "Foinse chrios 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Mód cóimheasa treoíochta físe",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Sín",
+                    "zoom": "Zúmáil"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Cóimheas treoíochta físe",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Mód físe",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Ráta fráma físe",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Rún físe",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Mód taispeána airde fuaime",
+                "state": {
+                    "decibel": "Deicibeil",
+                    "percent": "Céatadán"
+                }
+            },
+            "source_volume_control": {
+                "name": "Rialú airde fuaime na foinse {source}",
+                "state": {
+                    "fixed": "Seasta",
+                    "variable": "Athróg"
+                }
+            },
+            "tuner_band": {
+                "name": "Banda an tiúnóra",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Leagan DSP"
+            },
+            "fpga_version": {
+                "name": "Leagan FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Cainéil fuaime"
+            },
+            "main_audio_codec": {
+                "name": "Códac fuaime"
+            },
+            "main_audio_rate": {
+                "name": "Ráta samplála fuaime"
+            },
+            "main_bt_codec": {
+                "name": "Codec Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Gléas Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Gléas glactha Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Stádas Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Leagan Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Mód oibre Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Teocht an aimplitheora chlé"
+            },
+            "main_temp_amp_right": {
+                "name": "Teocht an aimplitheora dheis"
+            },
+            "main_video_bits": {
+                "name": "Doimhneacht datha físe"
+            },
+            "main_video_color": {
+                "name": "Formáid dathanna físe"
+            },
+            "main_video_resolution": {
+                "name": "Rún físe"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Seirbhís DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Ainm FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Téacs FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Ainm cainéil XM"
+            },
+            "tuner_xm_name": {
+                "name": "Ainm XM"
+            },
+            "tuner_xm_title": {
+                "name": "Teideal XM"
+            },
+            "uart_version": {
+                "name": "Leagan UART"
+            },
+            "ui_ip": {
+                "name": "Seoladh IP"
+            },
+            "ui_lcd_version": {
+                "name": "Leagan LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "Seoladh MAC Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "Seoladh MAC Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Leagan comhéadain"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Braistint uathoibríoch"
+            },
+            "main_auto_standby": {
+                "name": "Fuireachas uathoibríoch"
+            },
+            "main_cec_audio": {
+                "name": "Fuaim chórais HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Rialú cumhachta HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Athrú ionchuir HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Fuireachas rialaithe"
+            },
+            "main_dimmer": {
+                "name": "Moilleoir VFD tosaigh"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Dord feabhsaithe"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo cúil"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo lár"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo tosaigh"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo timpeall"
+            },
+            "main_lcd_display": {
+                "name": "Taispeántas LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Taispeáint teochta OSD"
+            },
+            "main_speaker": {
+                "name": "Aschur callairí"
+            },
+            "main_speaker_a": {
+                "name": "Callairí A"
+            },
+            "main_speaker_b": {
+                "name": "Callairí B"
+            },
+            "main_speaker_sub": {
+                "name": "Fo-dhoordhóir"
+            },
+            "main_tape1": {
+                "name": "Téip 1"
+            },
+            "main_tone_defeat": {
+                "name": "Seachbhóthar rialaithe toin"
+            },
+            "source_analog_bypass": {
+                "name": "Seachbhóthar analógach na foinse {source}"
+            },
+            "source_auto_sense": {
+                "name": "Brath uathoibríoch na foinse {source}"
+            },
+            "source_enabled": {
+                "name": "Foinse {source} cumasaithe"
+            },
+            "tuner_fm_mute": {
+                "name": "Balbhú FM an tiúnóra"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Ainm Bluetooth"
+            },
+            "source10_name": {
+                "name": "Ainm foinse 10"
+            },
+            "source1_name": {
+                "name": "Ainm foinse 1"
+            },
+            "source2_name": {
+                "name": "Ainm foinse 2"
+            },
+            "source3_name": {
+                "name": "Ainm foinse 3"
+            },
+            "source4_name": {
+                "name": "Ainm foinse 4"
+            },
+            "source5_name": {
+                "name": "Ainm foinse 5"
+            },
+            "source6_name": {
+                "name": "Ainm foinse 6"
+            },
+            "source7_name": {
+                "name": "Ainm foinse 7"
+            },
+            "source8_name": {
+                "name": "Ainm foinse 8"
+            },
+            "source9_name": {
+                "name": "Ainm foinse 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Ní thacaítear faoi láthair leis an bprótacal dénártha a úsáideann roinnt gléasanna NAD, amhail an tsraith D, ar phort TCP 50001."
+        },
+        "cannot_connect": {
+            "message": "Ní féidir ceangal leis an ngléas NAD ag {url}."
+        },
+        "command_failed": {
+            "message": "Theip ar an ordú a sheoladh: {error}"
+        },
+        "communication_error": {
+            "message": "Earráid ag cumarsáid le NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Níor aimsíodh an gléas {device_id}."
+        },
+        "downgrade_not_supported": {
+            "message": "Cruthaíodh an chumraíocht seo le leagan níos nuaí den chomhtháthú NAD agus ní féidir leis an leagan seo í a úsáid."
+        },
+        "invalid_command": {
+            "message": "Ordú neamhbhailí: {error}"
+        },
+        "ir_not_supported": {
+            "message": "Ní thacaíonn {name} le cóid IR a sheoladh le {setting}."
+        },
+        "not_same_device": {
+            "message": "Ní hé an gléas lenar cheangail tú an gléas NAD céanna a cumraíodh roimhe seo."
+        },
+        "timeout_error": {
+            "message": "Chuaigh an chumarsáid le NAD {name} thar am."
+        },
+        "unknown_error": {
+            "message": "Earráid anaithnid: {error}"
+        },
+        "unknown_source": {
+            "message": "Foinse anaithnid {source}."
+        },
+        "unreachable": {
+            "message": "Níl NAD {name} inrochtana."
+        },
+        "volume_range_unknown": {
+            "message": "Níl raon airde fuaime an ghléis ar eolas, ní féidir an airde fuaime a shocrú."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Cumraíodh an gléas NAD {title} le leagan níos luaithe den chomhtháthú saincheaptha seo ag úsáid an phrótacail TCP dhénártha (m.sh. an D 7050). Ní thacaíonn an comhtháthú saincheaptha seo leis an bprótacal seo, mar sin níl an gléas ar fáil.\n\nBain an gléas seo den chomhtháthú NAD. Chun an gléas a úsáid leis an gcomhtháthú NAD ionsuite ina ionad sin, díshuiteáil an comhtháthú saincheaptha seo agus cumraigh an gléas in YAML.",
+            "title": "Úsáideann {title} prótacal nach dtacaítear leis"
+        },
+        "deprecated_yaml": {
+            "description": "Ní thacaíonn an comhtháthú saincheaptha seo le NAD a chumrú le YAML.\n\nIompórtáladh do chumraíocht YAML reatha isteach sa chomhéadan úsáideora go huathoibríoch.\n\nBain an chumraíocht `nad` den chomhad configuration.yaml agus atosaigh Home Assistant chun an fhadhb seo a réiteach.",
+            "title": "Ní thacaítear le cumraíocht YAML NAD"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Ní thacaíonn an comhtháthú saincheaptha seo le NAD a chumrú le YAML. Agus do chumraíocht YAML á hiompórtáil, níorbh fhéidir an gléas ag {url} a shroicheadh.\n\nDéan cinnte go bhfuil an gléas inrochtana agus atosaigh Home Assistant chun triail eile a bhaint as, nó bain an chumraíocht `nad` den configuration.yaml agus socraigh an comhtháthú tríd an gcomhéadan úsáideora.",
+            "title": "Ní thacaítear le cumraíocht YAML NAD"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Úsáideann do chumraíocht YAML NAD `type: TCP`, nach dtacaíonn an comhtháthú saincheaptha seo leis. Cuireann an comhtháthú saincheaptha seo an comhtháthú NAD ionsuite in ionad, mar sin níl an gléas seo ar fáil a thuilleadh.\n\nDíshuiteáil an comhtháthú saincheaptha NAD agus atosaigh Home Assistant chun an comhtháthú ionsuite a úsáid arís.",
+            "title": "Ní thacaítear le prótacal TCP NAD"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Cainéal 0 (cód custaiméara 0x877C)",
+                "1": "Cainéal 1 (cód custaiméara 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Seolann sé ordú chuig an ngléas NAD agus tugann sé a fhreagra ar ais.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "An gléas NAD chuig a seolfar an t-ordú.",
+                    "name": "Gléas"
+                },
+                "operator": {
+                    "description": "? le fiosrú, = le socrú, + le méadú, - le laghdú.",
+                    "name": "Oibreoir"
+                },
+                "setting": {
+                    "description": "An socrú, mar shampla Main.Volume.",
+                    "name": "Socrú"
+                },
+                "value": {
+                    "description": "An luach, a úsáidtear leis an oibreoir = amháin.",
+                    "name": "Luach"
+                }
+            },
+            "name": "Seol ordú"
+        },
+        "send_ir": {
+            "description": "Seolann sé cód IR chuig an ngléas NAD nó chuig an gcrios tríd an nasc sraitheach nó líonra.",
+            "fields": {
+                "channel": {
+                    "description": "An cainéal IR ar a seolfar an cód. Fág folamh é chun an cód a sheoladh gan cainéal a roghnú.",
+                    "name": "Cainéal"
+                },
+                "code": {
+                    "description": "An cód IR le seoladh, i ndeachúlacha.",
+                    "name": "Cód"
+                },
+                "device_id": {
+                    "description": "An gléas NAD nó an crios chuig a seolfar an cód IR.",
+                    "name": "Gléas"
+                }
+            },
+            "name": "Seol cód IR"
+        }
+    }
+}

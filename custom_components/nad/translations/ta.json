@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "சாதனம் ஏற்கனவே உள்ளமைக்கப்பட்டுள்ளது",
+            "cannot_connect": "இணைக்க முடியவில்லை"
+        },
+        "error": {
+            "cannot_connect": "இணைக்க முடியவில்லை",
+            "not_same_device": "நீங்கள் இணைத்த சாதனம் முன்பு உள்ளமைக்கப்பட்ட அதே NAD சாதனம் அல்ல.",
+            "unknown": "எதிர்பாராத பிழை"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "{name} ஐ அமைக்க விரும்புகிறீர்களா?\n\nஇந்த ஒருங்கிணைப்பை உருவாக்கவும் பராமரிக்கவும் நான் நிறைய நேரமும் முயற்சியும் செலவிட்டுள்ளேன். இது உங்களுக்குப் பயனுள்ளதாக இருந்தால், [GitHub-இல் எனக்கு ஸ்பான்சர் செய்வதன் மூலம்]({github_sponsors_url}) அல்லது [எனக்கு ஒரு காபி வாங்கித் தருவதன் மூலம் ☕️]({buymeacoffee_url}) இதன் தொடர் வளர்ச்சிக்கு ஆதரவளிக்கக் கருதுங்கள்.\n\nஉங்கள் ஆதரவை நான் மிகவும் மதிக்கிறேன்; இந்த ஒருங்கிணைப்பைத் தொடர்ந்து உருவாக்கவும் பராமரிக்கவும் அது எனக்கு ஊக்கமளிக்கிறது!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "சீரியல் போர்ட்"
+                },
+                "data_description": {
+                    "serial_port": "NAD சாதனம் இணைக்கப்பட்டுள்ள சீரியல் போர்ட், அல்லது telnet இணைப்பு அல்லது சீரியல்-நெட்வொர்க் பாலத்திற்கான URL (எ.கா. socket://192.0.2.1:23)."
+                },
+                "description": "இந்த ஒருங்கிணைப்பை உருவாக்கவும் பராமரிக்கவும் நான் நிறைய நேரமும் முயற்சியும் செலவிட்டுள்ளேன். இது உங்களுக்குப் பயனுள்ளதாக இருந்தால், [GitHub-இல் எனக்கு ஸ்பான்சர் செய்வதன் மூலம்]({github_sponsors_url}) அல்லது [எனக்கு ஒரு காபி வாங்கித் தருவதன் மூலம் ☕️]({buymeacoffee_url}) இதன் தொடர் வளர்ச்சிக்கு ஆதரவளிக்கக் கருதுங்கள்.\n\nஉங்கள் ஆதரவை நான் மிகவும் மதிக்கிறேன்; இந்த ஒருங்கிணைப்பைத் தொடர்ந்து உருவாக்கவும் பராமரிக்கவும் அது எனக்கு ஊக்கமளிக்கிறது!",
+                "title": "{title} ஐ மீண்டும் உள்ளமை"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "சீரியல் போர்ட்"
+                },
+                "data_description": {
+                    "serial_port": "NAD சாதனம் இணைக்கப்பட்டுள்ள சீரியல் போர்ட், அல்லது telnet இணைப்பு அல்லது சீரியல்-நெட்வொர்க் பாலத்திற்கான URL (எ.கா. socket://192.0.2.1:23)."
+                },
+                "description": "இந்த ஒருங்கிணைப்பை உருவாக்கவும் பராமரிக்கவும் நான் நிறைய நேரமும் முயற்சியும் செலவிட்டுள்ளேன். இது உங்களுக்குப் பயனுள்ளதாக இருந்தால், [GitHub-இல் எனக்கு ஸ்பான்சர் செய்வதன் மூலம்]({github_sponsors_url}) அல்லது [எனக்கு ஒரு காபி வாங்கித் தருவதன் மூலம் ☕️]({buymeacoffee_url}) இதன் தொடர் வளர்ச்சிக்கு ஆதரவளிக்கக் கருதுங்கள்.\n\nஉங்கள் ஆதரவை நான் மிகவும் மதிக்கிறேன்; இந்த ஒருங்கிணைப்பைத் தொடர்ந்து உருவாக்கவும் பராமரிக்கவும் அது எனக்கு ஊக்கமளிக்கிறது!",
+                "title": "NAD சாதனத்துடன் இணை"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "ஆம்ப்ளிஃபையர் அதிக வெப்பமடைந்தது"
+            },
+            "main_audio_lock": {
+                "name": "ஆடியோ பூட்டு"
+            },
+            "main_error_amp": {
+                "name": "ஆம்ப்ளிஃபையர் பிழை"
+            },
+            "main_error_misc_left": {
+                "name": "இடது சேனல் பிழை"
+            },
+            "main_error_misc_right": {
+                "name": "வலது சேனல் பிழை"
+            },
+            "main_error_overload_left": {
+                "name": "இடது சேனல் அதிக சுமை"
+            },
+            "main_error_overload_right": {
+                "name": "வலது சேனல் அதிக சுமை"
+            },
+            "main_error_temp_left": {
+                "name": "இடது சேனல் வெப்பநிலை"
+            },
+            "main_error_temp_right": {
+                "name": "வலது சேனல் வெப்பநிலை"
+            },
+            "main_error_voltage": {
+                "name": "மின்னழுத்தப் பிழை"
+            },
+            "main_fatal_ac_detect": {
+                "name": "AC கண்டறிதல் தோல்வி"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "இடது ஆம்ப்ளிஃபையர் பாதுகாப்பு"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "வலது ஆம்ப்ளிஃபையர் பாதுகாப்பு"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "மின்சார விநியோகத் தோல்வி"
+            },
+            "main_headphone": {
+                "name": "ஹெட்ஃபோன்கள்"
+            },
+            "main_video_hdr": {
+                "name": "வீடியோ HDR"
+            },
+            "main_video_lock": {
+                "name": "வீடியோ பூட்டு"
+            },
+            "ui_upgrade_available": {
+                "name": "ஃபார்ம்வேர் மேம்படுத்தல் கிடைக்கிறது"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Audyssey Dynamic EQ ஆஃப்செட்"
+            },
+            "main_bass": {
+                "name": "பாஸ்"
+            },
+            "main_brightness": {
+                "name": "காட்சி பிரகாசம்"
+            },
+            "main_center_dialog": {
+                "name": "மைய உரையாடல்"
+            },
+            "main_crossover": {
+                "name": "சப்வூஃபர் கிராஸ்ஓவர்"
+            },
+            "main_dirac": {
+                "name": "Dirac வடிகட்டி"
+            },
+            "main_distance_back_left": {
+                "name": "தூரம் பின் இடது"
+            },
+            "main_distance_back_right": {
+                "name": "தூரம் பின் வலது"
+            },
+            "main_distance_center": {
+                "name": "தூரம் மையம்"
+            },
+            "main_distance_left": {
+                "name": "தூரம் இடது"
+            },
+            "main_distance_right": {
+                "name": "தூரம் வலது"
+            },
+            "main_distance_sub": {
+                "name": "தூரம் சப்வூஃபர்"
+            },
+            "main_distance_surround_left": {
+                "name": "தூரம் சரவுண்ட் இடது"
+            },
+            "main_distance_surround_right": {
+                "name": "தூரம் சரவுண்ட் வலது"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Dolby டைனமிக் வரம்பு கட்டுப்பாடு"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "DTS டைனமிக் வரம்பு கட்டுப்பாடு"
+            },
+            "main_ir_channel": {
+                "name": "IR சேனல்"
+            },
+            "main_level_back_left": {
+                "name": "ஸ்பீக்கர் நிலை பின் இடது"
+            },
+            "main_level_back_right": {
+                "name": "ஸ்பீக்கர் நிலை பின் வலது"
+            },
+            "main_level_center": {
+                "name": "ஸ்பீக்கர் நிலை மையம்"
+            },
+            "main_level_left": {
+                "name": "ஸ்பீக்கர் நிலை இடது"
+            },
+            "main_level_right": {
+                "name": "ஸ்பீக்கர் நிலை வலது"
+            },
+            "main_level_sub": {
+                "name": "சப்வூஃபர் நிலை"
+            },
+            "main_level_surround_left": {
+                "name": "ஸ்பீக்கர் நிலை சரவுண்ட் இடது"
+            },
+            "main_level_surround_right": {
+                "name": "ஸ்பீக்கர் நிலை சரவுண்ட் வலது"
+            },
+            "main_lip_sync_delay": {
+                "name": "உதட்டு ஒத்திசைவு தாமதம்"
+            },
+            "main_sleep": {
+                "name": "தூக்க டைமர்"
+            },
+            "main_speaker_back_config1": {
+                "name": "பின் ஸ்பீக்கர்களின் எண்ணிக்கை"
+            },
+            "main_speaker_back_frequency": {
+                "name": "பின் ஸ்பீக்கர் கிராஸ்ஓவர்"
+            },
+            "main_speaker_center_frequency": {
+                "name": "மைய ஸ்பீக்கர் கிராஸ்ஓவர்"
+            },
+            "main_speaker_front_frequency": {
+                "name": "முன் ஸ்பீக்கர் கிராஸ்ஓவர்"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "சரவுண்ட் ஸ்பீக்கர் கிராஸ்ஓவர்"
+            },
+            "main_subwoofer": {
+                "name": "சப்வூஃபர்களின் எண்ணிக்கை"
+            },
+            "main_treble": {
+                "name": "ட்ரெபிள்"
+            },
+            "main_trigger1_delay": {
+                "name": "டிரிகர் 1 தாமதம்"
+            },
+            "main_trigger2_delay": {
+                "name": "டிரிகர் 2 தாமதம்"
+            },
+            "main_trigger3_delay": {
+                "name": "டிரிகர் 3 தாமதம்"
+            },
+            "main_trim_center": {
+                "name": "டிரிம் நிலை மையம்"
+            },
+            "main_trim_sub": {
+                "name": "டிரிம் நிலை சப்வூஃபர்"
+            },
+            "main_trim_surround": {
+                "name": "டிரிம் நிலை சரவுண்ட்"
+            },
+            "main_vfd_temp_line": {
+                "name": "VFD வெப்பநிலை வரி"
+            },
+            "main_video_brightness": {
+                "name": "வீடியோ பிரகாசம்"
+            },
+            "main_video_contrast": {
+                "name": "வீடியோ மாறுபாடு"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "வீடியோ விளிம்பு மேம்பாட்டு நிலை"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "வீடியோ விளிம்பு மேம்பாட்டு வரம்பு"
+            },
+            "main_video_noise_reduction": {
+                "name": "வீடியோ இரைச்சல் குறைப்பு"
+            },
+            "source_analog_gain": {
+                "name": "மூலம் {source} அனலாக் ஆதாயம்"
+            },
+            "source_volume_fixed": {
+                "name": "மூலம் {source} நிலையான ஒலியளவு"
+            },
+            "tuner_am_frequency": {
+                "name": "ட்யூனர் AM அதிர்வெண்"
+            },
+            "tuner_fm_frequency": {
+                "name": "ட்யூனர் FM அதிர்வெண்"
+            },
+            "tuner_preset": {
+                "name": "ட்யூனர் முன்னமைவு"
+            },
+            "tuner_xm_channel": {
+                "name": "ட்யூனர் XM சேனல்"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "டிரிகர் உள்ளீடு",
+                "state": {
+                    "all": "அனைத்தும்",
+                    "main": "முதன்மை",
+                    "zone2": "மண்டலம் 2",
+                    "zone3": "மண்டலம் 3",
+                    "zone4": "மண்டலம் 4"
+                }
+            },
+            "main_balance": {
+                "name": "சமநிலை",
+                "state": {
+                    "0": "மையம்",
+                    "1_0l": "இடது −1 dB",
+                    "1_0r": "வலது −1 dB",
+                    "1l": "இடது −1 dB",
+                    "1r": "வலது −1 dB",
+                    "2_0l": "இடது −2 dB",
+                    "2_0r": "வலது −2 dB",
+                    "2l": "இடது −2 dB",
+                    "2r": "வலது −2 dB",
+                    "3_0l": "இடது −3 dB",
+                    "3_0r": "வலது −3 dB",
+                    "3l": "இடது −3 dB",
+                    "3r": "வலது −3 dB",
+                    "4_0l": "இடது −4 dB",
+                    "4_0r": "வலது −4 dB",
+                    "4l": "இடது −4 dB",
+                    "4r": "வலது −4 dB",
+                    "5_0l": "இடது −5 dB",
+                    "5_0r": "வலது −5 dB",
+                    "5l": "இடது −5 dB",
+                    "5r": "வலது −5 dB",
+                    "6_0l": "இடது −6 dB",
+                    "6_0r": "வலது −6 dB",
+                    "6l": "இடது −6 dB",
+                    "6r": "வலது −6 dB",
+                    "7_0l": "இடது −7 dB",
+                    "7_0r": "வலது −7 dB",
+                    "7l": "இடது −7 dB",
+                    "7r": "வலது −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "காட்சி",
+                "state": {
+                    "on": "எப்போதும் இயக்கத்தில்",
+                    "temp": "தற்காலிகம்"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "அனலாக் சிக்னல் கேட்கும் பயன்முறை",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Dolby ஸ்டீரியோ கேட்கும் பயன்முறை",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Dolby சரவுண்ட் கேட்கும் பயன்முறை",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "DTS ஸ்டீரியோ கேட்கும் பயன்முறை",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "DTS சரவுண்ட் கேட்கும் பயன்முறை",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "PCM ஸ்டீரியோ கேட்கும் பயன்முறை",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "PCM சரவுண்ட் கேட்கும் பயன்முறை",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "பின் ஸ்பீக்கர் அளவு",
+                "state": {
+                    "large": "பெரியது",
+                    "off": "அணை",
+                    "small": "சிறியது"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "மைய ஸ்பீக்கர் அளவு",
+                "state": {
+                    "large": "பெரியது",
+                    "off": "அணை",
+                    "small": "சிறியது"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "முன் ஸ்பீக்கர் அளவு",
+                "state": {
+                    "large": "பெரியது",
+                    "off": "அணை",
+                    "small": "சிறியது"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "சரவுண்ட் ஸ்பீக்கர் அளவு",
+                "state": {
+                    "large": "பெரியது",
+                    "off": "அணை",
+                    "small": "சிறியது"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "டிரிகர் 1",
+                "state": {
+                    "main": "முதன்மை",
+                    "source": "மூலம்",
+                    "zone2": "மண்டலம் 2",
+                    "zone234": "மண்டலம் 2, 3 மற்றும் 4",
+                    "zone3": "மண்டலம் 3",
+                    "zone4": "மண்டலம் 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "டிரிகர் 2",
+                "state": {
+                    "main": "முதன்மை",
+                    "source": "மூலம்",
+                    "zone2": "மண்டலம் 2",
+                    "zone234": "மண்டலம் 2, 3 மற்றும் 4",
+                    "zone3": "மண்டலம் 3",
+                    "zone4": "மண்டலம் 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "டிரிகர் 3",
+                "state": {
+                    "main": "முதன்மை",
+                    "source": "மூலம்",
+                    "zone2": "மண்டலம் 2",
+                    "zone234": "மண்டலம் 2, 3 மற்றும் 4",
+                    "zone3": "மண்டலம் 3",
+                    "zone4": "மண்டலம் 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "முதன்மை VFD காட்சி",
+                "state": {
+                    "on": "இயக்கு",
+                    "temp": "தற்காலிகம்"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "VFD வரி 1",
+                "state": {
+                    "audiocodec": "ஆடியோ கோடெக்",
+                    "audiosourceformat": "ஆடியோ மூல வடிவம்",
+                    "listeningmode": "கேட்கும் பயன்முறை",
+                    "mainsource": "முதன்மை மூலம்",
+                    "off": "அணை",
+                    "volume": "ஒலியளவு",
+                    "zone2source": "மண்டலம் 2 மூலம்",
+                    "zone3source": "மண்டலம் 3 மூலம்",
+                    "zone4source": "மண்டலம் 4 மூலம்"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "VFD வரி 2",
+                "state": {
+                    "audiocodec": "ஆடியோ கோடெக்",
+                    "audiosourceformat": "ஆடியோ மூல வடிவம்",
+                    "listeningmode": "கேட்கும் பயன்முறை",
+                    "mainsource": "முதன்மை மூலம்",
+                    "off": "அணை",
+                    "volume": "ஒலியளவு",
+                    "zone2source": "மண்டலம் 2 மூலம்",
+                    "zone3source": "மண்டலம் 3 மூலம்",
+                    "zone4source": "மண்டலம் 4 மூலம்"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "வீடியோ விகிதப் பயன்முறை",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "நீட்டு",
+                    "zoom": "பெரிதாக்கு"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "வீடியோ விகிதம்",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "வீடியோ பயன்முறை",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "வீடியோ ஃப்ரேம் வீதம்",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "வீடியோ தெளிவுத்திறன்",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "ஒலியளவு காட்சிப் பயன்முறை",
+                "state": {
+                    "decibel": "டெசிபல்",
+                    "percent": "சதவீதம்"
+                }
+            },
+            "source_volume_control": {
+                "name": "மூலம் {source} ஒலியளவு கட்டுப்பாடு",
+                "state": {
+                    "fixed": "நிலையானது",
+                    "variable": "மாறக்கூடியது"
+                }
+            },
+            "tuner_band": {
+                "name": "ட்யூனர் பட்டை",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "DSP பதிப்பு"
+            },
+            "fpga_version": {
+                "name": "FPGA பதிப்பு"
+            },
+            "main_audio_channels": {
+                "name": "ஆடியோ சேனல்கள்"
+            },
+            "main_audio_codec": {
+                "name": "ஆடியோ கோடெக்"
+            },
+            "main_audio_rate": {
+                "name": "ஆடியோ மாதிரி வீதம்"
+            },
+            "main_bt_codec": {
+                "name": "Bluetooth கோடெக்"
+            },
+            "main_bt_device": {
+                "name": "Bluetooth சாதனம்"
+            },
+            "main_bt_sink_device": {
+                "name": "Bluetooth பெறும் சாதனம்"
+            },
+            "main_bt_status": {
+                "name": "Bluetooth நிலை"
+            },
+            "main_bt_version": {
+                "name": "Bluetooth பதிப்பு"
+            },
+            "main_bt_work_mode": {
+                "name": "Bluetooth செயல்பாட்டுப் பயன்முறை"
+            },
+            "main_temp_amp_left": {
+                "name": "இடது ஆம்ப்ளிஃபையர் வெப்பநிலை"
+            },
+            "main_temp_amp_right": {
+                "name": "வலது ஆம்ப்ளிஃபையர் வெப்பநிலை"
+            },
+            "main_video_bits": {
+                "name": "வீடியோ வண்ண ஆழம்"
+            },
+            "main_video_color": {
+                "name": "வீடியோ வண்ண வடிவம்"
+            },
+            "main_video_resolution": {
+                "name": "வீடியோ தெளிவுத்திறன்"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "DAB சேவை"
+            },
+            "tuner_fm_rdsname": {
+                "name": "FM RDS பெயர்"
+            },
+            "tuner_fm_rdstext": {
+                "name": "FM RDS உரை"
+            },
+            "tuner_xm_channel_name": {
+                "name": "XM சேனல் பெயர்"
+            },
+            "tuner_xm_name": {
+                "name": "XM பெயர்"
+            },
+            "tuner_xm_title": {
+                "name": "XM தலைப்பு"
+            },
+            "uart_version": {
+                "name": "UART பதிப்பு"
+            },
+            "ui_ip": {
+                "name": "IP முகவரி"
+            },
+            "ui_lcd_version": {
+                "name": "LCD பதிப்பு"
+            },
+            "ui_mac_eth0": {
+                "name": "ஈதர்நெட் MAC முகவரி"
+            },
+            "ui_mac_wlan0": {
+                "name": "Wi-Fi MAC முகவரி"
+            },
+            "ui_version": {
+                "name": "UI பதிப்பு"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "தானியங்கு கண்டறிதல்"
+            },
+            "main_auto_standby": {
+                "name": "தானியங்கு காத்திருப்பு"
+            },
+            "main_cec_audio": {
+                "name": "HDMI CEC கணினி ஆடியோ"
+            },
+            "main_cec_power": {
+                "name": "HDMI CEC மின் கட்டுப்பாடு"
+            },
+            "main_cec_switch": {
+                "name": "HDMI CEC உள்ளீடு மாற்றம்"
+            },
+            "main_control_standby": {
+                "name": "கட்டுப்படுத்தப்பட்ட காத்திருப்பு"
+            },
+            "main_dimmer": {
+                "name": "முன் VFD மங்கலாக்கி"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "மேம்படுத்தப்பட்ட பாஸ்"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo பின்"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo மையம்"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo முன்"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo சரவுண்ட்"
+            },
+            "main_lcd_display": {
+                "name": "LCD காட்சி"
+            },
+            "main_osd_temp_display": {
+                "name": "OSD வெப்பநிலை காட்சி"
+            },
+            "main_speaker": {
+                "name": "ஸ்பீக்கர் வெளியீடு"
+            },
+            "main_speaker_a": {
+                "name": "ஸ்பீக்கர்கள் A"
+            },
+            "main_speaker_b": {
+                "name": "ஸ்பீக்கர்கள் B"
+            },
+            "main_speaker_sub": {
+                "name": "சப்வூஃபர்"
+            },
+            "main_tape1": {
+                "name": "டேப் 1"
+            },
+            "main_tone_defeat": {
+                "name": "தொனி கட்டுப்பாட்டு புறவழி"
+            },
+            "source_analog_bypass": {
+                "name": "மூலம் {source} அனலாக் புறவழி"
+            },
+            "source_auto_sense": {
+                "name": "மூலம் {source} தானியங்கு கண்டறிதல்"
+            },
+            "source_enabled": {
+                "name": "மூலம் {source} இயக்கப்பட்டது"
+            },
+            "tuner_fm_mute": {
+                "name": "ட்யூனர் FM ஒலியடக்கம்"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Bluetooth பெயர்"
+            },
+            "source10_name": {
+                "name": "மூலம் 10 பெயர்"
+            },
+            "source1_name": {
+                "name": "மூலம் 1 பெயர்"
+            },
+            "source2_name": {
+                "name": "மூலம் 2 பெயர்"
+            },
+            "source3_name": {
+                "name": "மூலம் 3 பெயர்"
+            },
+            "source4_name": {
+                "name": "மூலம் 4 பெயர்"
+            },
+            "source5_name": {
+                "name": "மூலம் 5 பெயர்"
+            },
+            "source6_name": {
+                "name": "மூலம் 6 பெயர்"
+            },
+            "source7_name": {
+                "name": "மூலம் 7 பெயர்"
+            },
+            "source8_name": {
+                "name": "மூலம் 8 பெயர்"
+            },
+            "source9_name": {
+                "name": "மூலம் 9 பெயர்"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "D தொடர் போன்ற சில NAD சாதனங்கள் TCP போர்ட் 50001 இல் பயன்படுத்தும் பைனரி நெறிமுறை தற்போது ஆதரிக்கப்படவில்லை."
+        },
+        "cannot_connect": {
+            "message": "{url} இல் உள்ள NAD சாதனத்துடன் இணைக்க முடியவில்லை."
+        },
+        "command_failed": {
+            "message": "கட்டளையை அனுப்ப முடியவில்லை: {error}"
+        },
+        "communication_error": {
+            "message": "NAD {name} உடன் தொடர்புகொள்வதில் பிழை."
+        },
+        "device_not_found": {
+            "message": "சாதனம் {device_id} கண்டறியப்படவில்லை."
+        },
+        "downgrade_not_supported": {
+            "message": "இந்த உள்ளமைவு NAD ஒருங்கிணைப்பின் புதிய பதிப்பால் உருவாக்கப்பட்டது, இந்தப் பதிப்பால் இதைப் பயன்படுத்த முடியாது."
+        },
+        "invalid_command": {
+            "message": "தவறான கட்டளை: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} {setting} மூலம் IR குறியீடுகளை அனுப்புவதை ஆதரிக்கவில்லை."
+        },
+        "not_same_device": {
+            "message": "நீங்கள் இணைத்த சாதனம் முன்பு உள்ளமைக்கப்பட்ட அதே NAD சாதனம் அல்ல."
+        },
+        "timeout_error": {
+            "message": "NAD {name} உடனான தொடர்பு நேரம் முடிந்தது."
+        },
+        "unknown_error": {
+            "message": "அறியப்படாத பிழை: {error}"
+        },
+        "unknown_source": {
+            "message": "அறியப்படாத மூலம் {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} ஐ அணுக முடியவில்லை."
+        },
+        "volume_range_unknown": {
+            "message": "சாதனத்தின் ஒலியளவு வரம்பு தெரியவில்லை, ஒலியளவை அமைக்க முடியாது."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "NAD சாதனம் {title} பைனரி TCP நெறிமுறையைப் பயன்படுத்தி இந்தத் தனிப்பயன் ஒருங்கிணைப்பின் முந்தைய பதிப்பால் உள்ளமைக்கப்பட்டது (எ.கா. D 7050). இந்தத் தனிப்பயன் ஒருங்கிணைப்பு இந்த நெறிமுறையை ஆதரிக்காததால் சாதனம் கிடைக்கவில்லை.\n\nNAD ஒருங்கிணைப்பிலிருந்து இந்தச் சாதனத்தை அகற்றவும். அதற்குப் பதிலாக உள்ளமைந்த NAD ஒருங்கிணைப்புடன் சாதனத்தைப் பயன்படுத்த, இந்தத் தனிப்பயன் ஒருங்கிணைப்பை நிறுவல் நீக்கி, YAML இல் சாதனத்தை உள்ளமைக்கவும்.",
+            "title": "{title} ஆதரிக்கப்படாத நெறிமுறையைப் பயன்படுத்துகிறது"
+        },
+        "deprecated_yaml": {
+            "description": "YAML மூலம் NAD ஐ உள்ளமைப்பது இந்தத் தனிப்பயன் ஒருங்கிணைப்பில் ஆதரிக்கப்படவில்லை.\n\nஉங்கள் தற்போதைய YAML உள்ளமைவு தானாகவே UI க்கு இறக்குமதி செய்யப்பட்டது.\n\nஇந்தச் சிக்கலைச் சரிசெய்ய உங்கள் configuration.yaml கோப்பிலிருந்து `nad` உள்ளமைவை அகற்றி, Home Assistant ஐ மறுதொடக்கம் செய்யவும்.",
+            "title": "NAD YAML உள்ளமைவு ஆதரிக்கப்படவில்லை"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "YAML மூலம் NAD ஐ உள்ளமைப்பது இந்தத் தனிப்பயன் ஒருங்கிணைப்பில் ஆதரிக்கப்படவில்லை. உங்கள் YAML உள்ளமைவை இறக்குமதி செய்யும்போது {url} இல் உள்ள சாதனத்தை அணுக முடியவில்லை.\n\nசாதனத்தை அணுக முடியும் என்பதை உறுதிசெய்து மீண்டும் முயற்சிக்க Home Assistant ஐ மறுதொடக்கம் செய்யவும், அல்லது configuration.yaml இலிருந்து `nad` உள்ளமைவை அகற்றி UI மூலம் ஒருங்கிணைப்பை அமைக்கவும்.",
+            "title": "NAD YAML உள்ளமைவு ஆதரிக்கப்படவில்லை"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "உங்கள் NAD YAML உள்ளமைவு `type: TCP` ஐப் பயன்படுத்துகிறது, இது இந்தத் தனிப்பயன் ஒருங்கிணைப்பில் ஆதரிக்கப்படவில்லை. இந்தத் தனிப்பயன் ஒருங்கிணைப்பு உள்ளமைந்த NAD ஒருங்கிணைப்பை மாற்றுவதால், இந்தச் சாதனம் இனி கிடைக்காது.\n\nஉள்ளமைந்த ஒருங்கிணைப்பை மீண்டும் பயன்படுத்த NAD தனிப்பயன் ஒருங்கிணைப்பை நிறுவல் நீக்கி, Home Assistant ஐ மறுதொடக்கம் செய்யவும்.",
+            "title": "NAD TCP நெறிமுறை ஆதரிக்கப்படவில்லை"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "சேனல் 0 (வாடிக்கையாளர் குறியீடு 0x877C)",
+                "1": "சேனல் 1 (வாடிக்கையாளர் குறியீடு 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "NAD சாதனத்திற்கு ஒரு கட்டளையை அனுப்பி அதன் பதிலைத் தருகிறது.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "கட்டளையை அனுப்ப வேண்டிய NAD சாதனம்.",
+                    "name": "சாதனம்"
+                },
+                "operator": {
+                    "description": "? வினவ, = அமைக்க, + அதிகரிக்க, - குறைக்க.",
+                    "name": "இயக்கி"
+                },
+                "setting": {
+                    "description": "அமைப்பு, எ.கா. Main.Volume.",
+                    "name": "அமைப்பு"
+                },
+                "value": {
+                    "description": "மதிப்பு, = இயக்கியுடன் மட்டுமே பயன்படுத்தப்படும்.",
+                    "name": "மதிப்பு"
+                }
+            },
+            "name": "கட்டளையை அனுப்பு"
+        },
+        "send_ir": {
+            "description": "சீரியல் அல்லது நெட்வொர்க் இணைப்பு வழியாக NAD சாதனத்திற்கு அல்லது மண்டலத்திற்கு IR குறியீட்டை அனுப்புகிறது.",
+            "fields": {
+                "channel": {
+                    "description": "குறியீட்டை அனுப்ப வேண்டிய IR சேனல். சேனலைத் தேர்ந்தெடுக்காமல் குறியீட்டை அனுப்ப காலியாக விடவும்.",
+                    "name": "சேனல்"
+                },
+                "code": {
+                    "description": "அனுப்ப வேண்டிய IR குறியீடு, தசம வடிவில்.",
+                    "name": "குறியீடு"
+                },
+                "device_id": {
+                    "description": "IR குறியீட்டை அனுப்ப வேண்டிய NAD சாதனம் அல்லது மண்டலம்.",
+                    "name": "சாதனம்"
+                }
+            },
+            "name": "IR குறியீட்டை அனுப்பு"
+        }
+    }
+}

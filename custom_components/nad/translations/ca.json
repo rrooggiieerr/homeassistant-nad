@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El dispositiu ja està configurat",
+            "cannot_connect": "Ha fallat la connexió"
+        },
+        "error": {
+            "cannot_connect": "Ha fallat la connexió",
+            "not_same_device": "El dispositiu al qual t'has connectat no és el mateix dispositiu NAD que es va configurar anteriorment.",
+            "unknown": "Error inesperat"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Vols configurar {name}?\n\nHe dedicat molt de temps i esforç a desenvolupar i mantenir aquesta integració. Si et resulta útil, considera donar suport al seu desenvolupament [patrocinant-me a GitHub]({github_sponsors_url}) o [convidant-me a un cafè ☕️]({buymeacoffee_url}).\n\nAgraeixo molt el teu suport, que m'ajuda a mantenir la motivació per continuar desenvolupant i mantenint aquesta integració!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Port sèrie"
+                },
+                "data_description": {
+                    "serial_port": "El port sèrie al qual està connectat el dispositiu NAD, o un URL per a la connexió telnet o un pont sèrie-xarxa (p. ex. socket://192.0.2.1:23)."
+                },
+                "description": "He dedicat molt de temps i esforç a desenvolupar i mantenir aquesta integració. Si et resulta útil, considera donar suport al seu desenvolupament [patrocinant-me a GitHub]({github_sponsors_url}) o [convidant-me a un cafè ☕️]({buymeacoffee_url}).\n\nAgraeixo molt el teu suport, que m'ajuda a mantenir la motivació per continuar desenvolupant i mantenint aquesta integració!",
+                "title": "Reconfigura {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Port sèrie"
+                },
+                "data_description": {
+                    "serial_port": "El port sèrie al qual està connectat el dispositiu NAD, o un URL per a la connexió telnet o un pont sèrie-xarxa (p. ex. socket://192.0.2.1:23)."
+                },
+                "description": "He dedicat molt de temps i esforç a desenvolupar i mantenir aquesta integració. Si et resulta útil, considera donar suport al seu desenvolupament [patrocinant-me a GitHub]({github_sponsors_url}) o [convidant-me a un cafè ☕️]({buymeacoffee_url}).\n\nAgraeixo molt el teu suport, que m'ajuda a mantenir la motivació per continuar desenvolupant i mantenint aquesta integració!",
+                "title": "Connecta't al dispositiu NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Amplificador sobreescalfat"
+            },
+            "main_audio_lock": {
+                "name": "Bloqueig d'àudio"
+            },
+            "main_error_amp": {
+                "name": "Error de l'amplificador"
+            },
+            "main_error_misc_left": {
+                "name": "Error del canal esquerre"
+            },
+            "main_error_misc_right": {
+                "name": "Error del canal dret"
+            },
+            "main_error_overload_left": {
+                "name": "Sobrecàrrega del canal esquerre"
+            },
+            "main_error_overload_right": {
+                "name": "Sobrecàrrega del canal dret"
+            },
+            "main_error_temp_left": {
+                "name": "Temperatura del canal esquerre"
+            },
+            "main_error_temp_right": {
+                "name": "Temperatura del canal dret"
+            },
+            "main_error_voltage": {
+                "name": "Error de tensió"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Error de detecció de CA"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Protecció de l'amplificador esquerre"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Protecció de l'amplificador dret"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Error de la font d'alimentació"
+            },
+            "main_headphone": {
+                "name": "Auriculars"
+            },
+            "main_video_hdr": {
+                "name": "HDR de vídeo"
+            },
+            "main_video_lock": {
+                "name": "Bloqueig de vídeo"
+            },
+            "ui_upgrade_available": {
+                "name": "Actualització de microprogramari disponible"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Desplaçament d'Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Greus"
+            },
+            "main_brightness": {
+                "name": "Brillantor de pantalla"
+            },
+            "main_center_dialog": {
+                "name": "Diàleg central"
+            },
+            "main_crossover": {
+                "name": "Freqüència de tall del subwoofer"
+            },
+            "main_dirac": {
+                "name": "Filtre Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Distància posterior esquerra"
+            },
+            "main_distance_back_right": {
+                "name": "Distància posterior dreta"
+            },
+            "main_distance_center": {
+                "name": "Distància central"
+            },
+            "main_distance_left": {
+                "name": "Distància esquerra"
+            },
+            "main_distance_right": {
+                "name": "Distància dreta"
+            },
+            "main_distance_sub": {
+                "name": "Distància del subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Distància envoltant esquerra"
+            },
+            "main_distance_surround_right": {
+                "name": "Distància envoltant dreta"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Control del rang dinàmic Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Control del rang dinàmic DTS"
+            },
+            "main_ir_channel": {
+                "name": "Canal IR"
+            },
+            "main_level_back_left": {
+                "name": "Nivell de l'altaveu posterior esquerre"
+            },
+            "main_level_back_right": {
+                "name": "Nivell de l'altaveu posterior dret"
+            },
+            "main_level_center": {
+                "name": "Nivell de l'altaveu central"
+            },
+            "main_level_left": {
+                "name": "Nivell de l'altaveu esquerre"
+            },
+            "main_level_right": {
+                "name": "Nivell de l'altaveu dret"
+            },
+            "main_level_sub": {
+                "name": "Nivell del subwoofer"
+            },
+            "main_level_surround_left": {
+                "name": "Nivell de l'altaveu envoltant esquerre"
+            },
+            "main_level_surround_right": {
+                "name": "Nivell de l'altaveu envoltant dret"
+            },
+            "main_lip_sync_delay": {
+                "name": "Retard de sincronització labial"
+            },
+            "main_sleep": {
+                "name": "Temporitzador d'apagada"
+            },
+            "main_speaker_back_config1": {
+                "name": "Nombre d'altaveus posteriors"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Freqüència de tall dels altaveus posteriors"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Freqüència de tall de l'altaveu central"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Freqüència de tall dels altaveus frontals"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Freqüència de tall dels altaveus envoltants"
+            },
+            "main_subwoofer": {
+                "name": "Nombre de subwoofers"
+            },
+            "main_treble": {
+                "name": "Aguts"
+            },
+            "main_trigger1_delay": {
+                "name": "Retard del disparador 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Retard del disparador 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Retard del disparador 3"
+            },
+            "main_trim_center": {
+                "name": "Nivell d'ajust central"
+            },
+            "main_trim_sub": {
+                "name": "Nivell d'ajust del subwoofer"
+            },
+            "main_trim_surround": {
+                "name": "Nivell d'ajust envoltant"
+            },
+            "main_vfd_temp_line": {
+                "name": "Línia de temperatura del VFD"
+            },
+            "main_video_brightness": {
+                "name": "Brillantor del vídeo"
+            },
+            "main_video_contrast": {
+                "name": "Contrast del vídeo"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Nivell de realç de vores del vídeo"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Llindar de realç de vores del vídeo"
+            },
+            "main_video_noise_reduction": {
+                "name": "Reducció de soroll del vídeo"
+            },
+            "source_analog_gain": {
+                "name": "Guany analògic de la font {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Volum fix de la font {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Freqüència AM del sintonitzador"
+            },
+            "tuner_fm_frequency": {
+                "name": "Freqüència FM del sintonitzador"
+            },
+            "tuner_preset": {
+                "name": "Presintonia del sintonitzador"
+            },
+            "tuner_xm_channel": {
+                "name": "Canal XM del sintonitzador"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Entrada del disparador",
+                "state": {
+                    "all": "Tots",
+                    "main": "Principal",
+                    "zone2": "Zona 2",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_balance": {
+                "name": "Balanç",
+                "state": {
+                    "0": "Centre",
+                    "1_0l": "Esquerra −1 dB",
+                    "1_0r": "Dreta −1 dB",
+                    "1l": "Esquerra −1 dB",
+                    "1r": "Dreta −1 dB",
+                    "2_0l": "Esquerra −2 dB",
+                    "2_0r": "Dreta −2 dB",
+                    "2l": "Esquerra −2 dB",
+                    "2r": "Dreta −2 dB",
+                    "3_0l": "Esquerra −3 dB",
+                    "3_0r": "Dreta −3 dB",
+                    "3l": "Esquerra −3 dB",
+                    "3r": "Dreta −3 dB",
+                    "4_0l": "Esquerra −4 dB",
+                    "4_0r": "Dreta −4 dB",
+                    "4l": "Esquerra −4 dB",
+                    "4r": "Dreta −4 dB",
+                    "5_0l": "Esquerra −5 dB",
+                    "5_0r": "Dreta −5 dB",
+                    "5l": "Esquerra −5 dB",
+                    "5r": "Dreta −5 dB",
+                    "6_0l": "Esquerra −6 dB",
+                    "6_0r": "Dreta −6 dB",
+                    "6l": "Esquerra −6 dB",
+                    "6r": "Dreta −6 dB",
+                    "7_0l": "Esquerra −7 dB",
+                    "7_0r": "Dreta −7 dB",
+                    "7l": "Esquerra −7 dB",
+                    "7r": "Dreta −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Pantalla",
+                "state": {
+                    "on": "Sempre encès",
+                    "temp": "Temporal"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Mode d'escolta del senyal analògic",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Mode d'escolta Dolby estèreo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Mode d'escolta Dolby envoltant",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Mode d'escolta DTS estèreo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Mode d'escolta DTS envoltant",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Mode d'escolta PCM estèreo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Mode d'escolta PCM envoltant",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Mida dels altaveus posteriors",
+                "state": {
+                    "large": "Gran",
+                    "off": "OFF",
+                    "small": "Petit"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Mida de l'altaveu central",
+                "state": {
+                    "large": "Gran",
+                    "off": "OFF",
+                    "small": "Petit"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Mida dels altaveus frontals",
+                "state": {
+                    "large": "Gran",
+                    "off": "OFF",
+                    "small": "Petit"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Mida dels altaveus envoltants",
+                "state": {
+                    "large": "Gran",
+                    "off": "OFF",
+                    "small": "Petit"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Disparador 1",
+                "state": {
+                    "main": "Principal",
+                    "source": "Font",
+                    "zone2": "Zona 2",
+                    "zone234": "Zones 2, 3 i 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Disparador 2",
+                "state": {
+                    "main": "Principal",
+                    "source": "Font",
+                    "zone2": "Zona 2",
+                    "zone234": "Zones 2, 3 i 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Disparador 3",
+                "state": {
+                    "main": "Principal",
+                    "source": "Font",
+                    "zone2": "Zona 2",
+                    "zone234": "Zones 2, 3 i 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Pantalla VFD principal",
+                "state": {
+                    "on": "ON",
+                    "temp": "Temporal"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Línia 1 del VFD",
+                "state": {
+                    "audiocodec": "Còdec d'àudio",
+                    "audiosourceformat": "Format de la font d'àudio",
+                    "listeningmode": "Mode d'escolta",
+                    "mainsource": "Font principal",
+                    "off": "OFF",
+                    "volume": "Volum",
+                    "zone2source": "Font de la zona 2",
+                    "zone3source": "Font de la zona 3",
+                    "zone4source": "Font de la zona 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Línia 2 del VFD",
+                "state": {
+                    "audiocodec": "Còdec d'àudio",
+                    "audiosourceformat": "Format de la font d'àudio",
+                    "listeningmode": "Mode d'escolta",
+                    "mainsource": "Font principal",
+                    "off": "OFF",
+                    "volume": "Volum",
+                    "zone2source": "Font de la zona 2",
+                    "zone3source": "Font de la zona 3",
+                    "zone4source": "Font de la zona 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Mode de relació d'aspecte del vídeo",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Estirar",
+                    "zoom": "Zoom"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Relació d'aspecte del vídeo",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Mode de vídeo",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Freqüència de fotogrames del vídeo",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Resolució de vídeo",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Mode de visualització del volum",
+                "state": {
+                    "decibel": "Decibel",
+                    "percent": "Percentatge"
+                }
+            },
+            "source_volume_control": {
+                "name": "Control de volum de la font {source}",
+                "state": {
+                    "fixed": "Fix",
+                    "variable": "Variable"
+                }
+            },
+            "tuner_band": {
+                "name": "Banda del sintonitzador",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Versió del DSP"
+            },
+            "fpga_version": {
+                "name": "Versió de l'FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Canals d'àudio"
+            },
+            "main_audio_codec": {
+                "name": "Còdec d'àudio"
+            },
+            "main_audio_rate": {
+                "name": "Freqüència de mostreig d'àudio"
+            },
+            "main_bt_codec": {
+                "name": "Còdec Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Dispositiu Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Dispositiu receptor Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Estat del Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Versió del Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Mode de funcionament del Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Temperatura de l'amplificador esquerre"
+            },
+            "main_temp_amp_right": {
+                "name": "Temperatura de l'amplificador dret"
+            },
+            "main_video_bits": {
+                "name": "Profunditat de color del vídeo"
+            },
+            "main_video_color": {
+                "name": "Format de color del vídeo"
+            },
+            "main_video_resolution": {
+                "name": "Resolució de vídeo"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Servei DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Nom FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Text FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Nom del canal XM"
+            },
+            "tuner_xm_name": {
+                "name": "Nom XM"
+            },
+            "tuner_xm_title": {
+                "name": "Títol XM"
+            },
+            "uart_version": {
+                "name": "Versió UART"
+            },
+            "ui_ip": {
+                "name": "Adreça IP"
+            },
+            "ui_lcd_version": {
+                "name": "Versió LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "Adreça MAC Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "Adreça MAC Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Versió de la interfície"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Detecció automàtica"
+            },
+            "main_auto_standby": {
+                "name": "Espera automàtica"
+            },
+            "main_cec_audio": {
+                "name": "Àudio del sistema HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Control d'alimentació HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Canvi d'entrada HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Espera controlada"
+            },
+            "main_dimmer": {
+                "name": "Atenuador del VFD frontal"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Greus realçats"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo posteriors"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo central"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo frontals"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo envoltants"
+            },
+            "main_lcd_display": {
+                "name": "Pantalla LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Visualització de temperatura OSD"
+            },
+            "main_speaker": {
+                "name": "Sortida d'altaveus"
+            },
+            "main_speaker_a": {
+                "name": "Altaveus A"
+            },
+            "main_speaker_b": {
+                "name": "Altaveus B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Cinta 1"
+            },
+            "main_tone_defeat": {
+                "name": "Anul·lació del to"
+            },
+            "source_analog_bypass": {
+                "name": "Bypass analògic de la font {source}"
+            },
+            "source_auto_sense": {
+                "name": "Detecció automàtica de la font {source}"
+            },
+            "source_enabled": {
+                "name": "Font {source} activada"
+            },
+            "tuner_fm_mute": {
+                "name": "Silenci FM del sintonitzador"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Nom Bluetooth"
+            },
+            "source10_name": {
+                "name": "Nom de la font 10"
+            },
+            "source1_name": {
+                "name": "Nom de la font 1"
+            },
+            "source2_name": {
+                "name": "Nom de la font 2"
+            },
+            "source3_name": {
+                "name": "Nom de la font 3"
+            },
+            "source4_name": {
+                "name": "Nom de la font 4"
+            },
+            "source5_name": {
+                "name": "Nom de la font 5"
+            },
+            "source6_name": {
+                "name": "Nom de la font 6"
+            },
+            "source7_name": {
+                "name": "Nom de la font 7"
+            },
+            "source8_name": {
+                "name": "Nom de la font 8"
+            },
+            "source9_name": {
+                "name": "Nom de la font 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "El protocol binari que alguns dispositius NAD, com la sèrie D, utilitzen al port TCP 50001 actualment no és compatible."
+        },
+        "cannot_connect": {
+            "message": "No es pot connectar al dispositiu NAD a {url}."
+        },
+        "command_failed": {
+            "message": "No s'ha pogut enviar l'ordre: {error}"
+        },
+        "communication_error": {
+            "message": "Error en comunicar-se amb NAD {name}."
+        },
+        "device_not_found": {
+            "message": "No s'ha trobat el dispositiu {device_id}."
+        },
+        "downgrade_not_supported": {
+            "message": "Aquesta configuració es va crear amb una versió més recent de la integració NAD i aquesta versió no la pot utilitzar."
+        },
+        "invalid_command": {
+            "message": "Ordre no vàlida: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} no admet l'enviament de codis IR amb {setting}."
+        },
+        "not_same_device": {
+            "message": "El dispositiu al qual t'has connectat no és el mateix dispositiu NAD que es va configurar anteriorment."
+        },
+        "timeout_error": {
+            "message": "S'ha esgotat el temps de comunicació amb NAD {name}."
+        },
+        "unknown_error": {
+            "message": "Error desconegut: {error}"
+        },
+        "unknown_source": {
+            "message": "Font desconeguda {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} no és accessible."
+        },
+        "volume_range_unknown": {
+            "message": "Es desconeix el rang de volum del dispositiu, no es pot ajustar el volum."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "El dispositiu NAD {title} es va configurar amb una versió anterior d'aquesta integració personalitzada mitjançant el protocol TCP binari (p. ex. el D 7050). Aquesta integració personalitzada no admet aquest protocol, per tant el dispositiu no està disponible.\n\nElimina aquest dispositiu de la integració NAD. Per utilitzar el dispositiu amb la integració NAD integrada, desinstal·la aquesta integració personalitzada i configura el dispositiu en YAML.",
+            "title": "{title} utilitza un protocol no compatible"
+        },
+        "deprecated_yaml": {
+            "description": "Aquesta integració personalitzada no admet la configuració de NAD mitjançant YAML.\n\nLa teva configuració YAML existent s'ha importat automàticament a la interfície.\n\nElimina la configuració `nad` del fitxer configuration.yaml i reinicia Home Assistant per solucionar aquest problema.",
+            "title": "La configuració YAML de NAD no és compatible"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Aquesta integració personalitzada no admet la configuració de NAD mitjançant YAML. En importar la teva configuració YAML, no s'ha pogut accedir al dispositiu a {url}.\n\nAssegura't que el dispositiu és accessible i reinicia Home Assistant per tornar-ho a provar, o elimina la configuració `nad` del configuration.yaml i configura la integració mitjançant la interfície.",
+            "title": "La configuració YAML de NAD no és compatible"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "La teva configuració YAML de NAD utilitza `type: TCP`, que aquesta integració personalitzada no admet. Aquesta integració personalitzada substitueix la integració NAD integrada, per tant aquest dispositiu ja no està disponible.\n\nDesinstal·la la integració personalitzada NAD i reinicia Home Assistant per tornar a utilitzar la integració integrada.",
+            "title": "El protocol TCP de NAD no és compatible"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Canal 0 (codi de client 0x877C)",
+                "1": "Canal 1 (codi de client 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Envia una ordre al dispositiu NAD i en retorna la resposta.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "El dispositiu NAD al qual s'envia l'ordre.",
+                    "name": "Dispositiu"
+                },
+                "operator": {
+                    "description": "? per consultar, = per establir, + per augmentar, - per disminuir.",
+                    "name": "Operador"
+                },
+                "setting": {
+                    "description": "El paràmetre, com ara Main.Volume.",
+                    "name": "Ponent-se"
+                },
+                "value": {
+                    "description": "El valor, només s'utilitza amb l'operador =.",
+                    "name": "Valor"
+                }
+            },
+            "name": "Envia comanda"
+        },
+        "send_ir": {
+            "description": "Envia un codi IR al dispositiu NAD o a la zona mitjançant la connexió sèrie o de xarxa.",
+            "fields": {
+                "channel": {
+                    "description": "El canal IR pel qual s'envia el codi. Deixa-ho buit per enviar el codi sense seleccionar cap canal.",
+                    "name": "Canal"
+                },
+                "code": {
+                    "description": "El codi IR a enviar, en decimal.",
+                    "name": "Codi"
+                },
+                "device_id": {
+                    "description": "El dispositiu NAD o la zona a la qual s'envia el codi IR.",
+                    "name": "Dispositiu"
+                }
+            },
+            "name": "Envia un codi IR"
+        }
+    }
+}

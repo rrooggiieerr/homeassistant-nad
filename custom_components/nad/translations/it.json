@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Il dispositivo è già configurato",
+            "cannot_connect": "Impossibile connettersi"
+        },
+        "error": {
+            "cannot_connect": "Impossibile connettersi",
+            "not_same_device": "Il dispositivo a cui ti sei connesso non è lo stesso dispositivo NAD configurato in precedenza.",
+            "unknown": "Errore imprevisto"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Vuoi configurare {name}?\n\nHo dedicato molto tempo e impegno allo sviluppo e alla manutenzione di questa integrazione. Se la trovi utile, considera di sostenerne lo sviluppo [sponsorizzandomi su GitHub]({github_sponsors_url}) o [offrendomi un caffè ☕️]({buymeacoffee_url}).\n\nIl tuo supporto è molto apprezzato e mi aiuta a restare motivato a continuare a sviluppare e mantenere questa integrazione!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Porta seriale"
+                },
+                "data_description": {
+                    "serial_port": "La porta seriale a cui è collegato il dispositivo NAD, o un URL per la connessione telnet o un bridge seriale-rete (ad es. socket://192.0.2.1:23)."
+                },
+                "description": "Ho dedicato molto tempo e impegno allo sviluppo e alla manutenzione di questa integrazione. Se la trovi utile, considera di sostenerne lo sviluppo [sponsorizzandomi su GitHub]({github_sponsors_url}) o [offrendomi un caffè ☕️]({buymeacoffee_url}).\n\nIl tuo supporto è molto apprezzato e mi aiuta a restare motivato a continuare a sviluppare e mantenere questa integrazione!",
+                "title": "Riconfigura {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Porta seriale"
+                },
+                "data_description": {
+                    "serial_port": "La porta seriale a cui è collegato il dispositivo NAD, o un URL per la connessione telnet o un bridge seriale-rete (ad es. socket://192.0.2.1:23)."
+                },
+                "description": "Ho dedicato molto tempo e impegno allo sviluppo e alla manutenzione di questa integrazione. Se la trovi utile, considera di sostenerne lo sviluppo [sponsorizzandomi su GitHub]({github_sponsors_url}) o [offrendomi un caffè ☕️]({buymeacoffee_url}).\n\nIl tuo supporto è molto apprezzato e mi aiuta a restare motivato a continuare a sviluppare e mantenere questa integrazione!",
+                "title": "Connetti al dispositivo NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Amplificatore surriscaldato"
+            },
+            "main_audio_lock": {
+                "name": "Blocco audio"
+            },
+            "main_error_amp": {
+                "name": "Errore amplificatore"
+            },
+            "main_error_misc_left": {
+                "name": "Errore canale sinistro"
+            },
+            "main_error_misc_right": {
+                "name": "Errore canale destro"
+            },
+            "main_error_overload_left": {
+                "name": "Sovraccarico canale sinistro"
+            },
+            "main_error_overload_right": {
+                "name": "Sovraccarico canale destro"
+            },
+            "main_error_temp_left": {
+                "name": "Temperatura canale sinistro"
+            },
+            "main_error_temp_right": {
+                "name": "Temperatura canale destro"
+            },
+            "main_error_voltage": {
+                "name": "Errore di tensione"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Guasto rilevamento CA"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Protezione amplificatore sinistro"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Protezione amplificatore destro"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Guasto alimentatore"
+            },
+            "main_headphone": {
+                "name": "Cuffie"
+            },
+            "main_video_hdr": {
+                "name": "HDR video"
+            },
+            "main_video_lock": {
+                "name": "Blocco video"
+            },
+            "ui_upgrade_available": {
+                "name": "Aggiornamento firmware disponibile"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Offset Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Bassi"
+            },
+            "main_brightness": {
+                "name": "Luminosità dello schermo"
+            },
+            "main_center_dialog": {
+                "name": "Dialogo centrale"
+            },
+            "main_crossover": {
+                "name": "Frequenza di crossover subwoofer"
+            },
+            "main_dirac": {
+                "name": "Filtro Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Distanza posteriore sinistro"
+            },
+            "main_distance_back_right": {
+                "name": "Distanza posteriore destro"
+            },
+            "main_distance_center": {
+                "name": "Distanza centrale"
+            },
+            "main_distance_left": {
+                "name": "Distanza sinistro"
+            },
+            "main_distance_right": {
+                "name": "Distanza destro"
+            },
+            "main_distance_sub": {
+                "name": "Distanza subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Distanza surround sinistro"
+            },
+            "main_distance_surround_right": {
+                "name": "Distanza surround destro"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Controllo gamma dinamica Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Controllo gamma dinamica DTS"
+            },
+            "main_ir_channel": {
+                "name": "Canale IR"
+            },
+            "main_level_back_left": {
+                "name": "Livello diffusore posteriore sinistro"
+            },
+            "main_level_back_right": {
+                "name": "Livello diffusore posteriore destro"
+            },
+            "main_level_center": {
+                "name": "Livello diffusore centrale"
+            },
+            "main_level_left": {
+                "name": "Livello diffusore sinistro"
+            },
+            "main_level_right": {
+                "name": "Livello diffusore destro"
+            },
+            "main_level_sub": {
+                "name": "Livello subwoofer"
+            },
+            "main_level_surround_left": {
+                "name": "Livello diffusore surround sinistro"
+            },
+            "main_level_surround_right": {
+                "name": "Livello diffusore surround destro"
+            },
+            "main_lip_sync_delay": {
+                "name": "Ritardo sincronizzazione labiale"
+            },
+            "main_sleep": {
+                "name": "Timer di spegnimento"
+            },
+            "main_speaker_back_config1": {
+                "name": "Numero di diffusori posteriori"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Crossover diffusori posteriori"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Crossover diffusore centrale"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Crossover diffusori anteriori"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Crossover diffusori surround"
+            },
+            "main_subwoofer": {
+                "name": "Numero di subwoofer"
+            },
+            "main_treble": {
+                "name": "Alti"
+            },
+            "main_trigger1_delay": {
+                "name": "Ritardo trigger 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Ritardo trigger 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Ritardo trigger 3"
+            },
+            "main_trim_center": {
+                "name": "Livello trim centrale"
+            },
+            "main_trim_sub": {
+                "name": "Livello trim subwoofer"
+            },
+            "main_trim_surround": {
+                "name": "Livello trim surround"
+            },
+            "main_vfd_temp_line": {
+                "name": "Riga temperatura VFD"
+            },
+            "main_video_brightness": {
+                "name": "Luminosità video"
+            },
+            "main_video_contrast": {
+                "name": "Contrasto video"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Livello miglioramento bordi video"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Soglia miglioramento bordi video"
+            },
+            "main_video_noise_reduction": {
+                "name": "Riduzione rumore video"
+            },
+            "source_analog_gain": {
+                "name": "Guadagno analogico sorgente {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Volume fisso sorgente {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Frequenza AM sintonizzatore"
+            },
+            "tuner_fm_frequency": {
+                "name": "Frequenza FM sintonizzatore"
+            },
+            "tuner_preset": {
+                "name": "Preselezione sintonizzatore"
+            },
+            "tuner_xm_channel": {
+                "name": "Canale XM sintonizzatore"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Ingresso trigger",
+                "state": {
+                    "all": "Tutti",
+                    "main": "Principale",
+                    "zone2": "Zona 2",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_balance": {
+                "name": "Bilanciamento",
+                "state": {
+                    "0": "Centro",
+                    "1_0l": "Sinistra −1 dB",
+                    "1_0r": "Destra −1 dB",
+                    "1l": "Sinistra −1 dB",
+                    "1r": "Destra −1 dB",
+                    "2_0l": "Sinistra −2 dB",
+                    "2_0r": "Destra −2 dB",
+                    "2l": "Sinistra −2 dB",
+                    "2r": "Destra −2 dB",
+                    "3_0l": "Sinistra −3 dB",
+                    "3_0r": "Destra −3 dB",
+                    "3l": "Sinistra −3 dB",
+                    "3r": "Destra −3 dB",
+                    "4_0l": "Sinistra −4 dB",
+                    "4_0r": "Destra −4 dB",
+                    "4l": "Sinistra −4 dB",
+                    "4r": "Destra −4 dB",
+                    "5_0l": "Sinistra −5 dB",
+                    "5_0r": "Destra −5 dB",
+                    "5l": "Sinistra −5 dB",
+                    "5r": "Destra −5 dB",
+                    "6_0l": "Sinistra −6 dB",
+                    "6_0r": "Destra −6 dB",
+                    "6l": "Sinistra −6 dB",
+                    "6r": "Destra −6 dB",
+                    "7_0l": "Sinistra −7 dB",
+                    "7_0r": "Destra −7 dB",
+                    "7l": "Sinistra −7 dB",
+                    "7r": "Destra −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Display",
+                "state": {
+                    "on": "Sempre accesi",
+                    "temp": "Temporaneo"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Modalità di ascolto segnale analogico",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Modalità di ascolto Dolby stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Modalità di ascolto Dolby surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Modalità di ascolto DTS stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Modalità di ascolto DTS surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Modalità di ascolto PCM stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Modalità di ascolto PCM surround",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Dimensione diffusori posteriori",
+                "state": {
+                    "large": "Largo",
+                    "off": "Spento",
+                    "small": "Piccolo"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Dimensione diffusore centrale",
+                "state": {
+                    "large": "Largo",
+                    "off": "Spento",
+                    "small": "Piccolo"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Dimensione diffusori anteriori",
+                "state": {
+                    "large": "Largo",
+                    "off": "Spento",
+                    "small": "Piccolo"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Dimensione diffusori surround",
+                "state": {
+                    "large": "Largo",
+                    "off": "Spento",
+                    "small": "Piccolo"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Trigger 1",
+                "state": {
+                    "main": "Principale",
+                    "source": "Fonte",
+                    "zone2": "Zona 2",
+                    "zone234": "Zone 2, 3 e 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Trigger 2",
+                "state": {
+                    "main": "Principale",
+                    "source": "Fonte",
+                    "zone2": "Zona 2",
+                    "zone234": "Zone 2, 3 e 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Trigger 3",
+                "state": {
+                    "main": "Principale",
+                    "source": "Fonte",
+                    "zone2": "Zona 2",
+                    "zone234": "Zone 2, 3 e 4",
+                    "zone3": "Zona 3",
+                    "zone4": "Zona 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Display VFD principale",
+                "state": {
+                    "on": "Acceso",
+                    "temp": "Temporaneo"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Riga VFD 1",
+                "state": {
+                    "audiocodec": "Codec audio",
+                    "audiosourceformat": "Formato sorgente audio",
+                    "listeningmode": "Modalità di ascolto",
+                    "mainsource": "Sorgente principale",
+                    "off": "Spento",
+                    "volume": "Volume",
+                    "zone2source": "Sorgente zona 2",
+                    "zone3source": "Sorgente zona 3",
+                    "zone4source": "Sorgente zona 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Riga VFD 2",
+                "state": {
+                    "audiocodec": "Codec audio",
+                    "audiosourceformat": "Formato sorgente audio",
+                    "listeningmode": "Modalità di ascolto",
+                    "mainsource": "Sorgente principale",
+                    "off": "Spento",
+                    "volume": "Volume",
+                    "zone2source": "Sorgente zona 2",
+                    "zone3source": "Sorgente zona 3",
+                    "zone4source": "Sorgente zona 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Modalità rapporto d'aspetto video",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Allunga",
+                    "zoom": "Zoom"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Rapporto d'aspetto video",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Modalità video",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Frequenza fotogrammi video",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Risoluzione video",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Modalità visualizzazione volume",
+                "state": {
+                    "decibel": "Decibel",
+                    "percent": "Percento"
+                }
+            },
+            "source_volume_control": {
+                "name": "Controllo volume sorgente {source}",
+                "state": {
+                    "fixed": "Fisso",
+                    "variable": "Variabile"
+                }
+            },
+            "tuner_band": {
+                "name": "Banda sintonizzatore",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Versione DSP"
+            },
+            "fpga_version": {
+                "name": "Versione FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Canali audio"
+            },
+            "main_audio_codec": {
+                "name": "Codec audio"
+            },
+            "main_audio_rate": {
+                "name": "Frequenza di campionamento audio"
+            },
+            "main_bt_codec": {
+                "name": "Codec Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Dispositivo Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Dispositivo ricevitore Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Stato Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Versione Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Modalità di funzionamento Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Temperatura amplificatore sinistro"
+            },
+            "main_temp_amp_right": {
+                "name": "Temperatura amplificatore destro"
+            },
+            "main_video_bits": {
+                "name": "Profondità colore video"
+            },
+            "main_video_color": {
+                "name": "Formato colore video"
+            },
+            "main_video_resolution": {
+                "name": "Risoluzione video"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Servizio DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Nome FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Testo FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Nome canale XM"
+            },
+            "tuner_xm_name": {
+                "name": "Nome XM"
+            },
+            "tuner_xm_title": {
+                "name": "Titolo XM"
+            },
+            "uart_version": {
+                "name": "Versione UART"
+            },
+            "ui_ip": {
+                "name": "Indirizzo IP"
+            },
+            "ui_lcd_version": {
+                "name": "Versione LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "Indirizzo MAC Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "Indirizzo MAC Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Versione interfaccia"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Rilevamento automatico"
+            },
+            "main_auto_standby": {
+                "name": "Standby automatico"
+            },
+            "main_cec_audio": {
+                "name": "Audio di sistema HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Controllo accensione HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Commutazione ingresso HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Standby da controllo"
+            },
+            "main_dimmer": {
+                "name": "Dimmer VFD frontale"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Bassi potenziati"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo posteriori"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo centrale"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo anteriori"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo surround"
+            },
+            "main_lcd_display": {
+                "name": "Display LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Visualizzazione temperatura OSD"
+            },
+            "main_speaker": {
+                "name": "Uscita diffusori"
+            },
+            "main_speaker_a": {
+                "name": "Diffusori A"
+            },
+            "main_speaker_b": {
+                "name": "Diffusori B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Nastro 1"
+            },
+            "main_tone_defeat": {
+                "name": "Esclusione toni"
+            },
+            "source_analog_bypass": {
+                "name": "Bypass analogico sorgente {source}"
+            },
+            "source_auto_sense": {
+                "name": "Rilevamento automatico sorgente {source}"
+            },
+            "source_enabled": {
+                "name": "Sorgente {source} abilitata"
+            },
+            "tuner_fm_mute": {
+                "name": "Silenziamento FM sintonizzatore"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Nome Bluetooth"
+            },
+            "source10_name": {
+                "name": "Nome sorgente 10"
+            },
+            "source1_name": {
+                "name": "Nome sorgente 1"
+            },
+            "source2_name": {
+                "name": "Nome sorgente 2"
+            },
+            "source3_name": {
+                "name": "Nome sorgente 3"
+            },
+            "source4_name": {
+                "name": "Nome sorgente 4"
+            },
+            "source5_name": {
+                "name": "Nome sorgente 5"
+            },
+            "source6_name": {
+                "name": "Nome sorgente 6"
+            },
+            "source7_name": {
+                "name": "Nome sorgente 7"
+            },
+            "source8_name": {
+                "name": "Nome sorgente 8"
+            },
+            "source9_name": {
+                "name": "Nome sorgente 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Il protocollo binario che alcuni dispositivi NAD, come la serie D, utilizzano sulla porta TCP 50001 non è attualmente supportato."
+        },
+        "cannot_connect": {
+            "message": "Impossibile connettersi al dispositivo NAD su {url}."
+        },
+        "command_failed": {
+            "message": "Invio del comando non riuscito: {error}"
+        },
+        "communication_error": {
+            "message": "Errore di comunicazione con NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Dispositivo {device_id} non trovato."
+        },
+        "downgrade_not_supported": {
+            "message": "Questa configurazione è stata creata da una versione più recente dell'integrazione NAD e non può essere utilizzata da questa versione."
+        },
+        "invalid_command": {
+            "message": "Comando non valido: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} non supporta l'invio di codici IR con {setting}."
+        },
+        "not_same_device": {
+            "message": "Il dispositivo a cui ti sei connesso non è lo stesso dispositivo NAD configurato in precedenza."
+        },
+        "timeout_error": {
+            "message": "Timeout della comunicazione con NAD {name}."
+        },
+        "unknown_error": {
+            "message": "Errore sconosciuto: {error}"
+        },
+        "unknown_source": {
+            "message": "Sorgente sconosciuta {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} non è raggiungibile."
+        },
+        "volume_range_unknown": {
+            "message": "La gamma di volume del dispositivo è sconosciuta, il volume non può essere impostato."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Il dispositivo NAD {title} è stato configurato con una versione precedente di questa integrazione personalizzata utilizzando il protocollo TCP binario (ad es. il D 7050). Questo protocollo non è supportato da questa integrazione personalizzata, quindi il dispositivo non è disponibile.\n\nRimuovi questo dispositivo dall'integrazione NAD. Per utilizzare il dispositivo con l'integrazione NAD integrata, disinstalla questa integrazione personalizzata e configura il dispositivo in YAML.",
+            "title": "{title} utilizza un protocollo non supportato"
+        },
+        "deprecated_yaml": {
+            "description": "La configurazione di NAD tramite YAML non è supportata da questa integrazione personalizzata.\n\nLa tua configurazione YAML esistente è stata importata automaticamente nell'interfaccia.\n\nRimuovi la configurazione `nad` dal file configuration.yaml e riavvia Home Assistant per risolvere questo problema.",
+            "title": "La configurazione YAML di NAD non è supportata"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "La configurazione di NAD tramite YAML non è supportata da questa integrazione personalizzata. Durante l'importazione della tua configurazione YAML, il dispositivo su {url} non era raggiungibile.\n\nAssicurati che il dispositivo sia accessibile e riavvia Home Assistant per riprovare, oppure rimuovi la configurazione `nad` dal file configuration.yaml e configura l'integrazione tramite l'interfaccia.",
+            "title": "La configurazione YAML di NAD non è supportata"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "La tua configurazione YAML di NAD utilizza `type: TCP`, che non è supportato da questa integrazione personalizzata. Questa integrazione personalizzata sostituisce l'integrazione NAD integrata, quindi questo dispositivo non è più disponibile.\n\nDisinstalla l'integrazione personalizzata NAD e riavvia Home Assistant per utilizzare di nuovo l'integrazione integrata.",
+            "title": "Il protocollo TCP di NAD non è supportato"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Canale 0 (codice cliente 0x877C)",
+                "1": "Canale 1 (codice cliente 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Invia un comando al dispositivo NAD e restituisce la sua risposta.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Il dispositivo NAD a cui inviare il comando.",
+                    "name": "Dispositivo"
+                },
+                "operator": {
+                    "description": "? per interrogare, = per impostare, + per aumentare, - per diminuire.",
+                    "name": "Operatore"
+                },
+                "setting": {
+                    "description": "L'impostazione, ad esempio Main.Volume.",
+                    "name": "Tramontando"
+                },
+                "value": {
+                    "description": "Il valore, usato solo con l'operatore =.",
+                    "name": "Valore"
+                }
+            },
+            "name": "Invia comando"
+        },
+        "send_ir": {
+            "description": "Invia un codice IR al dispositivo NAD o alla zona tramite la connessione seriale o di rete.",
+            "fields": {
+                "channel": {
+                    "description": "Il canale IR su cui inviare il codice. Lascia vuoto per inviare il codice senza selezionare un canale.",
+                    "name": "Canale"
+                },
+                "code": {
+                    "description": "Il codice IR da inviare, in decimale.",
+                    "name": "Codice"
+                },
+                "device_id": {
+                    "description": "Il dispositivo NAD o la zona a cui inviare il codice IR.",
+                    "name": "Dispositivo"
+                }
+            },
+            "name": "Invia codice IR"
+        }
+    }
+}

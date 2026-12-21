@@ -1,7 +1,7 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Uređaj je već konfiguriran",
+            "already_configured": "Uređaj je već konfigurisan",
             "cannot_connect": "Povezivanje nije uspjelo"
         },
         "error": {
@@ -17,17 +17,17 @@
             },
             "reconfigure": {
                 "data": {
-                    "serial_port": "Serijski priključak"
+                    "serial_port": "Serijski port"
                 },
                 "data_description": {
                     "serial_port": "Serijski priključak na koji je spojen NAD uređaj ili URL za telnet vezu ili serijski mrežni most (npr. socket://192.0.2.1:23)."
                 },
                 "description": "Uložio sam mnogo vremena i truda u razvoj i održavanje ove integracije. Ako vam je korisna, razmislite o podršci njenom daljem razvoju tako što ćete [me sponzorisati na GitHubu]({github_sponsors_url}) ili [mi kupiti kafu ☕️]({buymeacoffee_url}).\n\nVaša podrška se veoma cijeni i pomaže mi da ostanem motivisan da nastavim razvijati i održavati ovu integraciju!",
-                "title": "Ponovno konfiguriraj {title}"
+                "title": "Ponovo konfiguriši {title}"
             },
             "user": {
                 "data": {
-                    "serial_port": "Serijski priključak"
+                    "serial_port": "Serijski port"
                 },
                 "data_description": {
                     "serial_port": "Serijski priključak na koji je spojen NAD uređaj ili URL za telnet vezu ili serijski mrežni most (npr. socket://192.0.2.1:23)."

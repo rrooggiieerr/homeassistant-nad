@@ -23,7 +23,7 @@
                     "serial_port": "Portul serial la care este conectat dispozitivul NAD sau o adresă URL pentru conexiunea telnet sau o punte serial-rețea (de ex. socket://192.0.2.1:23)."
                 },
                 "description": "Am investit mult timp și efort în dezvoltarea și întreținerea acestei integrări. Dacă o găsești utilă, te rog să iei în considerare susținerea dezvoltării ei în continuare [sponsorizându-mă pe GitHub]({github_sponsors_url}) sau [cumpărându-mi o cafea ☕️]({buymeacoffee_url}).\n\nSprijinul tău este foarte apreciat și mă ajută să rămân motivat să continui dezvoltarea și întreținerea acestei integrări!",
-                "title": "Reconfigurați {title}"
+                "title": "Reconfigurează {title}"
             },
             "user": {
                 "data": {

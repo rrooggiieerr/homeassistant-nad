@@ -23,7 +23,7 @@
                     "serial_port": "Sériový port, ke kterému je zařízení NAD připojeno, nebo URL pro připojení telnet nebo sériový síťový most (např. socket://192.0.2.1:23)."
                 },
                 "description": "Do vývoje a údržby této integrace jsem vložil spoustu času a úsilí. Pokud je pro vás užitečná, zvažte prosím podporu jejího dalšího vývoje tím, že [mě budete sponzorovat na GitHubu]({github_sponsors_url}) nebo [mi koupíte kávu ☕️]({buymeacoffee_url}).\n\nVaší podpory si velmi vážím a pomáhá mi zůstat motivovaný k dalšímu vývoji a údržbě této integrace!",
-                "title": "Znovu nastavit {title}"
+                "title": "Přenastavit {title}"
             },
             "user": {
                 "data": {

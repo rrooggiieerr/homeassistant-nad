@@ -23,7 +23,7 @@
                     "serial_port": "Nuoseklusis prievadas, prie kurio prijungtas NAD įrenginys, arba telnet ryšio ar nuosekliojo prievado–tinklo tilto URL (pvz., socket://192.0.2.1:23)."
                 },
                 "description": "Į šios integracijos kūrimą ir priežiūrą įdėjau daug laiko ir pastangų. Jei ji jums naudinga, apsvarstykite galimybę paremti tolesnį jos kūrimą [tapdami mano rėmėju „GitHub“]({github_sponsors_url}) arba [nupirkdami man kavos ☕️]({buymeacoffee_url}).\n\nLabai vertinu jūsų paramą – ji padeda man išlikti motyvuotam toliau kurti ir prižiūrėti šią integraciją!",
-                "title": "Iš naujo konfigūruoti {title}"
+                "title": "Perkonfigūruoti {title}"
             },
             "user": {
                 "data": {

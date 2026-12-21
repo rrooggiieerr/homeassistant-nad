@@ -17,7 +17,7 @@
             },
             "reconfigure": {
                 "data": {
-                    "serial_port": "Puerto serie"
+                    "serial_port": "Puerto serial"
                 },
                 "data_description": {
                     "serial_port": "El puerto serie al que está conectado el dispositivo NAD, o una URL para la conexión telnet o un puente serie a red (p. ej. socket://192.0.2.1:23)."
@@ -27,7 +27,7 @@
             },
             "user": {
                 "data": {
-                    "serial_port": "Puerto serie"
+                    "serial_port": "Puerto serial"
                 },
                 "data_description": {
                     "serial_port": "El puerto serie al que está conectado el dispositivo NAD, o una URL para la conexión telnet o un puente serie a red (p. ej. socket://192.0.2.1:23)."

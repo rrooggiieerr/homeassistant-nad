@@ -1,11 +1,11 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Az eszköz már be van állítva",
-            "cannot_connect": "Verbindung fehlgeschlagen"
+            "already_configured": "Toestel is reeds gekonfigureer",
+            "cannot_connect": "Kon nie koppel nie"
         },
         "error": {
-            "cannot_connect": "Verbindung fehlgeschlagen",
+            "cannot_connect": "Kon nie koppel nie",
             "not_same_device": "Die toestel waaraan jy gekoppel het, is nie dieselfde NAD-toestel wat voorheen opgestel is nie.",
             "unknown": "Váratlan hiba"
         },
@@ -23,7 +23,7 @@
                     "serial_port": "Die seriële poort waaraan die NAD-toestel gekoppel is, of 'n URL vir die telnet-verbinding of 'n seriële-na-netwerk-brug (bv. socket://192.0.2.1:23)."
                 },
                 "description": "Ek het baie tyd en moeite in die ontwikkeling en instandhouding van hierdie integrasie gesit. As jy dit nuttig vind, oorweeg dit asseblief om die verdere ontwikkeling te ondersteun deur [my op GitHub te borg]({github_sponsors_url}) of [vir my 'n koffie te koop ☕️]({buymeacoffee_url}).\n\nJou ondersteuning word baie waardeer en hou my gemotiveer om hierdie integrasie verder te ontwikkel en in stand te hou!",
-                "title": "Stel {title} weer op"
+                "title": "Herkonfigureer {title}"
             },
             "user": {
                 "data": {

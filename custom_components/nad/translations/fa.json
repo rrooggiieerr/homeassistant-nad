@@ -1,11 +1,11 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Dispositivo já esta configurado",
-            "cannot_connect": "Falha ao conectar"
+            "already_configured": "دستگاه از قبل پیکربندی شده است",
+            "cannot_connect": "اتصال ناموفق بود"
         },
         "error": {
-            "cannot_connect": "Falha ao conectar",
+            "cannot_connect": "اتصال ناموفق بود",
             "not_same_device": "دستگاهی که به آن متصل شدید همان دستگاه NAD که قبلاً پیکربندی شده بود نیست.",
             "unknown": "Erro inesperado"
         },

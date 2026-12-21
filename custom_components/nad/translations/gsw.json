@@ -23,7 +23,7 @@
                     "serial_port": "Die serielle Schnittstelle, an die das NAD-Gerät angeschlossen ist, oder eine URL für die Telnet-Verbindung oder eine Seriell-Netzwerk-Brücke (z. B. socket://192.0.2.1:23)."
                 },
                 "description": "Ich ha vill Ziit und Ufwand i d Entwicklig und Pflääg vo dere Integration gsteckt. Wenn du sie nützlich findsch, unterstütz bitte ihri Wiiterentwicklig, indem du [mich uf GitHub sponsersch]({github_sponsors_url}) oder [mir es Kafi spendiersch ☕️]({buymeacoffee_url}).\n\nDini Unterstützig wird sehr gschätzt und hilft mir, motiviert z bliibe, die Integration wiiter z entwickle und z pflääge!",
-                "title": "{title} neu konfigurieren"
+                "title": "{title} neu konfiguriere"
             },
             "user": {
                 "data": {

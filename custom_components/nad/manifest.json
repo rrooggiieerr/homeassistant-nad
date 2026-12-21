@@ -21,6 +21,6 @@
   "loggers": ["nad_serial"],
   "quality_scale": "platinum",
   "requirements": ["nad_serial==0.0.4rc3"],
-  "version": "0.1.5rc2",
+  "version": "0.1.5rc3",
   "zeroconf": [{ "name": "*(nad*", "type": "_telnet._tcp.local." }]
 }

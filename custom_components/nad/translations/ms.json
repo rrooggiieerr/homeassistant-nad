@@ -1,0 +1,927 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Peranti sudah dikonfigurasikan",
+            "cannot_connect": "Gagal menyambung"
+        },
+        "error": {
+            "cannot_connect": "Gagal menyambung",
+            "not_same_device": "Peranti yang anda sambungkan bukan peranti NAD yang sama yang telah dikonfigurasikan sebelum ini.",
+            "unknown": "Ralat yang tidak dijangka"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Adakah anda mahu menyediakan {name}?\n\nSaya telah meluangkan banyak masa dan usaha untuk membangunkan dan menyelenggara integrasi ini. Jika anda mendapati ia berguna, sila pertimbangkan untuk menyokong pembangunannya yang berterusan dengan [menaja saya di GitHub]({github_sponsors_url}) atau [membelanja saya secawan kopi ☕️]({buymeacoffee_url}).\n\nSokongan anda amat dihargai dan membantu saya kekal bermotivasi untuk terus membangunkan dan menyelenggara integrasi ini!",
+                "title": "{name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "serial_port": "Port bersiri"
+                },
+                "data_description": {
+                    "serial_port": "Port bersiri yang disambungkan pada peranti NAD, atau URL untuk sambungan telnet atau jambatan bersiri ke rangkaian (cth. socket://192.0.2.1:23)."
+                },
+                "description": "Saya telah meluangkan banyak masa dan usaha untuk membangunkan dan menyelenggara integrasi ini. Jika anda mendapati ia berguna, sila pertimbangkan untuk menyokong pembangunannya yang berterusan dengan [menaja saya di GitHub]({github_sponsors_url}) atau [membelanja saya secawan kopi ☕️]({buymeacoffee_url}).\n\nSokongan anda amat dihargai dan membantu saya kekal bermotivasi untuk terus membangunkan dan menyelenggara integrasi ini!",
+                "title": "Konfigurasikan semula {title}"
+            },
+            "user": {
+                "data": {
+                    "serial_port": "Port bersiri"
+                },
+                "data_description": {
+                    "serial_port": "Port bersiri yang disambungkan pada peranti NAD, atau URL untuk sambungan telnet atau jambatan bersiri ke rangkaian (cth. socket://192.0.2.1:23)."
+                },
+                "description": "Saya telah meluangkan banyak masa dan usaha untuk membangunkan dan menyelenggara integrasi ini. Jika anda mendapati ia berguna, sila pertimbangkan untuk menyokong pembangunannya yang berterusan dengan [menaja saya di GitHub]({github_sponsors_url}) atau [membelanja saya secawan kopi ☕️]({buymeacoffee_url}).\n\nSokongan anda amat dihargai dan membantu saya kekal bermotivasi untuk terus membangunkan dan menyelenggara integrasi ini!",
+                "title": "Sambung ke peranti NAD"
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "main_amp_overheat": {
+                "name": "Penguat terlampau panas"
+            },
+            "main_audio_lock": {
+                "name": "Kunci audio"
+            },
+            "main_error_amp": {
+                "name": "Ralat penguat"
+            },
+            "main_error_misc_left": {
+                "name": "Ralat saluran kiri"
+            },
+            "main_error_misc_right": {
+                "name": "Ralat saluran kanan"
+            },
+            "main_error_overload_left": {
+                "name": "Beban lampau saluran kiri"
+            },
+            "main_error_overload_right": {
+                "name": "Beban lampau saluran kanan"
+            },
+            "main_error_temp_left": {
+                "name": "Suhu saluran kiri"
+            },
+            "main_error_temp_right": {
+                "name": "Suhu saluran kanan"
+            },
+            "main_error_voltage": {
+                "name": "Ralat voltan"
+            },
+            "main_fatal_ac_detect": {
+                "name": "Kegagalan pengesanan AU"
+            },
+            "main_fatal_amp_protect_left": {
+                "name": "Perlindungan penguat kiri"
+            },
+            "main_fatal_amp_protect_right": {
+                "name": "Perlindungan penguat kanan"
+            },
+            "main_fatal_power_supply_bad": {
+                "name": "Kegagalan bekalan kuasa"
+            },
+            "main_headphone": {
+                "name": "Fon kepala"
+            },
+            "main_video_hdr": {
+                "name": "HDR video"
+            },
+            "main_video_lock": {
+                "name": "Kunci video"
+            },
+            "ui_upgrade_available": {
+                "name": "Naik taraf perisian tegar tersedia"
+            }
+        },
+        "number": {
+            "main_audyssey_offset": {
+                "name": "Ofset Audyssey Dynamic EQ"
+            },
+            "main_bass": {
+                "name": "Bes"
+            },
+            "main_brightness": {
+                "name": "Kecerahan paparan"
+            },
+            "main_center_dialog": {
+                "name": "Dialog tengah"
+            },
+            "main_crossover": {
+                "name": "Silang subwoofer"
+            },
+            "main_dirac": {
+                "name": "Penapis Dirac"
+            },
+            "main_distance_back_left": {
+                "name": "Jarak belakang kiri"
+            },
+            "main_distance_back_right": {
+                "name": "Jarak belakang kanan"
+            },
+            "main_distance_center": {
+                "name": "Jarak tengah"
+            },
+            "main_distance_left": {
+                "name": "Jarak kiri"
+            },
+            "main_distance_right": {
+                "name": "Jarak kanan"
+            },
+            "main_distance_sub": {
+                "name": "Jarak subwoofer"
+            },
+            "main_distance_surround_left": {
+                "name": "Jarak sekeliling kiri"
+            },
+            "main_distance_surround_right": {
+                "name": "Jarak sekeliling kanan"
+            },
+            "main_dolby_center_width": {
+                "name": "Dolby Center Width"
+            },
+            "main_dolby_dimension": {
+                "name": "Dolby Dimension"
+            },
+            "main_dolby_drc": {
+                "name": "Kawalan julat dinamik Dolby"
+            },
+            "main_dts_center_gain": {
+                "name": "DTS Center Gain"
+            },
+            "main_dts_drc": {
+                "name": "Kawalan julat dinamik DTS"
+            },
+            "main_ir_channel": {
+                "name": "Saluran IR"
+            },
+            "main_level_back_left": {
+                "name": "Tahap pembesar suara belakang kiri"
+            },
+            "main_level_back_right": {
+                "name": "Tahap pembesar suara belakang kanan"
+            },
+            "main_level_center": {
+                "name": "Tahap pembesar suara tengah"
+            },
+            "main_level_left": {
+                "name": "Tahap pembesar suara kiri"
+            },
+            "main_level_right": {
+                "name": "Tahap pembesar suara kanan"
+            },
+            "main_level_sub": {
+                "name": "Tahap subwoofer"
+            },
+            "main_level_surround_left": {
+                "name": "Tahap pembesar suara sekeliling kiri"
+            },
+            "main_level_surround_right": {
+                "name": "Tahap pembesar suara sekeliling kanan"
+            },
+            "main_lip_sync_delay": {
+                "name": "Lengah penyegerakan bibir"
+            },
+            "main_sleep": {
+                "name": "Pemasa tidur"
+            },
+            "main_speaker_back_config1": {
+                "name": "Bilangan pembesar suara belakang"
+            },
+            "main_speaker_back_frequency": {
+                "name": "Silang pembesar suara belakang"
+            },
+            "main_speaker_center_frequency": {
+                "name": "Silang pembesar suara tengah"
+            },
+            "main_speaker_front_frequency": {
+                "name": "Silang pembesar suara hadapan"
+            },
+            "main_speaker_surround_frequency": {
+                "name": "Silang pembesar suara sekeliling"
+            },
+            "main_subwoofer": {
+                "name": "Bilangan subwoofer"
+            },
+            "main_treble": {
+                "name": "Trebel"
+            },
+            "main_trigger1_delay": {
+                "name": "Lengah pencetus 1"
+            },
+            "main_trigger2_delay": {
+                "name": "Lengah pencetus 2"
+            },
+            "main_trigger3_delay": {
+                "name": "Lengah pencetus 3"
+            },
+            "main_trim_center": {
+                "name": "Tahap pelarasan tengah"
+            },
+            "main_trim_sub": {
+                "name": "Tahap pelarasan subwoofer"
+            },
+            "main_trim_surround": {
+                "name": "Tahap pelarasan sekeliling"
+            },
+            "main_vfd_temp_line": {
+                "name": "Baris suhu VFD"
+            },
+            "main_video_brightness": {
+                "name": "Kecerahan video"
+            },
+            "main_video_contrast": {
+                "name": "Kontras video"
+            },
+            "main_video_edge_enhancement_level": {
+                "name": "Tahap penambahbaikan tepi video"
+            },
+            "main_video_edge_enhancement_threshold": {
+                "name": "Ambang penambahbaikan tepi video"
+            },
+            "main_video_noise_reduction": {
+                "name": "Pengurangan hingar video"
+            },
+            "source_analog_gain": {
+                "name": "Gandaan analog sumber {source}"
+            },
+            "source_volume_fixed": {
+                "name": "Kelantangan tetap sumber {source}"
+            },
+            "tuner_am_frequency": {
+                "name": "Frekuensi AM penala"
+            },
+            "tuner_fm_frequency": {
+                "name": "Frekuensi FM penala"
+            },
+            "tuner_preset": {
+                "name": "Praset penala"
+            },
+            "tuner_xm_channel": {
+                "name": "Saluran XM penala"
+            }
+        },
+        "select": {
+            "main_auto_trigger": {
+                "name": "Input pencetus",
+                "state": {
+                    "all": "Semua",
+                    "main": "Utama",
+                    "zone2": "Zon 2",
+                    "zone3": "Zon 3",
+                    "zone4": "Zon 4"
+                }
+            },
+            "main_balance": {
+                "name": "Imbangan",
+                "state": {
+                    "0": "Tengah",
+                    "1_0l": "Kiri −1 dB",
+                    "1_0r": "Kanan −1 dB",
+                    "1l": "Kiri −1 dB",
+                    "1r": "Kanan −1 dB",
+                    "2_0l": "Kiri −2 dB",
+                    "2_0r": "Kanan −2 dB",
+                    "2l": "Kiri −2 dB",
+                    "2r": "Kanan −2 dB",
+                    "3_0l": "Kiri −3 dB",
+                    "3_0r": "Kanan −3 dB",
+                    "3l": "Kiri −3 dB",
+                    "3r": "Kanan −3 dB",
+                    "4_0l": "Kiri −4 dB",
+                    "4_0r": "Kanan −4 dB",
+                    "4l": "Kiri −4 dB",
+                    "4r": "Kanan −4 dB",
+                    "5_0l": "Kiri −5 dB",
+                    "5_0r": "Kanan −5 dB",
+                    "5l": "Kiri −5 dB",
+                    "5r": "Kanan −5 dB",
+                    "6_0l": "Kiri −6 dB",
+                    "6_0r": "Kanan −6 dB",
+                    "6l": "Kiri −6 dB",
+                    "6r": "Kanan −6 dB",
+                    "7_0l": "Kiri −7 dB",
+                    "7_0r": "Kanan −7 dB",
+                    "7l": "Kiri −7 dB",
+                    "7r": "Kanan −7 dB"
+                }
+            },
+            "main_display": {
+                "name": "Paparan",
+                "state": {
+                    "on": "Sentiasa hidup",
+                    "temp": "Sementara"
+                }
+            },
+            "main_listening_mode_analog": {
+                "name": "Mod pendengaran isyarat analog",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliigame": "Dolby Pro Logic II Game",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereo": "Stereo",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_stereo": {
+                "name": "Mod pendengaran Dolby stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dolby_surround": {
+                "name": "Mod pendengaran Dolby sekeliling",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_stereo": {
+                "name": "Mod pendengaran DTS stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_dts_surround": {
+                "name": "Mod pendengaran DTS sekeliling",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_stereo": {
+                "name": "Mod pendengaran PCM stereo",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_listening_mode_pcm_surround": {
+                "name": "Mod pendengaran PCM sekeliling",
+                "state": {
+                    "analogbypass": "Analog bypass",
+                    "dolbysurround": "Dolby Surround",
+                    "ears": "EARS",
+                    "enhancedstereo": "Enhanced stereo",
+                    "neo6cinema": "DTS Neo:6 Cinema",
+                    "neo6music": "DTS Neo:6 Music",
+                    "neuralx": "DTS Neural:X",
+                    "none": "None",
+                    "pliimovie": "Dolby Pro Logic II Movie",
+                    "pliimusic": "Dolby Pro Logic II Music",
+                    "prologic": "Dolby Pro Logic",
+                    "stereodownmix": "Stereo downmix",
+                    "surroundex": "Dolby Surround EX"
+                }
+            },
+            "main_speaker_back_config2": {
+                "name": "Saiz pembesar suara belakang",
+                "state": {
+                    "large": "Besar",
+                    "off": "Mati",
+                    "small": "Kecil"
+                }
+            },
+            "main_speaker_center_config": {
+                "name": "Saiz pembesar suara tengah",
+                "state": {
+                    "large": "Besar",
+                    "off": "Mati",
+                    "small": "Kecil"
+                }
+            },
+            "main_speaker_front_config": {
+                "name": "Saiz pembesar suara hadapan",
+                "state": {
+                    "large": "Besar",
+                    "off": "Mati",
+                    "small": "Kecil"
+                }
+            },
+            "main_speaker_surround_config": {
+                "name": "Saiz pembesar suara sekeliling",
+                "state": {
+                    "large": "Besar",
+                    "off": "Mati",
+                    "small": "Kecil"
+                }
+            },
+            "main_trigger1_out": {
+                "name": "Pencetus 1",
+                "state": {
+                    "main": "Utama",
+                    "source": "Sumber",
+                    "zone2": "Zon 2",
+                    "zone234": "Zon 2, 3 dan 4",
+                    "zone3": "Zon 3",
+                    "zone4": "Zon 4"
+                }
+            },
+            "main_trigger2_out": {
+                "name": "Pencetus 2",
+                "state": {
+                    "main": "Utama",
+                    "source": "Sumber",
+                    "zone2": "Zon 2",
+                    "zone234": "Zon 2, 3 dan 4",
+                    "zone3": "Zon 3",
+                    "zone4": "Zon 4"
+                }
+            },
+            "main_trigger3_out": {
+                "name": "Pencetus 3",
+                "state": {
+                    "main": "Utama",
+                    "source": "Sumber",
+                    "zone2": "Zon 2",
+                    "zone234": "Zon 2, 3 dan 4",
+                    "zone3": "Zon 3",
+                    "zone4": "Zon 4"
+                }
+            },
+            "main_vfd_display": {
+                "name": "Paparan VFD utama",
+                "state": {
+                    "on": "Hidup",
+                    "temp": "Sementara"
+                }
+            },
+            "main_vfd_line1": {
+                "name": "Baris VFD 1",
+                "state": {
+                    "audiocodec": "Kodek audio",
+                    "audiosourceformat": "Format sumber audio",
+                    "listeningmode": "Mod pendengaran",
+                    "mainsource": "Sumber utama",
+                    "off": "Mati",
+                    "volume": "Kelantangan",
+                    "zone2source": "Sumber zon 2",
+                    "zone3source": "Sumber zon 3",
+                    "zone4source": "Sumber zon 4"
+                }
+            },
+            "main_vfd_line2": {
+                "name": "Baris VFD 2",
+                "state": {
+                    "audiocodec": "Kodek audio",
+                    "audiosourceformat": "Format sumber audio",
+                    "listeningmode": "Mod pendengaran",
+                    "mainsource": "Sumber utama",
+                    "off": "Mati",
+                    "volume": "Kelantangan",
+                    "zone2source": "Sumber zon 2",
+                    "zone3source": "Sumber zon 3",
+                    "zone4source": "Sumber zon 4"
+                }
+            },
+            "main_video_aspect_mode": {
+                "name": "Mod nisbah aspek video",
+                "state": {
+                    "letterbox": "Letterbox",
+                    "stretch": "Regang",
+                    "zoom": "Zum"
+                }
+            },
+            "main_video_aspect_ratio": {
+                "name": "Nisbah aspek video",
+                "state": {
+                    "4_3": "4:3",
+                    "16_9": "16:9"
+                }
+            },
+            "main_video_mode": {
+                "name": "Mod video",
+                "state": {
+                    "ntsc": "NTSC",
+                    "pal": "PAL"
+                }
+            },
+            "main_video_rate": {
+                "name": "Kadar bingkai video",
+                "state": {
+                    "50": "50 Hz",
+                    "60": "60 Hz"
+                }
+            },
+            "main_video_resolution": {
+                "name": "Resolusi video",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
+            },
+            "main_volume_display_mode": {
+                "name": "Mod paparan kelantangan",
+                "state": {
+                    "decibel": "Desibel",
+                    "percent": "Peratus"
+                }
+            },
+            "source_volume_control": {
+                "name": "Kawalan kelantangan sumber {source}",
+                "state": {
+                    "fixed": "Tetap",
+                    "variable": "Boleh ubah"
+                }
+            },
+            "tuner_band": {
+                "name": "Jalur penala",
+                "state": {
+                    "am": "AM",
+                    "dab": "DAB",
+                    "fm": "FM",
+                    "xm": "XM"
+                }
+            }
+        },
+        "sensor": {
+            "dsp_version": {
+                "name": "Versi DSP"
+            },
+            "fpga_version": {
+                "name": "Versi FPGA"
+            },
+            "main_audio_channels": {
+                "name": "Saluran audio"
+            },
+            "main_audio_codec": {
+                "name": "Kodek audio"
+            },
+            "main_audio_rate": {
+                "name": "Kadar sampel audio"
+            },
+            "main_bt_codec": {
+                "name": "Kodek Bluetooth"
+            },
+            "main_bt_device": {
+                "name": "Peranti Bluetooth"
+            },
+            "main_bt_sink_device": {
+                "name": "Peranti penerima Bluetooth"
+            },
+            "main_bt_status": {
+                "name": "Status Bluetooth"
+            },
+            "main_bt_version": {
+                "name": "Versi Bluetooth"
+            },
+            "main_bt_work_mode": {
+                "name": "Mod kerja Bluetooth"
+            },
+            "main_temp_amp_left": {
+                "name": "Suhu penguat kiri"
+            },
+            "main_temp_amp_right": {
+                "name": "Suhu penguat kanan"
+            },
+            "main_video_bits": {
+                "name": "Kedalaman warna video"
+            },
+            "main_video_color": {
+                "name": "Format warna video"
+            },
+            "main_video_resolution": {
+                "name": "Resolusi video"
+            },
+            "tuner_dab_dls": {
+                "name": "DAB DLS"
+            },
+            "tuner_dab_service": {
+                "name": "Perkhidmatan DAB"
+            },
+            "tuner_fm_rdsname": {
+                "name": "Nama FM RDS"
+            },
+            "tuner_fm_rdstext": {
+                "name": "Teks FM RDS"
+            },
+            "tuner_xm_channel_name": {
+                "name": "Nama saluran XM"
+            },
+            "tuner_xm_name": {
+                "name": "Nama XM"
+            },
+            "tuner_xm_title": {
+                "name": "Tajuk XM"
+            },
+            "uart_version": {
+                "name": "Versi UART"
+            },
+            "ui_ip": {
+                "name": "Alamat IP"
+            },
+            "ui_lcd_version": {
+                "name": "Versi LCD"
+            },
+            "ui_mac_eth0": {
+                "name": "Alamat MAC Ethernet"
+            },
+            "ui_mac_wlan0": {
+                "name": "Alamat MAC Wi-Fi"
+            },
+            "ui_version": {
+                "name": "Versi antara muka"
+            }
+        },
+        "switch": {
+            "main_auto_sense": {
+                "name": "Pengesanan automatik"
+            },
+            "main_auto_standby": {
+                "name": "Siap sedia automatik"
+            },
+            "main_cec_audio": {
+                "name": "Audio sistem HDMI CEC"
+            },
+            "main_cec_power": {
+                "name": "Kawalan kuasa HDMI CEC"
+            },
+            "main_cec_switch": {
+                "name": "Pertukaran input HDMI CEC"
+            },
+            "main_control_standby": {
+                "name": "Siap sedia terkawal"
+            },
+            "main_dimmer": {
+                "name": "Pemalap VFD hadapan"
+            },
+            "main_dolby_panorama": {
+                "name": "Dolby Panorama"
+            },
+            "main_enhanced_bass": {
+                "name": "Bes dipertingkat"
+            },
+            "main_enhanced_stereo_back": {
+                "name": "Enhanced stereo belakang"
+            },
+            "main_enhanced_stereo_center": {
+                "name": "Enhanced stereo tengah"
+            },
+            "main_enhanced_stereo_front": {
+                "name": "Enhanced stereo hadapan"
+            },
+            "main_enhanced_stereo_surround": {
+                "name": "Enhanced stereo sekeliling"
+            },
+            "main_lcd_display": {
+                "name": "Paparan LCD"
+            },
+            "main_osd_temp_display": {
+                "name": "Paparan suhu OSD"
+            },
+            "main_speaker": {
+                "name": "Output pembesar suara"
+            },
+            "main_speaker_a": {
+                "name": "Pembesar suara A"
+            },
+            "main_speaker_b": {
+                "name": "Pembesar suara B"
+            },
+            "main_speaker_sub": {
+                "name": "Subwoofer"
+            },
+            "main_tape1": {
+                "name": "Pita 1"
+            },
+            "main_tone_defeat": {
+                "name": "Pintasan kawalan nada"
+            },
+            "source_analog_bypass": {
+                "name": "Pintasan analog sumber {source}"
+            },
+            "source_auto_sense": {
+                "name": "Pengesanan automatik sumber {source}"
+            },
+            "source_enabled": {
+                "name": "Sumber {source} didayakan"
+            },
+            "tuner_fm_mute": {
+                "name": "Senyap FM penala"
+            }
+        },
+        "text": {
+            "main_bt_name": {
+                "name": "Nama Bluetooth"
+            },
+            "source10_name": {
+                "name": "Nama sumber 10"
+            },
+            "source1_name": {
+                "name": "Nama sumber 1"
+            },
+            "source2_name": {
+                "name": "Nama sumber 2"
+            },
+            "source3_name": {
+                "name": "Nama sumber 3"
+            },
+            "source4_name": {
+                "name": "Nama sumber 4"
+            },
+            "source5_name": {
+                "name": "Nama sumber 5"
+            },
+            "source6_name": {
+                "name": "Nama sumber 6"
+            },
+            "source7_name": {
+                "name": "Nama sumber 7"
+            },
+            "source8_name": {
+                "name": "Nama sumber 8"
+            },
+            "source9_name": {
+                "name": "Nama sumber 9"
+            }
+        }
+    },
+    "exceptions": {
+        "binary_protocol_not_supported": {
+            "message": "Protokol perduaan yang digunakan oleh sesetengah peranti NAD, seperti siri D, pada port TCP 50001 tidak disokong pada masa ini."
+        },
+        "cannot_connect": {
+            "message": "Tidak dapat menyambung ke peranti NAD di {url}."
+        },
+        "command_failed": {
+            "message": "Gagal menghantar arahan: {error}"
+        },
+        "communication_error": {
+            "message": "Ralat semasa berkomunikasi dengan NAD {name}."
+        },
+        "device_not_found": {
+            "message": "Peranti {device_id} tidak ditemui."
+        },
+        "downgrade_not_supported": {
+            "message": "Konfigurasi ini dibuat oleh versi integrasi NAD yang lebih baharu dan tidak boleh digunakan oleh versi ini."
+        },
+        "invalid_command": {
+            "message": "Arahan tidak sah: {error}"
+        },
+        "ir_not_supported": {
+            "message": "{name} tidak menyokong penghantaran kod IR dengan {setting}."
+        },
+        "not_same_device": {
+            "message": "Peranti yang anda sambungkan bukan peranti NAD yang sama yang telah dikonfigurasikan sebelum ini."
+        },
+        "timeout_error": {
+            "message": "Komunikasi dengan NAD {name} tamat masa."
+        },
+        "unknown_error": {
+            "message": "Ralat tidak diketahui: {error}"
+        },
+        "unknown_source": {
+            "message": "Sumber tidak diketahui {source}."
+        },
+        "unreachable": {
+            "message": "NAD {name} tidak dapat dicapai."
+        },
+        "volume_range_unknown": {
+            "message": "Julat kelantangan peranti tidak diketahui, kelantangan tidak dapat ditetapkan."
+        }
+    },
+    "issues": {
+        "binary_protocol_not_supported": {
+            "description": "Peranti NAD {title} telah dikonfigurasikan dengan versi awal integrasi tersuai ini menggunakan protokol TCP perduaan (cth. D 7050). Protokol ini tidak disokong oleh integrasi tersuai ini, jadi peranti tidak tersedia.\n\nAlih keluar peranti ini daripada integrasi NAD. Untuk menggunakan peranti dengan integrasi NAD terbina dalam, nyahpasang integrasi tersuai ini dan konfigurasikan peranti dalam YAML.",
+            "title": "{title} menggunakan protokol yang tidak disokong"
+        },
+        "deprecated_yaml": {
+            "description": "Mengkonfigurasi NAD menggunakan YAML tidak disokong oleh integrasi tersuai ini.\n\nKonfigurasi YAML sedia ada anda telah diimport ke antara muka pengguna secara automatik.\n\nAlih keluar konfigurasi `nad` daripada fail configuration.yaml anda dan mulakan semula Home Assistant untuk membetulkan isu ini.",
+            "title": "Konfigurasi YAML NAD tidak disokong"
+        },
+        "deprecated_yaml_import_issue_cannot_connect": {
+            "description": "Mengkonfigurasi NAD menggunakan YAML tidak disokong oleh integrasi tersuai ini. Semasa mengimport konfigurasi YAML anda, peranti di {url} tidak dapat dicapai.\n\nPastikan peranti boleh dicapai dan mulakan semula Home Assistant untuk mencuba lagi, atau alih keluar konfigurasi `nad` daripada configuration.yaml anda dan sediakan integrasi melalui antara muka pengguna.",
+            "title": "Konfigurasi YAML NAD tidak disokong"
+        },
+        "yaml_tcp_not_supported": {
+            "description": "Konfigurasi YAML NAD anda menggunakan `type: TCP`, yang tidak disokong oleh integrasi tersuai ini. Integrasi tersuai ini menggantikan integrasi NAD terbina dalam, jadi peranti ini tidak lagi tersedia.\n\nNyahpasang integrasi tersuai NAD dan mulakan semula Home Assistant untuk menggunakan integrasi terbina dalam semula.",
+            "title": "Protokol TCP NAD tidak disokong"
+        }
+    },
+    "selector": {
+        "channel": {
+            "options": {
+                "0": "Saluran 0 (kod pelanggan 0x877C)",
+                "1": "Saluran 1 (kod pelanggan 0x860F)"
+            }
+        }
+    },
+    "services": {
+        "send_command": {
+            "description": "Menghantar arahan ke peranti NAD dan mengembalikan responsnya.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Peranti NAD untuk dihantar arahan.",
+                    "name": "Peranti"
+                },
+                "operator": {
+                    "description": "? untuk bertanya, = untuk menetapkan, + untuk menaikkan, - untuk menurunkan.",
+                    "name": "Operator"
+                },
+                "setting": {
+                    "description": "Tetapan, seperti Main.Volume.",
+                    "name": "Tetapan"
+                },
+                "value": {
+                    "description": "Nilai, hanya digunakan dengan operator =.",
+                    "name": "Nilai"
+                }
+            },
+            "name": "Hantar arahan"
+        },
+        "send_ir": {
+            "description": "Menghantar kod IR ke peranti NAD atau zon melalui sambungan bersiri atau rangkaian.",
+            "fields": {
+                "channel": {
+                    "description": "Saluran IR untuk menghantar kod. Biarkan kosong untuk menghantar kod tanpa memilih saluran.",
+                    "name": "Saluran"
+                },
+                "code": {
+                    "description": "Kod IR untuk dihantar, dalam perpuluhan.",
+                    "name": "Kod"
+                },
+                "device_id": {
+                    "description": "Peranti NAD atau zon untuk dihantar kod IR.",
+                    "name": "Peranti"
+                }
+            },
+            "name": "Hantar kod IR"
+        }
+    }
+}

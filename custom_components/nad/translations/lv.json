@@ -743,7 +743,7 @@
                 "name": "LCD displejs"
             },
             "main_osd_temp_display": {
-                "name": "OSD temperatūras rādījums"
+                "name": "Ekrāna displejs"
             },
             "main_speaker": {
                 "name": "Skaļruņu izeja"

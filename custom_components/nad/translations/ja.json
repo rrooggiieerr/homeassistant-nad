@@ -743,7 +743,7 @@
                 "name": "LCD ディスプレイ"
             },
             "main_osd_temp_display": {
-                "name": "OSD 温度表示"
+                "name": "オンスクリーン表示"
             },
             "main_speaker": {
                 "name": "スピーカー出力"

@@ -743,7 +743,7 @@
                 "name": "LCD-skjár"
             },
             "main_osd_temp_display": {
-                "name": "Hitabirting OSD"
+                "name": "Skjáyfirlag"
             },
             "main_speaker": {
                 "name": "Hátalaraúttak"

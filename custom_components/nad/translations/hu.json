@@ -743,7 +743,7 @@
                 "name": "LCD-kijelző"
             },
             "main_osd_temp_display": {
-                "name": "OSD hőmérséklet-kijelzés"
+                "name": "Képernyőkijelzés"
             },
             "main_speaker": {
                 "name": "Hangszórókimenet"

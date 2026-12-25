@@ -743,7 +743,7 @@
                 "name": "شاشة LCD"
             },
             "main_osd_temp_display": {
-                "name": "عرض الحرارة على الشاشة OSD"
+                "name": "العرض على الشاشة"
             },
             "main_speaker": {
                 "name": "خرج السماعات"

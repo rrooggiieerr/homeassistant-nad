@@ -743,7 +743,7 @@
                 "name": "LCD-skjerm"
             },
             "main_osd_temp_display": {
-                "name": "OSD-temperaturvising"
+                "name": "Skjermvising"
             },
             "main_speaker": {
                 "name": "Høgtalarutgang"

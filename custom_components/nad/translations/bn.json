@@ -743,7 +743,7 @@
                 "name": "LCD ডিসপ্লে"
             },
             "main_osd_temp_display": {
-                "name": "OSD তাপমাত্রা প্রদর্শন"
+                "name": "অন-স্ক্রিন ডিসপ্লে"
             },
             "main_speaker": {
                 "name": "স্পিকার আউটপুট"

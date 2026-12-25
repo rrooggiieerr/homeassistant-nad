@@ -743,7 +743,7 @@
                 "name": "LCD էկրան"
             },
             "main_osd_temp_display": {
-                "name": "OSD ջերմաստիճանի ցուցադրում"
+                "name": "Էկրանային ցուցադրում"
             },
             "main_speaker": {
                 "name": "Բարձրախոսների ելք"

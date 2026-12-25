@@ -743,7 +743,7 @@
                 "name": "LCD-näyttö"
             },
             "main_osd_temp_display": {
-                "name": "OSD-lämpötilanäyttö"
+                "name": "Näyttövalikko"
             },
             "main_speaker": {
                 "name": "Kaiutinlähtö"

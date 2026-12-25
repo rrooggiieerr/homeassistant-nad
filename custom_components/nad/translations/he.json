@@ -743,7 +743,7 @@
                 "name": "תצוגת LCD"
             },
             "main_osd_temp_display": {
-                "name": "תצוגת טמפרטורה ב-OSD"
+                "name": "תצוגה על המסך"
             },
             "main_speaker": {
                 "name": "יציאת רמקולים"

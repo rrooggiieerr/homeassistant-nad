@@ -743,7 +743,7 @@
                 "name": "Οθόνη LCD"
             },
             "main_osd_temp_display": {
-                "name": "Εμφάνιση θερμοκρασίας OSD"
+                "name": "Ενδείξεις οθόνης"
             },
             "main_speaker": {
                 "name": "Έξοδος ηχείων"

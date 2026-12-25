@@ -743,7 +743,7 @@
                 "name": "LCD ეკრანი"
             },
             "main_osd_temp_display": {
-                "name": "OSD ტემპერატურის ჩვენება"
+                "name": "ეკრანზე ჩვენება"
             },
             "main_speaker": {
                 "name": "დინამიკების გამოსასვლელი"

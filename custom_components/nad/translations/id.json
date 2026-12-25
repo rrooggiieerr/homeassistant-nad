@@ -743,7 +743,7 @@
                 "name": "Layar LCD"
             },
             "main_osd_temp_display": {
-                "name": "Tampilan suhu OSD"
+                "name": "Tampilan di layar"
             },
             "main_speaker": {
                 "name": "Keluaran speaker"

@@ -743,7 +743,7 @@
                 "name": "Дисплей LCD"
             },
             "main_osd_temp_display": {
-                "name": "Відображення температури OSD"
+                "name": "Екранне меню"
             },
             "main_speaker": {
                 "name": "Вихід на гучномовці"

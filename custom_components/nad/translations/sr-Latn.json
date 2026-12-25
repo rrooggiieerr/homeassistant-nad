@@ -743,7 +743,7 @@
                 "name": "LCD ekran"
             },
             "main_osd_temp_display": {
-                "name": "OSD prikaz temperature"
+                "name": "Prikaz na ekranu"
             },
             "main_speaker": {
                 "name": "Izlaz za zvučnike"

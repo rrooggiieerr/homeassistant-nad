@@ -743,7 +743,7 @@
                 "name": "Afișaj LCD"
             },
             "main_osd_temp_display": {
-                "name": "Afișare temperatură OSD"
+                "name": "Afișare pe ecran"
             },
             "main_speaker": {
                 "name": "Ieșire boxe"

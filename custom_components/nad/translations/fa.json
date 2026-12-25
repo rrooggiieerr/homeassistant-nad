@@ -743,7 +743,7 @@
                 "name": "نمایشگر LCD"
             },
             "main_osd_temp_display": {
-                "name": "نمایش دمای OSD"
+                "name": "نمایش روی صفحه"
             },
             "main_speaker": {
                 "name": "خروجی بلندگو"

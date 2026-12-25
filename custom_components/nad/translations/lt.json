@@ -743,7 +743,7 @@
                 "name": "LCD ekranas"
             },
             "main_osd_temp_display": {
-                "name": "OSD temperatūros rodymas"
+                "name": "Rodymas ekrane"
             },
             "main_speaker": {
                 "name": "Garsiakalbių išvestis"

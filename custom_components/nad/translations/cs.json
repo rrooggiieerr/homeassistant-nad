@@ -743,7 +743,7 @@
                 "name": "Displej LCD"
             },
             "main_osd_temp_display": {
-                "name": "Zobrazení teploty OSD"
+                "name": "Zobrazení na obrazovce"
             },
             "main_speaker": {
                 "name": "Výstup reproduktorů"

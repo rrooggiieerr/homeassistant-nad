@@ -743,7 +743,7 @@
                 "name": "LCD 顯示器"
             },
             "main_osd_temp_display": {
-                "name": "OSD 溫度顯示"
+                "name": "螢幕顯示"
             },
             "main_speaker": {
                 "name": "喇叭輸出"

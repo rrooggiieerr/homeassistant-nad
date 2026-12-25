@@ -743,7 +743,7 @@
                 "name": "Afficheur LCD"
             },
             "main_osd_temp_display": {
-                "name": "Affichage de la température OSD"
+                "name": "Affichage à l'écran"
             },
             "main_speaker": {
                 "name": "Sortie enceintes"

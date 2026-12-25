@@ -743,7 +743,7 @@
                 "name": "Màn hình LCD"
             },
             "main_osd_temp_display": {
-                "name": "Hiển thị nhiệt độ OSD"
+                "name": "Hiển thị trên màn hình"
             },
             "main_speaker": {
                 "name": "Đầu ra loa"

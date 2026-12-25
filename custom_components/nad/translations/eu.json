@@ -743,7 +743,7 @@
                 "name": "LCD pantaila"
             },
             "main_osd_temp_display": {
-                "name": "OSD tenperatura-bistaratzea"
+                "name": "Pantailako bistaratzea"
             },
             "main_speaker": {
                 "name": "Bozgorailuen irteera"

@@ -743,7 +743,7 @@
                 "name": "LCD-ekraan"
             },
             "main_osd_temp_display": {
-                "name": "OSD temperatuuri kuvamine"
+                "name": "Ekraanikuva"
             },
             "main_speaker": {
                 "name": "Kõlariväljund"

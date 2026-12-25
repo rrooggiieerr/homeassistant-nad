@@ -743,7 +743,7 @@
                 "name": "LCD-skerm"
             },
             "main_osd_temp_display": {
-                "name": "OSD-temperatuurvertoning"
+                "name": "Skermvertoning"
             },
             "main_speaker": {
                 "name": "Luidsprekeruitset"

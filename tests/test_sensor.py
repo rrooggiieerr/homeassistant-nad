@@ -1,6 +1,7 @@
 """Tests for the NAD sensors."""
 
 from collections.abc import Generator
+from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from nad_serial import NADReceiver, NADTuner
@@ -8,12 +9,16 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.nad.const import DOMAIN
-from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
-from homeassistant.const import Platform
+from homeassistant.components.sensor import (
+    ATTR_OPTIONS,
+    DOMAIN as SENSOR_DOMAIN,
+    SensorDeviceClass,
+)
+from homeassistant.const import ATTR_DEVICE_CLASS, STATE_UNKNOWN, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from . import SERIAL_NUMBER, setup_integration
+from . import SERIAL_NUMBER, configure_device, push_update, setup_integration
 
 SETTING_CONFIGS = {
     "dsp.version": {"operators": "?", "type": "string"},
@@ -133,3 +138,42 @@ async def test_state(
     assert entity_id
     assert (state := hass.states.get(entity_id))
     assert state.state == "1.2.3"
+
+
+@pytest.mark.usefixtures("mock_connect", "entity_registry_enabled_by_default")
+async def test_enum_state(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_nad_device: MagicMock,
+) -> None:
+    """Test a read-only enum setting is a sensor, with slugified options."""
+    setting = "Main.Video.Resolution"
+    setting_values: dict[str, Any] = {setting.lower(): "1920x1080p24"}
+    configure_device(
+        mock_nad_device,
+        {
+            setting.lower(): {
+                "operators": "?",
+                "type": "enum",
+                "values": ["1280x720p50", "1920x1080p24"],
+            }
+        },
+        setting_values,
+    )
+    await setup_integration(hass, mock_rs232_config_entry)
+
+    entity_id = entity_registry.async_get_entity_id(
+        SENSOR_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-{setting.lower()}"
+    )
+    assert entity_id
+    assert (state := hass.states.get(entity_id))
+    assert state.state == "1920x1080p24"
+    assert state.attributes[ATTR_DEVICE_CLASS] == SensorDeviceClass.ENUM
+    assert state.attributes[ATTR_OPTIONS] == ["1280x720p50", "1920x1080p24"]
+
+    # Without a value, and with one that isn't one of the values of the setting
+    for value in (None, "640x480p60"):
+        await push_update(hass, mock_nad_device, setting_values, setting, value)
+        assert (state := hass.states.get(entity_id))
+        assert state.state == STATE_UNKNOWN

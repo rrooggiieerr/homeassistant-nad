@@ -678,7 +678,27 @@
                 "name": "Formato de color de vídeo"
             },
             "main_video_resolution": {
-                "name": "Resolución de vídeo"
+                "name": "Resolución de vídeo",
+                "state": {
+                    "480i": "480i",
+                    "480p": "480p",
+                    "576i": "576i",
+                    "576p": "576p",
+                    "720p": "720p",
+                    "720x480i60": "720x480i 60 Hz",
+                    "720x480p60": "720x480p 60 Hz",
+                    "720x576i50": "720x576i 50 Hz",
+                    "720x576p50": "720x576p 50 Hz",
+                    "1080i": "1080i",
+                    "1080p": "1080p",
+                    "1280x720p50": "1280x720p 50 Hz",
+                    "1280x720p60": "1280x720p 60 Hz",
+                    "1920x1080i50": "1920x1080i 50 Hz",
+                    "1920x1080i60": "1920x1080i 60 Hz",
+                    "1920x1080p24": "1920x1080p 24 Hz",
+                    "1920x1080p50": "1920x1080p 50 Hz",
+                    "1920x1080p60": "1920x1080p 60 Hz"
+                }
             },
             "source_input": {
                 "name": "Entrada de la fuente {source}"

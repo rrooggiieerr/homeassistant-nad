@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Deŝovo de Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Ekvilibro"
+            },
             "main_bass": {
                 "name": "Basoj"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zono 2",
                     "zone3": "Zono 3",
                     "zone4": "Zono 4"
-                }
-            },
-            "main_balance": {
-                "name": "Ekvilibro",
-                "state": {
-                    "0": "Centro",
-                    "1_0l": "Maldekstre −1 dB",
-                    "1_0r": "Dekstre −1 dB",
-                    "1l": "Maldekstre −1 dB",
-                    "1r": "Dekstre −1 dB",
-                    "2_0l": "Maldekstre −2 dB",
-                    "2_0r": "Dekstre −2 dB",
-                    "2l": "Maldekstre −2 dB",
-                    "2r": "Dekstre −2 dB",
-                    "3_0l": "Maldekstre −3 dB",
-                    "3_0r": "Dekstre −3 dB",
-                    "3l": "Maldekstre −3 dB",
-                    "3r": "Dekstre −3 dB",
-                    "4_0l": "Maldekstre −4 dB",
-                    "4_0r": "Dekstre −4 dB",
-                    "4l": "Maldekstre −4 dB",
-                    "4r": "Dekstre −4 dB",
-                    "5_0l": "Maldekstre −5 dB",
-                    "5_0r": "Dekstre −5 dB",
-                    "5l": "Maldekstre −5 dB",
-                    "5r": "Dekstre −5 dB",
-                    "6_0l": "Maldekstre −6 dB",
-                    "6_0r": "Dekstre −6 dB",
-                    "6l": "Maldekstre −6 dB",
-                    "6r": "Dekstre −6 dB",
-                    "7_0l": "Maldekstre −7 dB",
-                    "7_0r": "Dekstre −7 dB",
-                    "7l": "Maldekstre −7 dB",
-                    "7r": "Dekstre −7 dB"
                 }
             },
             "main_bt_mode": {

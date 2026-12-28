@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ-afwyking"
             },
+            "main_balance": {
+                "name": "Balans"
+            },
             "main_bass": {
                 "name": "Bas"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Sone 2",
                     "zone3": "Sone 3",
                     "zone4": "Sone 4"
-                }
-            },
-            "main_balance": {
-                "name": "Balans",
-                "state": {
-                    "0": "Middel",
-                    "1_0l": "Links −1 dB",
-                    "1_0r": "Regs −1 dB",
-                    "1l": "Links −1 dB",
-                    "1r": "Regs −1 dB",
-                    "2_0l": "Links −2 dB",
-                    "2_0r": "Regs −2 dB",
-                    "2l": "Links −2 dB",
-                    "2r": "Regs −2 dB",
-                    "3_0l": "Links −3 dB",
-                    "3_0r": "Regs −3 dB",
-                    "3l": "Links −3 dB",
-                    "3r": "Regs −3 dB",
-                    "4_0l": "Links −4 dB",
-                    "4_0r": "Regs −4 dB",
-                    "4l": "Links −4 dB",
-                    "4r": "Regs −4 dB",
-                    "5_0l": "Links −5 dB",
-                    "5_0r": "Regs −5 dB",
-                    "5l": "Links −5 dB",
-                    "5r": "Regs −5 dB",
-                    "6_0l": "Links −6 dB",
-                    "6_0r": "Regs −6 dB",
-                    "6l": "Links −6 dB",
-                    "6r": "Regs −6 dB",
-                    "7_0l": "Links −7 dB",
-                    "7_0r": "Regs −7 dB",
-                    "7l": "Links −7 dB",
-                    "7r": "Regs −7 dB"
                 }
             },
             "main_bt_mode": {

@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Compensación de Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Balance"
+            },
             "main_bass": {
                 "name": "Graves"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zona 2",
                     "zone3": "Zona 3",
                     "zone4": "Zona 4"
-                }
-            },
-            "main_balance": {
-                "name": "Balance",
-                "state": {
-                    "0": "Centro",
-                    "1_0l": "Izquierda −1 dB",
-                    "1_0r": "Derecha −1 dB",
-                    "1l": "Izquierda −1 dB",
-                    "1r": "Derecha −1 dB",
-                    "2_0l": "Izquierda −2 dB",
-                    "2_0r": "Derecha −2 dB",
-                    "2l": "Izquierda −2 dB",
-                    "2r": "Derecha −2 dB",
-                    "3_0l": "Izquierda −3 dB",
-                    "3_0r": "Derecha −3 dB",
-                    "3l": "Izquierda −3 dB",
-                    "3r": "Derecha −3 dB",
-                    "4_0l": "Izquierda −4 dB",
-                    "4_0r": "Derecha −4 dB",
-                    "4l": "Izquierda −4 dB",
-                    "4r": "Derecha −4 dB",
-                    "5_0l": "Izquierda −5 dB",
-                    "5_0r": "Derecha −5 dB",
-                    "5l": "Izquierda −5 dB",
-                    "5r": "Derecha −5 dB",
-                    "6_0l": "Izquierda −6 dB",
-                    "6_0r": "Derecha −6 dB",
-                    "6l": "Izquierda −6 dB",
-                    "6r": "Derecha −6 dB",
-                    "7_0l": "Izquierda −7 dB",
-                    "7_0r": "Derecha −7 dB",
-                    "7l": "Izquierda −7 dB",
-                    "7r": "Derecha −7 dB"
                 }
             },
             "main_bt_mode": {

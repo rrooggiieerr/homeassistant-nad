@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ -siirtymä"
             },
+            "main_balance": {
+                "name": "Saldo"
+            },
             "main_bass": {
                 "name": "Basso"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Alue 2",
                     "zone3": "Alue 3",
                     "zone4": "Alue 4"
-                }
-            },
-            "main_balance": {
-                "name": "Saldo",
-                "state": {
-                    "0": "Keskiasento",
-                    "1_0l": "Vasen −1 dB",
-                    "1_0r": "Oikea −1 dB",
-                    "1l": "Vasen −1 dB",
-                    "1r": "Oikea −1 dB",
-                    "2_0l": "Vasen −2 dB",
-                    "2_0r": "Oikea −2 dB",
-                    "2l": "Vasen −2 dB",
-                    "2r": "Oikea −2 dB",
-                    "3_0l": "Vasen −3 dB",
-                    "3_0r": "Oikea −3 dB",
-                    "3l": "Vasen −3 dB",
-                    "3r": "Oikea −3 dB",
-                    "4_0l": "Vasen −4 dB",
-                    "4_0r": "Oikea −4 dB",
-                    "4l": "Vasen −4 dB",
-                    "4r": "Oikea −4 dB",
-                    "5_0l": "Vasen −5 dB",
-                    "5_0r": "Oikea −5 dB",
-                    "5l": "Vasen −5 dB",
-                    "5r": "Oikea −5 dB",
-                    "6_0l": "Vasen −6 dB",
-                    "6_0r": "Oikea −6 dB",
-                    "6l": "Vasen −6 dB",
-                    "6r": "Oikea −6 dB",
-                    "7_0l": "Vasen −7 dB",
-                    "7_0r": "Oikea −7 dB",
-                    "7l": "Vasen −7 dB",
-                    "7r": "Oikea −7 dB"
                 }
             },
             "main_bt_mode": {

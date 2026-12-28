@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Fritháireamh Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Iarmhéid"
+            },
             "main_bass": {
                 "name": "Dord"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Crios 2",
                     "zone3": "Crios 3",
                     "zone4": "Crios 4"
-                }
-            },
-            "main_balance": {
-                "name": "Iarmhéid",
-                "state": {
-                    "0": "Ionad",
-                    "1_0l": "Clé −1 dB",
-                    "1_0r": "Deas −1 dB",
-                    "1l": "Clé −1 dB",
-                    "1r": "Deas −1 dB",
-                    "2_0l": "Clé −2 dB",
-                    "2_0r": "Deas −2 dB",
-                    "2l": "Clé −2 dB",
-                    "2r": "Deas −2 dB",
-                    "3_0l": "Clé −3 dB",
-                    "3_0r": "Deas −3 dB",
-                    "3l": "Clé −3 dB",
-                    "3r": "Deas −3 dB",
-                    "4_0l": "Clé −4 dB",
-                    "4_0r": "Deas −4 dB",
-                    "4l": "Clé −4 dB",
-                    "4r": "Deas −4 dB",
-                    "5_0l": "Clé −5 dB",
-                    "5_0r": "Deas −5 dB",
-                    "5l": "Clé −5 dB",
-                    "5r": "Deas −5 dB",
-                    "6_0l": "Clé −6 dB",
-                    "6_0r": "Deas −6 dB",
-                    "6l": "Clé −6 dB",
-                    "6r": "Deas −6 dB",
-                    "7_0l": "Clé −7 dB",
-                    "7_0r": "Deas −7 dB",
-                    "7l": "Clé −7 dB",
-                    "7r": "Deas −7 dB"
                 }
             },
             "main_bt_mode": {

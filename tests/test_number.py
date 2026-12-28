@@ -128,3 +128,72 @@ async def test_set_value(
     )
 
     mock_nad_device.async_change_setting.assert_awaited_once_with("Main.Bass", 4.5)
+
+
+@pytest.fixture
+async def balance_entity_id(
+    hass: HomeAssistant,
+    mock_connect: AsyncMock,
+    mock_nad_device: MagicMock,
+    mock_rs232_config_entry: MockConfigEntry,
+    setting_values: dict[str, Any],
+) -> str:
+    """Set up the integration and return the balance entity ID."""
+    values = [f"-{i}L" for i in range(7, 0, -1)] + ["0"]
+    values += [f"-{i}R" for i in range(1, 8)]
+    configure_device(
+        mock_nad_device,
+        {"main.balance": {"operators": "=+-?", "type": "enum", "values": values}},
+        setting_values,
+    )
+    await setup_integration(hass, mock_rs232_config_entry)
+    entity_id = er.async_get(hass).async_get_entity_id(
+        NUMBER_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-main.balance"
+    )
+    assert entity_id
+    return entity_id
+
+
+async def test_balance_state(
+    hass: HomeAssistant,
+    balance_entity_id: str,
+    mock_nad_device: MagicMock,
+    setting_values: dict[str, Any],
+) -> None:
+    """Test the balance is a number, negative is left and positive is right."""
+    assert (state := hass.states.get(balance_entity_id))
+    assert state.state == STATE_UNKNOWN
+    assert state.attributes[ATTR_MIN] == -7
+    assert state.attributes[ATTR_MAX] == 7
+    assert state.attributes[ATTR_STEP] == 1
+
+    for value, balance in (("-7L", -7), ("0", 0), ("-3R", 3), ("-1.0L", -1)):
+        await push_update(hass, mock_nad_device, setting_values, "Main.Balance", value)
+        assert (state := hass.states.get(balance_entity_id))
+        assert float(state.state) == balance
+
+    # Not a balance
+    await push_update(hass, mock_nad_device, setting_values, "Main.Balance", "Off")
+    assert (state := hass.states.get(balance_entity_id))
+    assert state.state == STATE_UNKNOWN
+
+
+@pytest.mark.parametrize(
+    ("balance", "value"), [(-7, "-7L"), (0, "0"), (7, "-7R"), (2.2, "-2R")]
+)
+async def test_balance_set_value(
+    hass: HomeAssistant,
+    balance_entity_id: str,
+    mock_nad_device: MagicMock,
+    balance: float,
+    value: str,
+) -> None:
+    """Test setting the balance changes the setting to the matching value."""
+    await hass.services.async_call(
+        NUMBER_DOMAIN,
+        SERVICE_SET_VALUE,
+        {ATTR_ENTITY_ID: balance_entity_id, ATTR_VALUE: balance},
+        blocking=True,
+    )
+
+    mock_nad_device.async_change_setting.assert_awaited_once_with("Main.Balance", value)

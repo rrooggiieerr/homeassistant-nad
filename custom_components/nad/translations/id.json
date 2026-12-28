@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Offset Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Keseimbangan"
+            },
             "main_bass": {
                 "name": "Bass"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zona 2",
                     "zone3": "Zona 3",
                     "zone4": "Zona 4"
-                }
-            },
-            "main_balance": {
-                "name": "Keseimbangan",
-                "state": {
-                    "0": "Tengah",
-                    "1_0l": "Kiri −1 dB",
-                    "1_0r": "Kanan −1 dB",
-                    "1l": "Kiri −1 dB",
-                    "1r": "Kanan −1 dB",
-                    "2_0l": "Kiri −2 dB",
-                    "2_0r": "Kanan −2 dB",
-                    "2l": "Kiri −2 dB",
-                    "2r": "Kanan −2 dB",
-                    "3_0l": "Kiri −3 dB",
-                    "3_0r": "Kanan −3 dB",
-                    "3l": "Kiri −3 dB",
-                    "3r": "Kanan −3 dB",
-                    "4_0l": "Kiri −4 dB",
-                    "4_0r": "Kanan −4 dB",
-                    "4l": "Kiri −4 dB",
-                    "4r": "Kanan −4 dB",
-                    "5_0l": "Kiri −5 dB",
-                    "5_0r": "Kanan −5 dB",
-                    "5l": "Kiri −5 dB",
-                    "5r": "Kanan −5 dB",
-                    "6_0l": "Kiri −6 dB",
-                    "6_0r": "Kanan −6 dB",
-                    "6l": "Kiri −6 dB",
-                    "6r": "Kanan −6 dB",
-                    "7_0l": "Kiri −7 dB",
-                    "7_0r": "Kanan −7 dB",
-                    "7l": "Kiri −7 dB",
-                    "7r": "Kanan −7 dB"
                 }
             },
             "main_bt_mode": {

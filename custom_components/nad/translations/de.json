@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ-Offset"
             },
+            "main_balance": {
+                "name": "Balance"
+            },
             "main_bass": {
                 "name": "Bass"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zone 2",
                     "zone3": "Zone 3",
                     "zone4": "Zone 4"
-                }
-            },
-            "main_balance": {
-                "name": "Balance",
-                "state": {
-                    "0": "Mitte",
-                    "1_0l": "Links −1 dB",
-                    "1_0r": "Rechts −1 dB",
-                    "1l": "Links −1 dB",
-                    "1r": "Rechts −1 dB",
-                    "2_0l": "Links −2 dB",
-                    "2_0r": "Rechts −2 dB",
-                    "2l": "Links −2 dB",
-                    "2r": "Rechts −2 dB",
-                    "3_0l": "Links −3 dB",
-                    "3_0r": "Rechts −3 dB",
-                    "3l": "Links −3 dB",
-                    "3r": "Rechts −3 dB",
-                    "4_0l": "Links −4 dB",
-                    "4_0r": "Rechts −4 dB",
-                    "4l": "Links −4 dB",
-                    "4r": "Rechts −4 dB",
-                    "5_0l": "Links −5 dB",
-                    "5_0r": "Rechts −5 dB",
-                    "5l": "Links −5 dB",
-                    "5r": "Rechts −5 dB",
-                    "6_0l": "Links −6 dB",
-                    "6_0r": "Rechts −6 dB",
-                    "6l": "Links −6 dB",
-                    "6r": "Rechts −6 dB",
-                    "7_0l": "Links −7 dB",
-                    "7_0r": "Rechts −7 dB",
-                    "7l": "Links −7 dB",
-                    "7r": "Rechts −7 dB"
                 }
             },
             "main_bt_mode": {

@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Độ lệch Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Cân bằng"
+            },
             "main_bass": {
                 "name": "Âm trầm"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Vùng 2",
                     "zone3": "Vùng 3",
                     "zone4": "Vùng 4"
-                }
-            },
-            "main_balance": {
-                "name": "Cân bằng",
-                "state": {
-                    "0": "Giữa",
-                    "1_0l": "Trái −1 dB",
-                    "1_0r": "Phải −1 dB",
-                    "1l": "Trái −1 dB",
-                    "1r": "Phải −1 dB",
-                    "2_0l": "Trái −2 dB",
-                    "2_0r": "Phải −2 dB",
-                    "2l": "Trái −2 dB",
-                    "2r": "Phải −2 dB",
-                    "3_0l": "Trái −3 dB",
-                    "3_0r": "Phải −3 dB",
-                    "3l": "Trái −3 dB",
-                    "3r": "Phải −3 dB",
-                    "4_0l": "Trái −4 dB",
-                    "4_0r": "Phải −4 dB",
-                    "4l": "Trái −4 dB",
-                    "4r": "Phải −4 dB",
-                    "5_0l": "Trái −5 dB",
-                    "5_0r": "Phải −5 dB",
-                    "5l": "Trái −5 dB",
-                    "5r": "Phải −5 dB",
-                    "6_0l": "Trái −6 dB",
-                    "6_0r": "Phải −6 dB",
-                    "6l": "Trái −6 dB",
-                    "6r": "Phải −6 dB",
-                    "7_0l": "Trái −7 dB",
-                    "7_0r": "Phải −7 dB",
-                    "7l": "Trái −7 dB",
-                    "7r": "Phải −7 dB"
                 }
             },
             "main_bt_mode": {

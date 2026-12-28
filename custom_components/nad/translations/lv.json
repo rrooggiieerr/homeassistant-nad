@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ nobīde"
             },
+            "main_balance": {
+                "name": "Balanss"
+            },
             "main_bass": {
                 "name": "Zemās frekvences"
             },
@@ -270,40 +273,6 @@
                     "zone2": "2. zona",
                     "zone3": "3. zona",
                     "zone4": "4. zona"
-                }
-            },
-            "main_balance": {
-                "name": "Balanss",
-                "state": {
-                    "0": "Centrs",
-                    "1_0l": "Pa kreisi −1 dB",
-                    "1_0r": "Pa labi −1 dB",
-                    "1l": "Pa kreisi −1 dB",
-                    "1r": "Pa labi −1 dB",
-                    "2_0l": "Pa kreisi −2 dB",
-                    "2_0r": "Pa labi −2 dB",
-                    "2l": "Pa kreisi −2 dB",
-                    "2r": "Pa labi −2 dB",
-                    "3_0l": "Pa kreisi −3 dB",
-                    "3_0r": "Pa labi −3 dB",
-                    "3l": "Pa kreisi −3 dB",
-                    "3r": "Pa labi −3 dB",
-                    "4_0l": "Pa kreisi −4 dB",
-                    "4_0r": "Pa labi −4 dB",
-                    "4l": "Pa kreisi −4 dB",
-                    "4r": "Pa labi −4 dB",
-                    "5_0l": "Pa kreisi −5 dB",
-                    "5_0r": "Pa labi −5 dB",
-                    "5l": "Pa kreisi −5 dB",
-                    "5r": "Pa labi −5 dB",
-                    "6_0l": "Pa kreisi −6 dB",
-                    "6_0r": "Pa labi −6 dB",
-                    "6l": "Pa kreisi −6 dB",
-                    "6r": "Pa labi −6 dB",
-                    "7_0l": "Pa kreisi −7 dB",
-                    "7_0r": "Pa labi −7 dB",
-                    "7l": "Pa kreisi −7 dB",
-                    "7r": "Pa labi −7 dB"
                 }
             },
             "main_bt_mode": {

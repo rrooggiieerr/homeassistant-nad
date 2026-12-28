@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ desplazamendua"
             },
+            "main_balance": {
+                "name": "Balantzea"
+            },
             "main_bass": {
                 "name": "Baxuak"
             },
@@ -270,40 +273,6 @@
                     "zone2": "2. eremua",
                     "zone3": "3. eremua",
                     "zone4": "4. eremua"
-                }
-            },
-            "main_balance": {
-                "name": "Balantzea",
-                "state": {
-                    "0": "Erdian",
-                    "1_0l": "Ezkerra −1 dB",
-                    "1_0r": "Eskuina −1 dB",
-                    "1l": "Ezkerra −1 dB",
-                    "1r": "Eskuina −1 dB",
-                    "2_0l": "Ezkerra −2 dB",
-                    "2_0r": "Eskuina −2 dB",
-                    "2l": "Ezkerra −2 dB",
-                    "2r": "Eskuina −2 dB",
-                    "3_0l": "Ezkerra −3 dB",
-                    "3_0r": "Eskuina −3 dB",
-                    "3l": "Ezkerra −3 dB",
-                    "3r": "Eskuina −3 dB",
-                    "4_0l": "Ezkerra −4 dB",
-                    "4_0r": "Eskuina −4 dB",
-                    "4l": "Ezkerra −4 dB",
-                    "4r": "Eskuina −4 dB",
-                    "5_0l": "Ezkerra −5 dB",
-                    "5_0r": "Eskuina −5 dB",
-                    "5l": "Ezkerra −5 dB",
-                    "5r": "Eskuina −5 dB",
-                    "6_0l": "Ezkerra −6 dB",
-                    "6_0r": "Eskuina −6 dB",
-                    "6l": "Ezkerra −6 dB",
-                    "6r": "Eskuina −6 dB",
-                    "7_0l": "Ezkerra −7 dB",
-                    "7_0r": "Eskuina −7 dB",
-                    "7l": "Ezkerra −7 dB",
-                    "7r": "Eskuina −7 dB"
                 }
             },
             "main_bt_mode": {

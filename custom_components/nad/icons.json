@@ -30,6 +30,9 @@
       "main_audyssey_offset": {
         "default": "mdi:tune-vertical"
       },
+      "main_balance": {
+        "default": "mdi:scale-balance"
+      },
       "main_bass": {
         "default": "mdi:music-clef-bass"
       },
@@ -151,9 +154,6 @@
     "select": {
       "main_auto_trigger": {
         "default": "mdi:import"
-      },
-      "main_balance": {
-        "default": "mdi:scale-balance"
       },
       "main_bt_mode": {
         "default": "mdi:bluetooth-settings",

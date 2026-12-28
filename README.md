@@ -206,11 +206,11 @@ source, whether the source is enabled.
 
 ### Numbers
 
-Settings with a value, like the speaker levels and distances, bass and treble, lip sync delay, sleep timer, trigger delays, the tuner frequency and preset, and, per source, the analog gain and fixed volume.
+Settings with a value, like the speaker levels and distances, bass and treble, the balance from left (negative) to right (positive), lip sync delay, sleep timer, trigger delays, the tuner frequency and preset, and, per source, the analog gain and fixed volume.
 
 ### Selects
 
-Settings with a choice, like the listening mode per type of input, the speaker configuration, the trigger outputs, the display, the video settings, the tuner band, the balance, the Bluetooth mode, the IR learning device, and, per source, the volume control.
+Settings with a choice, like the listening mode per type of input, the speaker configuration, the trigger outputs, the display, the video settings, the tuner band, the Bluetooth mode, the IR learning device, and, per source, the volume control.
 
 ### Text
 

@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ poslinkis"
             },
+            "main_balance": {
+                "name": "Balansas"
+            },
             "main_bass": {
                 "name": "Žemi dažniai"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zona 2",
                     "zone3": "Zona 3",
                     "zone4": "4 zona"
-                }
-            },
-            "main_balance": {
-                "name": "Balansas",
-                "state": {
-                    "0": "Centras",
-                    "1_0l": "Kairė −1 dB",
-                    "1_0r": "Dešinė −1 dB",
-                    "1l": "Kairė −1 dB",
-                    "1r": "Dešinė −1 dB",
-                    "2_0l": "Kairė −2 dB",
-                    "2_0r": "Dešinė −2 dB",
-                    "2l": "Kairė −2 dB",
-                    "2r": "Dešinė −2 dB",
-                    "3_0l": "Kairė −3 dB",
-                    "3_0r": "Dešinė −3 dB",
-                    "3l": "Kairė −3 dB",
-                    "3r": "Dešinė −3 dB",
-                    "4_0l": "Kairė −4 dB",
-                    "4_0r": "Dešinė −4 dB",
-                    "4l": "Kairė −4 dB",
-                    "4r": "Dešinė −4 dB",
-                    "5_0l": "Kairė −5 dB",
-                    "5_0r": "Dešinė −5 dB",
-                    "5l": "Kairė −5 dB",
-                    "5r": "Dešinė −5 dB",
-                    "6_0l": "Kairė −6 dB",
-                    "6_0r": "Dešinė −6 dB",
-                    "6l": "Kairė −6 dB",
-                    "6r": "Dešinė −6 dB",
-                    "7_0l": "Kairė −7 dB",
-                    "7_0r": "Dešinė −7 dB",
-                    "7l": "Kairė −7 dB",
-                    "7r": "Dešinė −7 dB"
                 }
             },
             "main_bt_mode": {

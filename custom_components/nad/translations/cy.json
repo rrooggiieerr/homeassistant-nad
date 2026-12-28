@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Gwrthbwyso Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Cydbwysedd"
+            },
             "main_bass": {
                 "name": "Bas"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Parth 2",
                     "zone3": "Parth 3",
                     "zone4": "Parth 4"
-                }
-            },
-            "main_balance": {
-                "name": "Cydbwysedd",
-                "state": {
-                    "0": "Canol",
-                    "1_0l": "Chwith −1 dB",
-                    "1_0r": "De −1 dB",
-                    "1l": "Chwith −1 dB",
-                    "1r": "De −1 dB",
-                    "2_0l": "Chwith −2 dB",
-                    "2_0r": "De −2 dB",
-                    "2l": "Chwith −2 dB",
-                    "2r": "De −2 dB",
-                    "3_0l": "Chwith −3 dB",
-                    "3_0r": "De −3 dB",
-                    "3l": "Chwith −3 dB",
-                    "3r": "De −3 dB",
-                    "4_0l": "Chwith −4 dB",
-                    "4_0r": "De −4 dB",
-                    "4l": "Chwith −4 dB",
-                    "4r": "De −4 dB",
-                    "5_0l": "Chwith −5 dB",
-                    "5_0r": "De −5 dB",
-                    "5l": "Chwith −5 dB",
-                    "5r": "De −5 dB",
-                    "6_0l": "Chwith −6 dB",
-                    "6_0r": "De −6 dB",
-                    "6l": "Chwith −6 dB",
-                    "6r": "De −6 dB",
-                    "7_0l": "Chwith −7 dB",
-                    "7_0r": "De −7 dB",
-                    "7l": "Chwith −7 dB",
-                    "7r": "De −7 dB"
                 }
             },
             "main_bt_mode": {

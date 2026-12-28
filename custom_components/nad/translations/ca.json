@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Desplaçament d'Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Balanç"
+            },
             "main_bass": {
                 "name": "Greus"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zona 2",
                     "zone3": "Zona 3",
                     "zone4": "Zona 4"
-                }
-            },
-            "main_balance": {
-                "name": "Balanç",
-                "state": {
-                    "0": "Centre",
-                    "1_0l": "Esquerra −1 dB",
-                    "1_0r": "Dreta −1 dB",
-                    "1l": "Esquerra −1 dB",
-                    "1r": "Dreta −1 dB",
-                    "2_0l": "Esquerra −2 dB",
-                    "2_0r": "Dreta −2 dB",
-                    "2l": "Esquerra −2 dB",
-                    "2r": "Dreta −2 dB",
-                    "3_0l": "Esquerra −3 dB",
-                    "3_0r": "Dreta −3 dB",
-                    "3l": "Esquerra −3 dB",
-                    "3r": "Dreta −3 dB",
-                    "4_0l": "Esquerra −4 dB",
-                    "4_0r": "Dreta −4 dB",
-                    "4l": "Esquerra −4 dB",
-                    "4r": "Dreta −4 dB",
-                    "5_0l": "Esquerra −5 dB",
-                    "5_0r": "Dreta −5 dB",
-                    "5l": "Esquerra −5 dB",
-                    "5r": "Dreta −5 dB",
-                    "6_0l": "Esquerra −6 dB",
-                    "6_0r": "Dreta −6 dB",
-                    "6l": "Esquerra −6 dB",
-                    "6r": "Dreta −6 dB",
-                    "7_0l": "Esquerra −7 dB",
-                    "7_0r": "Dreta −7 dB",
-                    "7l": "Esquerra −7 dB",
-                    "7r": "Dreta −7 dB"
                 }
             },
             "main_bt_mode": {

@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Zhvendosja e Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Balanca"
+            },
             "main_bass": {
                 "name": "Bas"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zona 2",
                     "zone3": "Zona 3",
                     "zone4": "Zona 4"
-                }
-            },
-            "main_balance": {
-                "name": "Balanca",
-                "state": {
-                    "0": "Qendër",
-                    "1_0l": "Majtas −1 dB",
-                    "1_0r": "Djathtas −1 dB",
-                    "1l": "Majtas −1 dB",
-                    "1r": "Djathtas −1 dB",
-                    "2_0l": "Majtas −2 dB",
-                    "2_0r": "Djathtas −2 dB",
-                    "2l": "Majtas −2 dB",
-                    "2r": "Djathtas −2 dB",
-                    "3_0l": "Majtas −3 dB",
-                    "3_0r": "Djathtas −3 dB",
-                    "3l": "Majtas −3 dB",
-                    "3r": "Djathtas −3 dB",
-                    "4_0l": "Majtas −4 dB",
-                    "4_0r": "Djathtas −4 dB",
-                    "4l": "Majtas −4 dB",
-                    "4r": "Djathtas −4 dB",
-                    "5_0l": "Majtas −5 dB",
-                    "5_0r": "Djathtas −5 dB",
-                    "5l": "Majtas −5 dB",
-                    "5r": "Djathtas −5 dB",
-                    "6_0l": "Majtas −6 dB",
-                    "6_0r": "Djathtas −6 dB",
-                    "6l": "Majtas −6 dB",
-                    "6r": "Djathtas −6 dB",
-                    "7_0l": "Majtas −7 dB",
-                    "7_0r": "Djathtas −7 dB",
-                    "7l": "Majtas −7 dB",
-                    "7r": "Djathtas −7 dB"
                 }
             },
             "main_bt_mode": {

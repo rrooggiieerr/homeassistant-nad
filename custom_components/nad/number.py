@@ -1,6 +1,7 @@
 """Creates Number entities for the NAD Home Assistant integration."""
 
 from datetime import timedelta
+import re
 from typing import Any, override
 
 from homeassistant.components.number import (
@@ -28,6 +29,14 @@ from .entity import NADEntity, async_add_nad_entities, handle_nad_action_errors
 SCAN_INTERVAL = timedelta(seconds=5)
 PARALLEL_UPDATES = 1
 
+# A balance to the left or right, e.g. -7L or -7R
+_BALANCE_RE = re.compile(r"-?(\d+(?:\.\d+)?)([LR])", re.IGNORECASE)
+
+_BALANCE_DESCRIPTION = NumberEntityDescription(
+    key="Main.Balance",
+    translation_key="main_balance",
+    native_unit_of_measurement=UnitOfSoundPressure.DECIBEL,
+)
 
 _ENTITY_DESCRIPTIONS = [
     NumberEntityDescription(
@@ -426,19 +435,23 @@ async def async_setup_entry(
     """Set up the NAD Number entities."""
     coordinator: NADCoordinator = config_entry.runtime_data
 
-    async_add_nad_entities(
-        coordinator,
-        Platform.NUMBER,
-        async_add_entities,
-        [
-            NADNumber(coordinator, entity_description, config)
-            for entity_description in _ENTITY_DESCRIPTIONS
-            if (config := coordinator.device.get_setting_config(entity_description.key))
-            and config["type"] == "number"
-            and "?" in config["operators"]
-            and "=" in config["operators"]
-        ],
-    )
+    entities = [
+        NADNumber(coordinator, entity_description, config)
+        for entity_description in _ENTITY_DESCRIPTIONS
+        if (config := coordinator.device.get_setting_config(entity_description.key))
+        and config["type"] == "number"
+        and "?" in config["operators"]
+        and "=" in config["operators"]
+    ]
+    if (
+        (config := coordinator.device.get_setting_config(_BALANCE_DESCRIPTION.key))
+        and config["type"] == "enum"
+        and "?" in config["operators"]
+        and "=" in config["operators"]
+    ):
+        entities.append(NADBalance(coordinator, _BALANCE_DESCRIPTION, config))
+
+    async_add_nad_entities(coordinator, Platform.NUMBER, async_add_entities, entities)
 
 
 class NADNumber(NADEntity, NumberEntity):
@@ -477,3 +490,51 @@ class NADNumber(NADEntity, NumberEntity):
     async def async_set_native_value(self, value: float) -> None:
         """Change the value."""
         await self._device.async_change_setting(self.entity_description.key, value)
+
+
+def _parse_balance(value: Any) -> float | None:
+    """Return a balance as a number, negative is left and positive is right."""
+    if value is None:
+        return None
+    if match := _BALANCE_RE.fullmatch(str(value)):
+        balance = float(match[1])
+        return -balance if match[2].upper() == "L" else balance
+    return 0 if str(value) == "0" else None
+
+
+class NADBalance(NADNumber):
+    """NAD Balance, which the device has as a choice from e.g. -7L to -7R."""
+
+    def __init__(
+        self,
+        coordinator: NADCoordinator,
+        entity_description: NumberEntityDescription,
+        config: dict[str, Any],
+    ) -> None:
+        """Initialize the balance."""
+        super().__init__(coordinator, entity_description, config)
+
+        self._values = {
+            balance: value
+            for value in config["values"]
+            if (balance := _parse_balance(value)) is not None
+        }
+        self._attr_native_min_value = min(self._values)
+        self._attr_native_max_value = max(self._values)
+
+    @property
+    @override
+    def native_value(self) -> float | None:
+        """Return the balance."""
+        return _parse_balance(
+            self._device.get_setting_value(self.entity_description.key)
+        )
+
+    @override
+    @handle_nad_action_errors
+    async def async_set_native_value(self, value: float) -> None:
+        """Change the balance, to the nearest one the device has."""
+        nearest = min(self._values, key=lambda balance: abs(balance - value))
+        await self._device.async_change_setting(
+            self.entity_description.key, self._values[nearest]
+        )

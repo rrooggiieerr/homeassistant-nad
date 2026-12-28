@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ eltolás"
             },
+            "main_balance": {
+                "name": "Balansz"
+            },
             "main_bass": {
                 "name": "Mély hangok"
             },
@@ -270,40 +273,6 @@
                     "zone2": "2. zóna",
                     "zone3": "3. zóna",
                     "zone4": "4. zóna"
-                }
-            },
-            "main_balance": {
-                "name": "Balansz",
-                "state": {
-                    "0": "Középső",
-                    "1_0l": "Bal −1 dB",
-                    "1_0r": "Jobb −1 dB",
-                    "1l": "Bal −1 dB",
-                    "1r": "Jobb −1 dB",
-                    "2_0l": "Bal −2 dB",
-                    "2_0r": "Jobb −2 dB",
-                    "2l": "Bal −2 dB",
-                    "2r": "Jobb −2 dB",
-                    "3_0l": "Bal −3 dB",
-                    "3_0r": "Jobb −3 dB",
-                    "3l": "Bal −3 dB",
-                    "3r": "Jobb −3 dB",
-                    "4_0l": "Bal −4 dB",
-                    "4_0r": "Jobb −4 dB",
-                    "4l": "Bal −4 dB",
-                    "4r": "Jobb −4 dB",
-                    "5_0l": "Bal −5 dB",
-                    "5_0r": "Jobb −5 dB",
-                    "5l": "Bal −5 dB",
-                    "5r": "Jobb −5 dB",
-                    "6_0l": "Bal −6 dB",
-                    "6_0r": "Jobb −6 dB",
-                    "6l": "Bal −6 dB",
-                    "6r": "Jobb −6 dB",
-                    "7_0l": "Bal −7 dB",
-                    "7_0r": "Jobb −7 dB",
-                    "7l": "Bal −7 dB",
-                    "7r": "Jobb −7 dB"
                 }
             },
             "main_bt_mode": {

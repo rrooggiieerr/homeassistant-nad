@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Decalaj Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Echilibru"
+            },
             "main_bass": {
                 "name": "Joase"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zona 2",
                     "zone3": "Zona 3",
                     "zone4": "Zona 4"
-                }
-            },
-            "main_balance": {
-                "name": "Echilibru",
-                "state": {
-                    "0": "Centru",
-                    "1_0l": "Stânga −1 dB",
-                    "1_0r": "Dreapta −1 dB",
-                    "1l": "Stânga −1 dB",
-                    "1r": "Dreapta −1 dB",
-                    "2_0l": "Stânga −2 dB",
-                    "2_0r": "Dreapta −2 dB",
-                    "2l": "Stânga −2 dB",
-                    "2r": "Dreapta −2 dB",
-                    "3_0l": "Stânga −3 dB",
-                    "3_0r": "Dreapta −3 dB",
-                    "3l": "Stânga −3 dB",
-                    "3r": "Dreapta −3 dB",
-                    "4_0l": "Stânga −4 dB",
-                    "4_0r": "Dreapta −4 dB",
-                    "4l": "Stânga −4 dB",
-                    "4r": "Dreapta −4 dB",
-                    "5_0l": "Stânga −5 dB",
-                    "5_0r": "Dreapta −5 dB",
-                    "5l": "Stânga −5 dB",
-                    "5r": "Dreapta −5 dB",
-                    "6_0l": "Stânga −6 dB",
-                    "6_0r": "Dreapta −6 dB",
-                    "6l": "Stânga −6 dB",
-                    "6r": "Dreapta −6 dB",
-                    "7_0l": "Stânga −7 dB",
-                    "7_0r": "Dreapta −7 dB",
-                    "7l": "Stânga −7 dB",
-                    "7r": "Dreapta −7 dB"
                 }
             },
             "main_bt_mode": {

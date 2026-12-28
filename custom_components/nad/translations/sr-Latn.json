@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Pomak Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Balans"
+            },
             "main_bass": {
                 "name": "Bas"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zona 2",
                     "zone3": "Zona 3",
                     "zone4": "Zona 4"
-                }
-            },
-            "main_balance": {
-                "name": "Balans",
-                "state": {
-                    "0": "Centar",
-                    "1_0l": "Levo −1 dB",
-                    "1_0r": "Desno −1 dB",
-                    "1l": "Levo −1 dB",
-                    "1r": "Desno −1 dB",
-                    "2_0l": "Levo −2 dB",
-                    "2_0r": "Desno −2 dB",
-                    "2l": "Levo −2 dB",
-                    "2r": "Desno −2 dB",
-                    "3_0l": "Levo −3 dB",
-                    "3_0r": "Desno −3 dB",
-                    "3l": "Levo −3 dB",
-                    "3r": "Desno −3 dB",
-                    "4_0l": "Levo −4 dB",
-                    "4_0r": "Desno −4 dB",
-                    "4l": "Levo −4 dB",
-                    "4r": "Desno −4 dB",
-                    "5_0l": "Levo −5 dB",
-                    "5_0r": "Desno −5 dB",
-                    "5l": "Levo −5 dB",
-                    "5r": "Desno −5 dB",
-                    "6_0l": "Levo −6 dB",
-                    "6_0r": "Desno −6 dB",
-                    "6l": "Levo −6 dB",
-                    "6r": "Desno −6 dB",
-                    "7_0l": "Levo −7 dB",
-                    "7_0r": "Desno −7 dB",
-                    "7l": "Levo −7 dB",
-                    "7r": "Desno −7 dB"
                 }
             },
             "main_bt_mode": {

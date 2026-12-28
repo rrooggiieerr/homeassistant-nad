@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ nihe"
             },
+            "main_balance": {
+                "name": "Tasakaal"
+            },
             "main_bass": {
                 "name": "Bass"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Tsoon 2",
                     "zone3": "Tsoon 3",
                     "zone4": "Tsoon 4"
-                }
-            },
-            "main_balance": {
-                "name": "Tasakaal",
-                "state": {
-                    "0": "Keskel",
-                    "1_0l": "Vasak −1 dB",
-                    "1_0r": "Parem −1 dB",
-                    "1l": "Vasak −1 dB",
-                    "1r": "Parem −1 dB",
-                    "2_0l": "Vasak −2 dB",
-                    "2_0r": "Parem −2 dB",
-                    "2l": "Vasak −2 dB",
-                    "2r": "Parem −2 dB",
-                    "3_0l": "Vasak −3 dB",
-                    "3_0r": "Parem −3 dB",
-                    "3l": "Vasak −3 dB",
-                    "3r": "Parem −3 dB",
-                    "4_0l": "Vasak −4 dB",
-                    "4_0r": "Parem −4 dB",
-                    "4l": "Vasak −4 dB",
-                    "4r": "Parem −4 dB",
-                    "5_0l": "Vasak −5 dB",
-                    "5_0r": "Parem −5 dB",
-                    "5l": "Vasak −5 dB",
-                    "5r": "Parem −5 dB",
-                    "6_0l": "Vasak −6 dB",
-                    "6_0r": "Parem −6 dB",
-                    "6l": "Vasak −6 dB",
-                    "6r": "Parem −6 dB",
-                    "7_0l": "Vasak −7 dB",
-                    "7_0r": "Parem −7 dB",
-                    "7l": "Vasak −7 dB",
-                    "7r": "Parem −7 dB"
                 }
             },
             "main_bt_mode": {

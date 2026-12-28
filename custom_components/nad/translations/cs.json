@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Posun Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Vyvážení"
+            },
             "main_bass": {
                 "name": "Basy"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zóna 2",
                     "zone3": "Zóna 3",
                     "zone4": "Zóna 4"
-                }
-            },
-            "main_balance": {
-                "name": "Vyvážení",
-                "state": {
-                    "0": "Uprostřed",
-                    "1_0l": "Vlevo −1 dB",
-                    "1_0r": "Vpravo −1 dB",
-                    "1l": "Vlevo −1 dB",
-                    "1r": "Vpravo −1 dB",
-                    "2_0l": "Vlevo −2 dB",
-                    "2_0r": "Vpravo −2 dB",
-                    "2l": "Vlevo −2 dB",
-                    "2r": "Vpravo −2 dB",
-                    "3_0l": "Vlevo −3 dB",
-                    "3_0r": "Vpravo −3 dB",
-                    "3l": "Vlevo −3 dB",
-                    "3r": "Vpravo −3 dB",
-                    "4_0l": "Vlevo −4 dB",
-                    "4_0r": "Vpravo −4 dB",
-                    "4l": "Vlevo −4 dB",
-                    "4r": "Vpravo −4 dB",
-                    "5_0l": "Vlevo −5 dB",
-                    "5_0r": "Vpravo −5 dB",
-                    "5l": "Vlevo −5 dB",
-                    "5r": "Vpravo −5 dB",
-                    "6_0l": "Vlevo −6 dB",
-                    "6_0r": "Vpravo −6 dB",
-                    "6l": "Vlevo −6 dB",
-                    "6r": "Vpravo −6 dB",
-                    "7_0l": "Vlevo −7 dB",
-                    "7_0r": "Vpravo −7 dB",
-                    "7l": "Vlevo −7 dB",
-                    "7r": "Vpravo −7 dB"
                 }
             },
             "main_bt_mode": {

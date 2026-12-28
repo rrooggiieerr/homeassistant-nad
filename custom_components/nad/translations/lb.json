@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Audyssey Dynamic EQ-Offset"
             },
+            "main_balance": {
+                "name": "Balance"
+            },
             "main_bass": {
                 "name": "Bass"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zon 2",
                     "zone3": "Zon 3",
                     "zone4": "Zon 4"
-                }
-            },
-            "main_balance": {
-                "name": "Balance",
-                "state": {
-                    "0": "Mëtt",
-                    "1_0l": "Lénks −1 dB",
-                    "1_0r": "Riets −1 dB",
-                    "1l": "Lénks −1 dB",
-                    "1r": "Riets −1 dB",
-                    "2_0l": "Lénks −2 dB",
-                    "2_0r": "Riets −2 dB",
-                    "2l": "Lénks −2 dB",
-                    "2r": "Riets −2 dB",
-                    "3_0l": "Lénks −3 dB",
-                    "3_0r": "Riets −3 dB",
-                    "3l": "Lénks −3 dB",
-                    "3r": "Riets −3 dB",
-                    "4_0l": "Lénks −4 dB",
-                    "4_0r": "Riets −4 dB",
-                    "4l": "Lénks −4 dB",
-                    "4r": "Riets −4 dB",
-                    "5_0l": "Lénks −5 dB",
-                    "5_0r": "Riets −5 dB",
-                    "5l": "Lénks −5 dB",
-                    "5r": "Riets −5 dB",
-                    "6_0l": "Lénks −6 dB",
-                    "6_0r": "Riets −6 dB",
-                    "6l": "Lénks −6 dB",
-                    "6r": "Riets −6 dB",
-                    "7_0l": "Lénks −7 dB",
-                    "7_0r": "Riets −7 dB",
-                    "7l": "Lénks −7 dB",
-                    "7r": "Riets −7 dB"
                 }
             },
             "main_bt_mode": {

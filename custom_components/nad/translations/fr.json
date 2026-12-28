@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Décalage Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Solde"
+            },
             "main_bass": {
                 "name": "Graves"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Zone 2",
                     "zone3": "Zone 3",
                     "zone4": "Zone 4"
-                }
-            },
-            "main_balance": {
-                "name": "Solde",
-                "state": {
-                    "0": "Centre",
-                    "1_0l": "Gauche −1 dB",
-                    "1_0r": "Droite −1 dB",
-                    "1l": "Gauche −1 dB",
-                    "1r": "Droite −1 dB",
-                    "2_0l": "Gauche −2 dB",
-                    "2_0r": "Droite −2 dB",
-                    "2l": "Gauche −2 dB",
-                    "2r": "Droite −2 dB",
-                    "3_0l": "Gauche −3 dB",
-                    "3_0r": "Droite −3 dB",
-                    "3l": "Gauche −3 dB",
-                    "3r": "Droite −3 dB",
-                    "4_0l": "Gauche −4 dB",
-                    "4_0r": "Droite −4 dB",
-                    "4l": "Gauche −4 dB",
-                    "4r": "Droite −4 dB",
-                    "5_0l": "Gauche −5 dB",
-                    "5_0r": "Droite −5 dB",
-                    "5l": "Gauche −5 dB",
-                    "5r": "Droite −5 dB",
-                    "6_0l": "Gauche −6 dB",
-                    "6_0r": "Droite −6 dB",
-                    "6l": "Gauche −6 dB",
-                    "6r": "Droite −6 dB",
-                    "7_0l": "Gauche −7 dB",
-                    "7_0r": "Droite −7 dB",
-                    "7l": "Gauche −7 dB",
-                    "7r": "Droite −7 dB"
                 }
             },
             "main_bt_mode": {

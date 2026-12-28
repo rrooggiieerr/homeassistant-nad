@@ -98,6 +98,9 @@
             "main_audyssey_offset": {
                 "name": "Hliðrun Audyssey Dynamic EQ"
             },
+            "main_balance": {
+                "name": "Jafnvægi"
+            },
             "main_bass": {
                 "name": "Bassi"
             },
@@ -270,40 +273,6 @@
                     "zone2": "Svæði 2",
                     "zone3": "Svæði 3",
                     "zone4": "Svæði 4"
-                }
-            },
-            "main_balance": {
-                "name": "Jafnvægi",
-                "state": {
-                    "0": "Miðja",
-                    "1_0l": "Vinstri −1 dB",
-                    "1_0r": "Hægri −1 dB",
-                    "1l": "Vinstri −1 dB",
-                    "1r": "Hægri −1 dB",
-                    "2_0l": "Vinstri −2 dB",
-                    "2_0r": "Hægri −2 dB",
-                    "2l": "Vinstri −2 dB",
-                    "2r": "Hægri −2 dB",
-                    "3_0l": "Vinstri −3 dB",
-                    "3_0r": "Hægri −3 dB",
-                    "3l": "Vinstri −3 dB",
-                    "3r": "Hægri −3 dB",
-                    "4_0l": "Vinstri −4 dB",
-                    "4_0r": "Hægri −4 dB",
-                    "4l": "Vinstri −4 dB",
-                    "4r": "Hægri −4 dB",
-                    "5_0l": "Vinstri −5 dB",
-                    "5_0r": "Hægri −5 dB",
-                    "5l": "Vinstri −5 dB",
-                    "5r": "Hægri −5 dB",
-                    "6_0l": "Vinstri −6 dB",
-                    "6_0r": "Hægri −6 dB",
-                    "6l": "Vinstri −6 dB",
-                    "6r": "Hægri −6 dB",
-                    "7_0l": "Vinstri −7 dB",
-                    "7_0r": "Hægri −7 dB",
-                    "7l": "Vinstri −7 dB",
-                    "7r": "Hægri −7 dB"
                 }
             },
             "main_bt_mode": {

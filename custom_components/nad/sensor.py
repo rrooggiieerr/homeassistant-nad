@@ -20,6 +20,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.util import slugify
 
 from .coordinator import NADCoordinator
 from .entity import NADEntity, async_add_nad_entities
@@ -240,7 +241,7 @@ async def async_setup_entry(
             for entity_description in _ENTITY_DESCRIPTIONS
             if not (has_media_player and entity_description.key.startswith("Tuner."))
             and (config := device.get_setting_config(entity_description.key))
-            and config["type"] in ("number", "string")
+            and config["type"] in ("enum", "number", "string")
             and "?" in config["operators"]
             and "=" not in config["operators"]
         ],
@@ -268,8 +269,17 @@ class NADSensor(NADEntity, SensorEntity):
 
         self.entity_description = entity_description
 
+        if config["type"] == "enum":
+            # Options are slugified so they can be translated
+            self._attr_device_class = SensorDeviceClass.ENUM
+            self._attr_options = [slugify(value) for value in config.get("values", [])]
+
     @property
     @override
     def native_value(self) -> Any:
         """Return the value reported by the sensor."""
-        return self._device.get_setting_value(self.entity_description.key)
+        value = self._device.get_setting_value(self.entity_description.key)
+        if self.options is None:
+            return value
+        option = slugify(str(value)) if value else None
+        return option if option in self.options else None

@@ -131,3 +131,43 @@ async def test_select_option(
     mock_nad_device.async_change_setting.assert_awaited_once_with(
         "Main.ListeningMode.Analog", "Enhanced Stereo"
     )
+
+
+async def test_similar_values(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_connect: AsyncMock,
+    mock_nad_device: MagicMock,
+    mock_rs232_config_entry: MockConfigEntry,
+) -> None:
+    """Test values that only differ in a > are different options."""
+    configure_device(
+        mock_nad_device,
+        {
+            "main.speakercompensation": {
+                "operators": "=+-?",
+                "type": "enum",
+                "values": ["8ohms", ">8ohms"],
+            }
+        },
+        {"main.speakercompensation": ">8ohms"},
+    )
+    await setup_integration(hass, mock_rs232_config_entry)
+    entity_id = entity_registry.async_get_entity_id(
+        SELECT_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-main.speakercompensation"
+    )
+    assert entity_id
+    assert (state := hass.states.get(entity_id))
+    assert state.state == "over_8ohms"
+    assert state.attributes[ATTR_OPTIONS] == ["8ohms", "over_8ohms"]
+
+    for option, value in (("8ohms", "8ohms"), ("over_8ohms", ">8ohms")):
+        await hass.services.async_call(
+            SELECT_DOMAIN,
+            SERVICE_SELECT_OPTION,
+            {ATTR_ENTITY_ID: entity_id, ATTR_OPTION: option},
+            blocking=True,
+        )
+        mock_nad_device.async_change_setting.assert_awaited_with(
+            "Main.SpeakerCompensation", value
+        )

@@ -152,6 +152,9 @@
             "main_dts_center_gain": {
                 "name": "DTS Center Gain"
             },
+            "main_dts_dialog_control": {
+                "name": "DTS Dialog Control"
+            },
             "main_dts_drc": {
                 "name": "DTS 动态范围控制"
             },
@@ -265,6 +268,32 @@
             }
         },
         "select": {
+            "main_adc_sample_rate": {
+                "name": "ADC 采样率",
+                "state": {
+                    "48k": "48 kHz",
+                    "96k": "96 kHz",
+                    "192k": "192 kHz"
+                }
+            },
+            "main_audyssey": {
+                "name": "Audyssey 曲线",
+                "state": {
+                    "audyssey": "Audyssey",
+                    "flat": "Flat",
+                    "nad": "NAD",
+                    "off": "关闭"
+                }
+            },
+            "main_audyssey_adv": {
+                "name": "Audyssey Dynamic Volume",
+                "state": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "off": "关闭"
+                }
+            },
             "main_auto_trigger": {
                 "name": "触发输入",
                 "state": {
@@ -275,12 +304,41 @@
                     "zone4": "区域 4"
                 }
             },
+            "main_balance_sample_rate": {
+                "name": "平衡输入采样率",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_bt_mode": {
                 "name": "蓝牙模式",
                 "state": {
                     "off": "关闭",
                     "sink": "接收端",
                     "source": "来源"
+                }
+            },
+            "main_crossover_frequency": {
+                "name": "低音炮分频频率",
+                "state": {
+                    "40hz": "40 Hz",
+                    "50hz": "50 Hz",
+                    "60hz": "60 Hz",
+                    "70hz": "70 Hz",
+                    "80hz": "80 Hz",
+                    "90hz": "90 Hz",
+                    "100hz": "100 Hz",
+                    "120hz": "120 Hz",
+                    "140hz": "140 Hz",
+                    "150hz": "150 Hz",
+                    "160hz": "160 Hz",
+                    "170hz": "170 Hz",
+                    "180hz": "180 Hz",
+                    "190hz": "190 Hz",
+                    "200hz": "200 Hz",
+                    "full": "全频段"
                 }
             },
             "main_display": {
@@ -290,11 +348,26 @@
                     "temp": "临时"
                 }
             },
+            "main_filters": {
+                "name": "主输出滤波器",
+                "state": {
+                    "full_range": "全频段",
+                    "high_pass": "高通"
+                }
+            },
             "main_ir_learning_device": {
                 "name": "红外学习设备",
                 "state": {
                     "amp": "功放",
                     "bls": "BluOS"
+                }
+            },
+            "main_listen_mode": {
+                "name": "聆听模式",
+                "state": {
+                    "mono": "Mono",
+                    "reversed": "Reversed",
+                    "stereo": "Stereo"
                 }
             },
             "main_listening_mode_analog": {
@@ -421,6 +494,35 @@
                     "surroundex": "Dolby Surround EX"
                 }
             },
+            "main_phono_mode": {
+                "name": "唱头类型",
+                "state": {
+                    "mc": "MC",
+                    "mm": "MM"
+                }
+            },
+            "main_polarity": {
+                "name": "极性",
+                "state": {
+                    "positive": "正相",
+                    "reversed": "反相"
+                }
+            },
+            "main_preout_sub": {
+                "name": "低音炮输出",
+                "state": {
+                    "preout": "Preout",
+                    "subwoofer": "低音炮"
+                }
+            },
+            "main_single_ended_sample_rate": {
+                "name": "非平衡输入采样率",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_speaker_back_config2": {
                 "name": "后置扬声器尺寸",
                 "state": {
@@ -435,6 +537,18 @@
                     "large": "大",
                     "off": "关闭",
                     "small": "小"
+                }
+            },
+            "main_speaker_compensation": {
+                "name": "扬声器阻抗补偿",
+                "state": {
+                    "2ohms": "2 Ω",
+                    "4ohms": "4 Ω",
+                    "5ohms": "5 Ω",
+                    "6ohms": "6 Ω",
+                    "7ohms": "7 Ω",
+                    "8ohms": "8 Ω",
+                    "over_8ohms": "> 8 Ω"
                 }
             },
             "main_speaker_front_config": {
@@ -598,6 +712,12 @@
             }
         },
         "sensor": {
+            "dirac_name": {
+                "name": "Dirac 滤波器 {filter} 名称"
+            },
+            "dirac_state": {
+                "name": "Dirac 滤波器 {filter} 状态"
+            },
             "dsp_version": {
                 "name": "DSP 版本"
             },
@@ -716,11 +836,17 @@
             }
         },
         "switch": {
+            "main_audyssey_deq": {
+                "name": "Audyssey Dynamic EQ"
+            },
             "main_auto_sense": {
                 "name": "自动感应"
             },
             "main_auto_standby": {
                 "name": "自动待机"
+            },
+            "main_bass": {
+                "name": "Bass EQ"
             },
             "main_cec_audio": {
                 "name": "HDMI CEC 系统音频"
@@ -736,6 +862,9 @@
             },
             "main_dimmer": {
                 "name": "前面板 VFD 调光"
+            },
+            "main_dolby_center_spread": {
+                "name": "Dolby Center Spread"
             },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
@@ -754,6 +883,9 @@
             },
             "main_enhanced_stereo_surround": {
                 "name": "Enhanced stereo 环绕"
+            },
+            "main_eq": {
+                "name": "Bass EQ"
             },
             "main_lcd_display": {
                 "name": "LCD 显示屏"

@@ -152,6 +152,9 @@
             "main_dts_center_gain": {
                 "name": "DTS Center Gain"
             },
+            "main_dts_dialog_control": {
+                "name": "DTS Dialog Control"
+            },
             "main_dts_drc": {
                 "name": "DTS ডাইনামিক রেঞ্জ নিয়ন্ত্রণ"
             },
@@ -265,6 +268,32 @@
             }
         },
         "select": {
+            "main_adc_sample_rate": {
+                "name": "ADC স্যাম্পল রেট",
+                "state": {
+                    "48k": "48 kHz",
+                    "96k": "96 kHz",
+                    "192k": "192 kHz"
+                }
+            },
+            "main_audyssey": {
+                "name": "Audyssey কার্ভ",
+                "state": {
+                    "audyssey": "Audyssey",
+                    "flat": "Flat",
+                    "nad": "NAD",
+                    "off": "বন্ধ"
+                }
+            },
+            "main_audyssey_adv": {
+                "name": "Audyssey Dynamic Volume",
+                "state": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "off": "বন্ধ"
+                }
+            },
             "main_auto_trigger": {
                 "name": "ট্রিগার ইনপুট",
                 "state": {
@@ -275,12 +304,41 @@
                     "zone4": "জোন 4"
                 }
             },
+            "main_balance_sample_rate": {
+                "name": "ব্যালেন্সড ইনপুটের স্যাম্পল রেট",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_bt_mode": {
                 "name": "Bluetooth মোড",
                 "state": {
                     "off": "বন্ধ",
                     "sink": "গ্রাহক",
                     "source": "উৎস"
+                }
+            },
+            "main_crossover_frequency": {
+                "name": "সাবউফার ক্রসওভার ফ্রিকোয়েন্সি",
+                "state": {
+                    "40hz": "40 Hz",
+                    "50hz": "50 Hz",
+                    "60hz": "60 Hz",
+                    "70hz": "70 Hz",
+                    "80hz": "80 Hz",
+                    "90hz": "90 Hz",
+                    "100hz": "100 Hz",
+                    "120hz": "120 Hz",
+                    "140hz": "140 Hz",
+                    "150hz": "150 Hz",
+                    "160hz": "160 Hz",
+                    "170hz": "170 Hz",
+                    "180hz": "180 Hz",
+                    "190hz": "190 Hz",
+                    "200hz": "200 Hz",
+                    "full": "পূর্ণ পরিসর"
                 }
             },
             "main_display": {
@@ -290,11 +348,26 @@
                     "temp": "অস্থায়ী"
                 }
             },
+            "main_filters": {
+                "name": "প্রধান আউটপুট ফিল্টার",
+                "state": {
+                    "full_range": "পূর্ণ পরিসর",
+                    "high_pass": "হাই পাস"
+                }
+            },
             "main_ir_learning_device": {
                 "name": "IR শেখার ডিভাইস",
                 "state": {
                     "amp": "অ্যামপ্লিফায়ার",
                     "bls": "BluOS"
+                }
+            },
+            "main_listen_mode": {
+                "name": "শোনার মোড",
+                "state": {
+                    "mono": "Mono",
+                    "reversed": "Reversed",
+                    "stereo": "Stereo"
                 }
             },
             "main_listening_mode_analog": {
@@ -421,6 +494,35 @@
                     "surroundex": "Dolby Surround EX"
                 }
             },
+            "main_phono_mode": {
+                "name": "ফোনো কার্টিজের ধরন",
+                "state": {
+                    "mc": "MC",
+                    "mm": "MM"
+                }
+            },
+            "main_polarity": {
+                "name": "পোলারিটি",
+                "state": {
+                    "positive": "ধনাত্মক",
+                    "reversed": "বিপরীত"
+                }
+            },
+            "main_preout_sub": {
+                "name": "সাবউফার আউটপুট",
+                "state": {
+                    "preout": "Preout",
+                    "subwoofer": "সাবউফার"
+                }
+            },
+            "main_single_ended_sample_rate": {
+                "name": "সিঙ্গেল-এন্ডেড ইনপুটের স্যাম্পল রেট",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_speaker_back_config2": {
                 "name": "পিছনের স্পিকারের আকার",
                 "state": {
@@ -435,6 +537,18 @@
                     "large": "বড়",
                     "off": "বন্ধ",
                     "small": "ছোট"
+                }
+            },
+            "main_speaker_compensation": {
+                "name": "স্পিকার ইম্পিডেন্স ক্ষতিপূরণ",
+                "state": {
+                    "2ohms": "2 Ω",
+                    "4ohms": "4 Ω",
+                    "5ohms": "5 Ω",
+                    "6ohms": "6 Ω",
+                    "7ohms": "7 Ω",
+                    "8ohms": "8 Ω",
+                    "over_8ohms": "> 8 Ω"
                 }
             },
             "main_speaker_front_config": {
@@ -598,6 +712,12 @@
             }
         },
         "sensor": {
+            "dirac_name": {
+                "name": "Dirac ফিল্টার {filter} নাম"
+            },
+            "dirac_state": {
+                "name": "Dirac ফিল্টার {filter} অবস্থা"
+            },
             "dsp_version": {
                 "name": "DSP সংস্করণ"
             },
@@ -716,11 +836,17 @@
             }
         },
         "switch": {
+            "main_audyssey_deq": {
+                "name": "Audyssey Dynamic EQ"
+            },
             "main_auto_sense": {
                 "name": "স্বয়ংক্রিয় শনাক্তকরণ"
             },
             "main_auto_standby": {
                 "name": "স্বয়ংক্রিয় স্ট্যান্ডবাই"
+            },
+            "main_bass": {
+                "name": "Bass EQ"
             },
             "main_cec_audio": {
                 "name": "HDMI CEC সিস্টেম অডিও"
@@ -736,6 +862,9 @@
             },
             "main_dimmer": {
                 "name": "সামনের VFD ডিমার"
+            },
+            "main_dolby_center_spread": {
+                "name": "Dolby Center Spread"
             },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
@@ -754,6 +883,9 @@
             },
             "main_enhanced_stereo_surround": {
                 "name": "Enhanced stereo সারাউন্ড"
+            },
+            "main_eq": {
+                "name": "Bass EQ"
             },
             "main_lcd_display": {
                 "name": "LCD ডিসপ্লে"

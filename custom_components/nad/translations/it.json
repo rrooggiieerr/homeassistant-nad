@@ -152,6 +152,9 @@
             "main_dts_center_gain": {
                 "name": "DTS Center Gain"
             },
+            "main_dts_dialog_control": {
+                "name": "DTS Dialog Control"
+            },
             "main_dts_drc": {
                 "name": "Controllo gamma dinamica DTS"
             },
@@ -265,6 +268,32 @@
             }
         },
         "select": {
+            "main_adc_sample_rate": {
+                "name": "Frequenza di campionamento ADC",
+                "state": {
+                    "48k": "48 kHz",
+                    "96k": "96 kHz",
+                    "192k": "192 kHz"
+                }
+            },
+            "main_audyssey": {
+                "name": "Curva Audyssey",
+                "state": {
+                    "audyssey": "Audyssey",
+                    "flat": "Flat",
+                    "nad": "NAD",
+                    "off": "Spento"
+                }
+            },
+            "main_audyssey_adv": {
+                "name": "Audyssey Dynamic Volume",
+                "state": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "off": "Spento"
+                }
+            },
             "main_auto_trigger": {
                 "name": "Ingresso trigger",
                 "state": {
@@ -275,12 +304,41 @@
                     "zone4": "Zona 4"
                 }
             },
+            "main_balance_sample_rate": {
+                "name": "Frequenza di campionamento ingresso bilanciato",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_bt_mode": {
                 "name": "Modalità Bluetooth",
                 "state": {
                     "off": "Spento",
                     "sink": "Ricevitore",
                     "source": "Fonte"
+                }
+            },
+            "main_crossover_frequency": {
+                "name": "Frequenza di crossover subwoofer",
+                "state": {
+                    "40hz": "40 Hz",
+                    "50hz": "50 Hz",
+                    "60hz": "60 Hz",
+                    "70hz": "70 Hz",
+                    "80hz": "80 Hz",
+                    "90hz": "90 Hz",
+                    "100hz": "100 Hz",
+                    "120hz": "120 Hz",
+                    "140hz": "140 Hz",
+                    "150hz": "150 Hz",
+                    "160hz": "160 Hz",
+                    "170hz": "170 Hz",
+                    "180hz": "180 Hz",
+                    "190hz": "190 Hz",
+                    "200hz": "200 Hz",
+                    "full": "Gamma completa"
                 }
             },
             "main_display": {
@@ -290,11 +348,26 @@
                     "temp": "Temporaneo"
                 }
             },
+            "main_filters": {
+                "name": "Filtro uscita principale",
+                "state": {
+                    "full_range": "Gamma completa",
+                    "high_pass": "Passa-alto"
+                }
+            },
             "main_ir_learning_device": {
                 "name": "Dispositivo di apprendimento IR",
                 "state": {
                     "amp": "Amplificatore",
                     "bls": "BluOS"
+                }
+            },
+            "main_listen_mode": {
+                "name": "Modalità di ascolto",
+                "state": {
+                    "mono": "Mono",
+                    "reversed": "Reversed",
+                    "stereo": "Stereo"
                 }
             },
             "main_listening_mode_analog": {
@@ -421,6 +494,35 @@
                     "surroundex": "Dolby Surround EX"
                 }
             },
+            "main_phono_mode": {
+                "name": "Tipo di testina fono",
+                "state": {
+                    "mc": "MC",
+                    "mm": "MM"
+                }
+            },
+            "main_polarity": {
+                "name": "Polarità",
+                "state": {
+                    "positive": "Positiva",
+                    "reversed": "Invertita"
+                }
+            },
+            "main_preout_sub": {
+                "name": "Uscita subwoofer",
+                "state": {
+                    "preout": "Preout",
+                    "subwoofer": "Subwoofer"
+                }
+            },
+            "main_single_ended_sample_rate": {
+                "name": "Frequenza di campionamento ingresso sbilanciato",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_speaker_back_config2": {
                 "name": "Dimensione diffusori posteriori",
                 "state": {
@@ -435,6 +537,18 @@
                     "large": "Largo",
                     "off": "Spento",
                     "small": "Piccolo"
+                }
+            },
+            "main_speaker_compensation": {
+                "name": "Compensazione impedenza diffusori",
+                "state": {
+                    "2ohms": "2 Ω",
+                    "4ohms": "4 Ω",
+                    "5ohms": "5 Ω",
+                    "6ohms": "6 Ω",
+                    "7ohms": "7 Ω",
+                    "8ohms": "8 Ω",
+                    "over_8ohms": "> 8 Ω"
                 }
             },
             "main_speaker_front_config": {
@@ -598,6 +712,12 @@
             }
         },
         "sensor": {
+            "dirac_name": {
+                "name": "Nome filtro Dirac {filter}"
+            },
+            "dirac_state": {
+                "name": "Stato filtro Dirac {filter}"
+            },
             "dsp_version": {
                 "name": "Versione DSP"
             },
@@ -716,11 +836,17 @@
             }
         },
         "switch": {
+            "main_audyssey_deq": {
+                "name": "Audyssey Dynamic EQ"
+            },
             "main_auto_sense": {
                 "name": "Rilevamento automatico"
             },
             "main_auto_standby": {
                 "name": "Standby automatico"
+            },
+            "main_bass": {
+                "name": "Bass EQ"
             },
             "main_cec_audio": {
                 "name": "Audio di sistema HDMI CEC"
@@ -736,6 +862,9 @@
             },
             "main_dimmer": {
                 "name": "Dimmer VFD frontale"
+            },
+            "main_dolby_center_spread": {
+                "name": "Dolby Center Spread"
             },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
@@ -754,6 +883,9 @@
             },
             "main_enhanced_stereo_surround": {
                 "name": "Enhanced stereo surround"
+            },
+            "main_eq": {
+                "name": "Bass EQ"
             },
             "main_lcd_display": {
                 "name": "Display LCD"

@@ -19,6 +19,12 @@ PARALLEL_UPDATES = 1
 
 _ENTITY_DESCRIPTIONS = [
     SwitchEntityDescription(
+        key="Main.Audyssey.DEQ",
+        translation_key="main_audyssey_deq",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SwitchEntityDescription(
         key="Main.AutoSense",
         translation_key="main_auto_sense",
         entity_category=EntityCategory.CONFIG,
@@ -27,6 +33,12 @@ _ENTITY_DESCRIPTIONS = [
     SwitchEntityDescription(
         key="Main.AutoStandby",
         translation_key="main_auto_standby",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SwitchEntityDescription(
+        key="Main.Bass",
+        translation_key="main_bass",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
     ),
@@ -57,6 +69,12 @@ _ENTITY_DESCRIPTIONS = [
     SwitchEntityDescription(
         key="Main.Dimmer",
         translation_key="main_dimmer",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SwitchEntityDescription(
+        key="Main.Dolby.CenterSpread",
+        translation_key="main_dolby_center_spread",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
     ),
@@ -93,6 +111,12 @@ _ENTITY_DESCRIPTIONS = [
     SwitchEntityDescription(
         key="Main.EnhancedStereo.Surround",
         translation_key="main_enhanced_stereo_surround",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SwitchEntityDescription(
+        key="Main.EQ",
+        translation_key="main_eq",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
     ),

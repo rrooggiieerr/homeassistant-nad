@@ -152,6 +152,9 @@
             "main_dts_center_gain": {
                 "name": "DTS Center Gain"
             },
+            "main_dts_dialog_control": {
+                "name": "DTS Dialog Control"
+            },
             "main_dts_drc": {
                 "name": "DTS டைனமிக் வரம்பு கட்டுப்பாடு"
             },
@@ -265,6 +268,32 @@
             }
         },
         "select": {
+            "main_adc_sample_rate": {
+                "name": "ADC மாதிரி வீதம்",
+                "state": {
+                    "48k": "48 kHz",
+                    "96k": "96 kHz",
+                    "192k": "192 kHz"
+                }
+            },
+            "main_audyssey": {
+                "name": "Audyssey வளைவு",
+                "state": {
+                    "audyssey": "Audyssey",
+                    "flat": "Flat",
+                    "nad": "NAD",
+                    "off": "அணை"
+                }
+            },
+            "main_audyssey_adv": {
+                "name": "Audyssey Dynamic Volume",
+                "state": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "off": "அணை"
+                }
+            },
             "main_auto_trigger": {
                 "name": "டிரிகர் உள்ளீடு",
                 "state": {
@@ -275,12 +304,41 @@
                     "zone4": "மண்டலம் 4"
                 }
             },
+            "main_balance_sample_rate": {
+                "name": "சமநிலை உள்ளீட்டின் மாதிரி வீதம்",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_bt_mode": {
                 "name": "Bluetooth பயன்முறை",
                 "state": {
                     "off": "அணை",
                     "sink": "பெறுநர்",
                     "source": "மூலம்"
+                }
+            },
+            "main_crossover_frequency": {
+                "name": "சப்வூஃபர் கிராஸ்ஓவர் அதிர்வெண்",
+                "state": {
+                    "40hz": "40 Hz",
+                    "50hz": "50 Hz",
+                    "60hz": "60 Hz",
+                    "70hz": "70 Hz",
+                    "80hz": "80 Hz",
+                    "90hz": "90 Hz",
+                    "100hz": "100 Hz",
+                    "120hz": "120 Hz",
+                    "140hz": "140 Hz",
+                    "150hz": "150 Hz",
+                    "160hz": "160 Hz",
+                    "170hz": "170 Hz",
+                    "180hz": "180 Hz",
+                    "190hz": "190 Hz",
+                    "200hz": "200 Hz",
+                    "full": "முழு வரம்பு"
                 }
             },
             "main_display": {
@@ -290,11 +348,26 @@
                     "temp": "தற்காலிகம்"
                 }
             },
+            "main_filters": {
+                "name": "முதன்மை வெளியீட்டு வடிகட்டி",
+                "state": {
+                    "full_range": "முழு வரம்பு",
+                    "high_pass": "ஹை பாஸ்"
+                }
+            },
             "main_ir_learning_device": {
                 "name": "IR கற்றல் சாதனம்",
                 "state": {
                     "amp": "பெருக்கி",
                     "bls": "BluOS"
+                }
+            },
+            "main_listen_mode": {
+                "name": "கேட்கும் பயன்முறை",
+                "state": {
+                    "mono": "Mono",
+                    "reversed": "Reversed",
+                    "stereo": "Stereo"
                 }
             },
             "main_listening_mode_analog": {
@@ -421,6 +494,35 @@
                     "surroundex": "Dolby Surround EX"
                 }
             },
+            "main_phono_mode": {
+                "name": "ஃபோனோ கார்ட்ரிட்ஜ் வகை",
+                "state": {
+                    "mc": "MC",
+                    "mm": "MM"
+                }
+            },
+            "main_polarity": {
+                "name": "துருவத்தன்மை",
+                "state": {
+                    "positive": "நேர்",
+                    "reversed": "தலைகீழ்"
+                }
+            },
+            "main_preout_sub": {
+                "name": "சப்வூஃபர் வெளியீடு",
+                "state": {
+                    "preout": "Preout",
+                    "subwoofer": "சப்வூஃபர்"
+                }
+            },
+            "main_single_ended_sample_rate": {
+                "name": "சமநிலையற்ற உள்ளீட்டின் மாதிரி வீதம்",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_speaker_back_config2": {
                 "name": "பின் ஸ்பீக்கர் அளவு",
                 "state": {
@@ -435,6 +537,18 @@
                     "large": "பெரியது",
                     "off": "அணை",
                     "small": "சிறியது"
+                }
+            },
+            "main_speaker_compensation": {
+                "name": "ஸ்பீக்கர் மின்மறுப்பு ஈடுசெய்தல்",
+                "state": {
+                    "2ohms": "2 Ω",
+                    "4ohms": "4 Ω",
+                    "5ohms": "5 Ω",
+                    "6ohms": "6 Ω",
+                    "7ohms": "7 Ω",
+                    "8ohms": "8 Ω",
+                    "over_8ohms": "> 8 Ω"
                 }
             },
             "main_speaker_front_config": {
@@ -598,6 +712,12 @@
             }
         },
         "sensor": {
+            "dirac_name": {
+                "name": "Dirac வடிகட்டி {filter} பெயர்"
+            },
+            "dirac_state": {
+                "name": "Dirac வடிகட்டி {filter} நிலை"
+            },
             "dsp_version": {
                 "name": "DSP பதிப்பு"
             },
@@ -716,11 +836,17 @@
             }
         },
         "switch": {
+            "main_audyssey_deq": {
+                "name": "Audyssey Dynamic EQ"
+            },
             "main_auto_sense": {
                 "name": "தானியங்கு கண்டறிதல்"
             },
             "main_auto_standby": {
                 "name": "தானியங்கு காத்திருப்பு"
+            },
+            "main_bass": {
+                "name": "Bass EQ"
             },
             "main_cec_audio": {
                 "name": "HDMI CEC கணினி ஆடியோ"
@@ -736,6 +862,9 @@
             },
             "main_dimmer": {
                 "name": "முன் VFD மங்கலாக்கி"
+            },
+            "main_dolby_center_spread": {
+                "name": "Dolby Center Spread"
             },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
@@ -754,6 +883,9 @@
             },
             "main_enhanced_stereo_surround": {
                 "name": "Enhanced stereo சரவுண்ட்"
+            },
+            "main_eq": {
+                "name": "Bass EQ"
             },
             "main_lcd_display": {
                 "name": "LCD காட்சி"

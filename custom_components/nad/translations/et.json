@@ -306,11 +306,26 @@
                     "7r": "Parem −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetoothi režiim",
+                "state": {
+                    "off": "Väljas",
+                    "sink": "Vastuvõtja",
+                    "source": "Allikas"
+                }
+            },
             "main_display": {
                 "name": "Kuva",
                 "state": {
                     "on": "Alati sisse lülitatud",
                     "temp": "Ajutine"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR-õppeseade",
+                "state": {
+                    "amp": "Võimendi",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Parema võimendi temperatuur"
             },
+            "main_vfd_version": {
+                "name": "VFD versioon"
+            },
             "main_video_bits": {
                 "name": "Video värvisügavus"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Video eraldusvõime"
+            },
+            "source_input": {
+                "name": "Allika {source} sisend"
+            },
+            "source_slot": {
+                "name": "Allika {source} pesa"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Allika 10 nimi"
+            },
+            "source11_name": {
+                "name": "Allika 11 nimi"
+            },
+            "source12_name": {
+                "name": "Allika 12 nimi"
+            },
+            "source13_name": {
+                "name": "Allika 13 nimi"
+            },
+            "source14_name": {
+                "name": "Allika 14 nimi"
+            },
+            "source15_name": {
+                "name": "Allika 15 nimi"
+            },
+            "source16_name": {
+                "name": "Allika 16 nimi"
             },
             "source1_name": {
                 "name": "Allika 1 nimi"

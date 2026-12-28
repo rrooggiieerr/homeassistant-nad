@@ -306,11 +306,26 @@
                     "7r": "يمين −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "وضع Bluetooth",
+                "state": {
+                    "off": "إيقاف",
+                    "sink": "مستقبِل",
+                    "source": "المصدر"
+                }
+            },
             "main_display": {
                 "name": "الشاشة",
                 "state": {
                     "on": "قيد التشغيل دائمًا",
                     "temp": "مؤقت"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "جهاز تعلّم الأشعة تحت الحمراء",
+                "state": {
+                    "amp": "مضخّم",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "حرارة المضخم الأيمن"
             },
+            "main_vfd_version": {
+                "name": "إصدار VFD"
+            },
             "main_video_bits": {
                 "name": "عمق ألوان الفيديو"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "دقة الفيديو"
+            },
+            "source_input": {
+                "name": "مدخل المصدر {source}"
+            },
+            "source_slot": {
+                "name": "فتحة المصدر {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "اسم المصدر 10"
+            },
+            "source11_name": {
+                "name": "اسم المصدر 11"
+            },
+            "source12_name": {
+                "name": "اسم المصدر 12"
+            },
+            "source13_name": {
+                "name": "اسم المصدر 13"
+            },
+            "source14_name": {
+                "name": "اسم المصدر 14"
+            },
+            "source15_name": {
+                "name": "اسم المصدر 15"
+            },
+            "source16_name": {
+                "name": "اسم المصدر 16"
             },
             "source1_name": {
                 "name": "اسم المصدر 1"

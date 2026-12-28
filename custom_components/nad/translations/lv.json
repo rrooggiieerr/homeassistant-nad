@@ -306,11 +306,26 @@
                     "7r": "Pa labi −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth režīms",
+                "state": {
+                    "off": "Izslēgts",
+                    "sink": "Uztvērējs",
+                    "source": "Avots"
+                }
+            },
             "main_display": {
                 "name": "Displejs",
                 "state": {
                     "on": "Vienmēr ieslēgts",
                     "temp": "Īslaicīgi"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR apmācības ierīce",
+                "state": {
+                    "amp": "Pastiprinātājs",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Labā pastiprinātāja temperatūra"
             },
+            "main_vfd_version": {
+                "name": "VFD versija"
+            },
             "main_video_bits": {
                 "name": "Video krāsu dziļums"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Video izšķirtspēja"
+            },
+            "source_input": {
+                "name": "Avota {source} ieeja"
+            },
+            "source_slot": {
+                "name": "Avota {source} slots"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "10. avota nosaukums"
+            },
+            "source11_name": {
+                "name": "11. avota nosaukums"
+            },
+            "source12_name": {
+                "name": "12. avota nosaukums"
+            },
+            "source13_name": {
+                "name": "13. avota nosaukums"
+            },
+            "source14_name": {
+                "name": "14. avota nosaukums"
+            },
+            "source15_name": {
+                "name": "15. avota nosaukums"
+            },
+            "source16_name": {
+                "name": "16. avota nosaukums"
             },
             "source1_name": {
                 "name": "1. avota nosaukums"

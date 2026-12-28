@@ -306,11 +306,26 @@
                     "7r": "ডান −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth মোড",
+                "state": {
+                    "off": "বন্ধ",
+                    "sink": "গ্রাহক",
+                    "source": "উৎস"
+                }
+            },
             "main_display": {
                 "name": "ডিসপ্লে",
                 "state": {
                     "on": "সবসময় চালু",
                     "temp": "অস্থায়ী"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR শেখার ডিভাইস",
+                "state": {
+                    "amp": "অ্যামপ্লিফায়ার",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "ডান অ্যামপ্লিফায়ারের তাপমাত্রা"
             },
+            "main_vfd_version": {
+                "name": "VFD সংস্করণ"
+            },
             "main_video_bits": {
                 "name": "ভিডিও রঙের গভীরতা"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "ভিডিও রেজোলিউশন"
+            },
+            "source_input": {
+                "name": "উৎস {source} ইনপুট"
+            },
+            "source_slot": {
+                "name": "উৎস {source} স্লট"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "উৎস 10-এর নাম"
+            },
+            "source11_name": {
+                "name": "উৎস 11-এর নাম"
+            },
+            "source12_name": {
+                "name": "উৎস 12-এর নাম"
+            },
+            "source13_name": {
+                "name": "উৎস 13-এর নাম"
+            },
+            "source14_name": {
+                "name": "উৎস 14-এর নাম"
+            },
+            "source15_name": {
+                "name": "উৎস 15-এর নাম"
+            },
+            "source16_name": {
+                "name": "উৎস 16-এর নাম"
             },
             "source1_name": {
                 "name": "উৎস 1-এর নাম"

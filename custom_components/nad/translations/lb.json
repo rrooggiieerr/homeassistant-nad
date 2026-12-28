@@ -306,11 +306,26 @@
                     "7r": "Riets −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth-Modus",
+                "state": {
+                    "off": "Aus",
+                    "sink": "Empfänger",
+                    "source": "Quell"
+                }
+            },
             "main_display": {
                 "name": "Display",
                 "state": {
                     "on": "Ëmmer un",
                     "temp": "Temporär"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR-Léierapparat",
+                "state": {
+                    "amp": "Verstäerker",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Temperatur rietse Verstäerker"
             },
+            "main_vfd_version": {
+                "name": "VFD-Versioun"
+            },
             "main_video_bits": {
                 "name": "Video-Faarfdéift"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Video-Opléisung"
+            },
+            "source_input": {
+                "name": "Quell {source} Agang"
+            },
+            "source_slot": {
+                "name": "Quell {source} Steckplaz"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Numm Quell 10"
+            },
+            "source11_name": {
+                "name": "Numm Quell 11"
+            },
+            "source12_name": {
+                "name": "Numm Quell 12"
+            },
+            "source13_name": {
+                "name": "Numm Quell 13"
+            },
+            "source14_name": {
+                "name": "Numm Quell 14"
+            },
+            "source15_name": {
+                "name": "Numm Quell 15"
+            },
+            "source16_name": {
+                "name": "Numm Quell 16"
             },
             "source1_name": {
                 "name": "Numm Quell 1"

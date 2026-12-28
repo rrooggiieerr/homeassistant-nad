@@ -155,8 +155,17 @@
       "main_balance": {
         "default": "mdi:scale-balance"
       },
+      "main_bt_mode": {
+        "default": "mdi:bluetooth-settings",
+        "state": {
+          "off": "mdi:bluetooth-off"
+        }
+      },
       "main_display": {
         "default": "mdi:monitor"
+      },
+      "main_ir_learning_device": {
+        "default": "mdi:remote"
       },
       "main_listening_mode_analog": {
         "default": "mdi:surround-sound"
@@ -270,6 +279,9 @@
       "main_bt_work_mode": {
         "default": "mdi:bluetooth-settings"
       },
+      "main_vfd_version": {
+        "default": "mdi:chip"
+      },
       "main_video_bits": {
         "default": "mdi:palette"
       },
@@ -278,6 +290,12 @@
       },
       "main_video_resolution": {
         "default": "mdi:monitor"
+      },
+      "source_input": {
+        "default": "mdi:import"
+      },
+      "source_slot": {
+        "default": "mdi:expansion-card"
       },
       "tuner_dab_dls": {
         "default": "mdi:radio"
@@ -413,6 +431,24 @@
         "default": "mdi:bluetooth"
       },
       "source10_name": {
+        "default": "mdi:import"
+      },
+      "source11_name": {
+        "default": "mdi:import"
+      },
+      "source12_name": {
+        "default": "mdi:import"
+      },
+      "source13_name": {
+        "default": "mdi:import"
+      },
+      "source14_name": {
+        "default": "mdi:import"
+      },
+      "source15_name": {
+        "default": "mdi:import"
+      },
+      "source16_name": {
         "default": "mdi:import"
       },
       "source1_name": {

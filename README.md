@@ -206,7 +206,7 @@ Settings with a value, like the speaker levels and distances, bass and treble, l
 
 ### Selects
 
-Settings with a choice, like the listening mode per type of input, the speaker configuration, the trigger outputs, the display, the video settings, the tuner band, the balance, and, per source, the volume control.
+Settings with a choice, like the listening mode per type of input, the speaker configuration, the trigger outputs, the display, the video settings, the tuner band, the balance, the Bluetooth mode, the IR learning device, and, per source, the volume control.
 
 ### Text
 
@@ -214,7 +214,7 @@ The source names and the Bluetooth name.
 
 ### Sensors
 
-The format of the audio and video, like the codec, channels, sample rate, and resolution, the firmware versions, the Bluetooth status, and the amplifier temperature.
+The format of the audio and video, like the codec, channels, sample rate, and resolution, the firmware versions, the Bluetooth status, the amplifier temperature, and, per source, the input and slot.
 A tuner without an amplifier has sensors for the FM RDS name and text, and the
 <abbr title="Digital Audio Broadcasting">DAB</abbr> and XM channel and title. On a receiver, the
 media player shows these.

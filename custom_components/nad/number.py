@@ -402,7 +402,7 @@ _ENTITY_DESCRIPTIONS = [
             native_unit_of_measurement=UnitOfSoundPressure.DECIBEL,
             entity_registry_enabled_default=False,
         )
-        for i in range(1, 11)
+        for i in range(1, 17)
     ),
     *(
         NumberEntityDescription(
@@ -413,7 +413,7 @@ _ENTITY_DESCRIPTIONS = [
             native_unit_of_measurement=UnitOfSoundPressure.DECIBEL,
             entity_registry_enabled_default=False,
         )
-        for i in range(1, 11)
+        for i in range(1, 17)
     ),
 ]
 

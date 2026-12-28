@@ -306,11 +306,26 @@
                     "7r": "Rechts −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth-modus",
+                "state": {
+                    "off": "Uit",
+                    "sink": "Ontvanger",
+                    "source": "Bron"
+                }
+            },
             "main_display": {
                 "name": "Scherm",
                 "state": {
                     "on": "Altijd aan",
                     "temp": "Tijdelijk"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR-leerapparaat",
+                "state": {
+                    "amp": "Versterker",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Temperatuur rechterversterker"
             },
+            "main_vfd_version": {
+                "name": "VFD-versie"
+            },
             "main_video_bits": {
                 "name": "Videokleurdiepte"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Videoresolutie"
+            },
+            "source_input": {
+                "name": "Bron {source} ingang"
+            },
+            "source_slot": {
+                "name": "Bron {source} slot"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Naam bron 10"
+            },
+            "source11_name": {
+                "name": "Naam bron 11"
+            },
+            "source12_name": {
+                "name": "Naam bron 12"
+            },
+            "source13_name": {
+                "name": "Naam bron 13"
+            },
+            "source14_name": {
+                "name": "Naam bron 14"
+            },
+            "source15_name": {
+                "name": "Naam bron 15"
+            },
+            "source16_name": {
+                "name": "Naam bron 16"
             },
             "source1_name": {
                 "name": "Naam bron 1"

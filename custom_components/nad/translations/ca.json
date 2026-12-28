@@ -306,11 +306,26 @@
                     "7r": "Dreta −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Mode Bluetooth",
+                "state": {
+                    "off": "OFF",
+                    "sink": "Receptor",
+                    "source": "Font"
+                }
+            },
             "main_display": {
                 "name": "Pantalla",
                 "state": {
                     "on": "Sempre encès",
                     "temp": "Temporal"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Dispositiu d'aprenentatge IR",
+                "state": {
+                    "amp": "Amplificador",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Temperatura de l'amplificador dret"
             },
+            "main_vfd_version": {
+                "name": "Versió VFD"
+            },
             "main_video_bits": {
                 "name": "Profunditat de color del vídeo"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Resolució de vídeo"
+            },
+            "source_input": {
+                "name": "Entrada de la font {source}"
+            },
+            "source_slot": {
+                "name": "Ranura de la font {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Nom de la font 10"
+            },
+            "source11_name": {
+                "name": "Nom de la font 11"
+            },
+            "source12_name": {
+                "name": "Nom de la font 12"
+            },
+            "source13_name": {
+                "name": "Nom de la font 13"
+            },
+            "source14_name": {
+                "name": "Nom de la font 14"
+            },
+            "source15_name": {
+                "name": "Nom de la font 15"
+            },
+            "source16_name": {
+                "name": "Nom de la font 16"
             },
             "source1_name": {
                 "name": "Nom de la font 1"

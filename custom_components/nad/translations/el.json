@@ -306,11 +306,26 @@
                     "7r": "Δεξιά −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Ρόλος Bluetooth",
+                "state": {
+                    "off": "Ανενεργό",
+                    "sink": "Δέκτης",
+                    "source": "Πηγή"
+                }
+            },
             "main_display": {
                 "name": "Εμφάνιση",
                 "state": {
                     "on": "Πάντα ενεργό",
                     "temp": "Προσωρινά"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Συσκευή εκμάθησης IR",
+                "state": {
+                    "amp": "Ενισχυτής",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Θερμοκρασία δεξιού ενισχυτή"
             },
+            "main_vfd_version": {
+                "name": "Έκδοση VFD"
+            },
             "main_video_bits": {
                 "name": "Βάθος χρώματος βίντεο"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Ανάλυση βίντεο"
+            },
+            "source_input": {
+                "name": "Είσοδος πηγής {source}"
+            },
+            "source_slot": {
+                "name": "Υποδοχή πηγής {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Όνομα πηγής 10"
+            },
+            "source11_name": {
+                "name": "Όνομα πηγής 11"
+            },
+            "source12_name": {
+                "name": "Όνομα πηγής 12"
+            },
+            "source13_name": {
+                "name": "Όνομα πηγής 13"
+            },
+            "source14_name": {
+                "name": "Όνομα πηγής 14"
+            },
+            "source15_name": {
+                "name": "Όνομα πηγής 15"
+            },
+            "source16_name": {
+                "name": "Όνομα πηγής 16"
             },
             "source1_name": {
                 "name": "Όνομα πηγής 1"

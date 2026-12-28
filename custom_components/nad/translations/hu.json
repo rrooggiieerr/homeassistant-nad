@@ -306,11 +306,26 @@
                     "7r": "Jobb −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth-szerep",
+                "state": {
+                    "off": "Ki",
+                    "sink": "Vevő",
+                    "source": "Forrás"
+                }
+            },
             "main_display": {
                 "name": "Kijelző",
                 "state": {
                     "on": "Mindig bekapcsolva",
                     "temp": "Ideiglenes"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR-tanuló eszköz",
+                "state": {
+                    "amp": "Erősítő",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Jobb erősítő hőmérséklete"
             },
+            "main_vfd_version": {
+                "name": "VFD-verzió"
+            },
             "main_video_bits": {
                 "name": "Videó színmélység"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Videó felbontás"
+            },
+            "source_input": {
+                "name": "{source} forrás bemenete"
+            },
+            "source_slot": {
+                "name": "{source} forrás foglalata"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "10. forrás neve"
+            },
+            "source11_name": {
+                "name": "11. forrás neve"
+            },
+            "source12_name": {
+                "name": "12. forrás neve"
+            },
+            "source13_name": {
+                "name": "13. forrás neve"
+            },
+            "source14_name": {
+                "name": "14. forrás neve"
+            },
+            "source15_name": {
+                "name": "15. forrás neve"
+            },
+            "source16_name": {
+                "name": "16. forrás neve"
             },
             "source1_name": {
                 "name": "1. forrás neve"

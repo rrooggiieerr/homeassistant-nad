@@ -306,11 +306,26 @@
                     "7r": "Dešinė −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth režimas",
+                "state": {
+                    "off": "Išjungta",
+                    "sink": "Imtuvas",
+                    "source": "Šaltinis"
+                }
+            },
             "main_display": {
                 "name": "Ekranas",
                 "state": {
                     "on": "Visada įjungta",
                     "temp": "Laikinai"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR mokymosi įrenginys",
+                "state": {
+                    "amp": "Stiprintuvas",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Dešiniojo stiprintuvo temperatūra"
             },
+            "main_vfd_version": {
+                "name": "VFD versija"
+            },
             "main_video_bits": {
                 "name": "Vaizdo spalvų gylis"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Vaizdo raiška"
+            },
+            "source_input": {
+                "name": "Šaltinio {source} įvestis"
+            },
+            "source_slot": {
+                "name": "Šaltinio {source} lizdas"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "10 šaltinio pavadinimas"
+            },
+            "source11_name": {
+                "name": "11 šaltinio pavadinimas"
+            },
+            "source12_name": {
+                "name": "12 šaltinio pavadinimas"
+            },
+            "source13_name": {
+                "name": "13 šaltinio pavadinimas"
+            },
+            "source14_name": {
+                "name": "14 šaltinio pavadinimas"
+            },
+            "source15_name": {
+                "name": "15 šaltinio pavadinimas"
+            },
+            "source16_name": {
+                "name": "16 šaltinio pavadinimas"
             },
             "source1_name": {
                 "name": "1 šaltinio pavadinimas"

@@ -306,11 +306,26 @@
                     "7r": "دائیں −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth موڈ",
+                "state": {
+                    "off": "بند",
+                    "sink": "وصول کنندہ",
+                    "source": "ماخذ"
+                }
+            },
             "main_display": {
                 "name": "ڈسپلے",
                 "state": {
                     "on": "ہمیشہ آن",
                     "temp": "عارضی"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR لرننگ آلہ",
+                "state": {
+                    "amp": "ایمپلیفائر",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "دائیں ایمپلیفائر کا درجہ حرارت"
             },
+            "main_vfd_version": {
+                "name": "VFD ورژن"
+            },
             "main_video_bits": {
                 "name": "ویڈیو رنگ کی گہرائی"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "ویڈیو ریزولوشن"
+            },
+            "source_input": {
+                "name": "ماخذ {source} ان پٹ"
+            },
+            "source_slot": {
+                "name": "ماخذ {source} سلاٹ"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "ماخذ 10 کا نام"
+            },
+            "source11_name": {
+                "name": "ماخذ 11 کا نام"
+            },
+            "source12_name": {
+                "name": "ماخذ 12 کا نام"
+            },
+            "source13_name": {
+                "name": "ماخذ 13 کا نام"
+            },
+            "source14_name": {
+                "name": "ماخذ 14 کا نام"
+            },
+            "source15_name": {
+                "name": "ماخذ 15 کا نام"
+            },
+            "source16_name": {
+                "name": "ماخذ 16 کا نام"
             },
             "source1_name": {
                 "name": "ماخذ 1 کا نام"

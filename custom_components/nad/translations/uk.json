@@ -306,11 +306,26 @@
                     "7r": "Праворуч −7 дБ"
                 }
             },
+            "main_bt_mode": {
+                "name": "Режим Bluetooth",
+                "state": {
+                    "off": "Вимкнено",
+                    "sink": "Приймач",
+                    "source": "Джерело"
+                }
+            },
             "main_display": {
                 "name": "Дисплей",
                 "state": {
                     "on": "Завжди увімкнено",
                     "temp": "Тимчасово"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Пристрій навчання ІЧ",
+                "state": {
+                    "amp": "Підсилювач",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Температура правого підсилювача"
             },
+            "main_vfd_version": {
+                "name": "Версія VFD"
+            },
             "main_video_bits": {
                 "name": "Глибина кольору відео"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Роздільна здатність відео"
+            },
+            "source_input": {
+                "name": "Вхід джерела {source}"
+            },
+            "source_slot": {
+                "name": "Слот джерела {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Назва джерела 10"
+            },
+            "source11_name": {
+                "name": "Назва джерела 11"
+            },
+            "source12_name": {
+                "name": "Назва джерела 12"
+            },
+            "source13_name": {
+                "name": "Назва джерела 13"
+            },
+            "source14_name": {
+                "name": "Назва джерела 14"
+            },
+            "source15_name": {
+                "name": "Назва джерела 15"
+            },
+            "source16_name": {
+                "name": "Назва джерела 16"
             },
             "source1_name": {
                 "name": "Назва джерела 1"

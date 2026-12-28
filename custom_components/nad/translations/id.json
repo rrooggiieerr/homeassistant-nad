@@ -306,11 +306,26 @@
                     "7r": "Kanan −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Mode Bluetooth",
+                "state": {
+                    "off": "Mati",
+                    "sink": "Penerima",
+                    "source": "Sumber"
+                }
+            },
             "main_display": {
                 "name": "Layar",
                 "state": {
                     "on": "Selalu aktif",
                     "temp": "Sementara"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Perangkat pembelajaran IR",
+                "state": {
+                    "amp": "Amplifier",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Suhu amplifier kanan"
             },
+            "main_vfd_version": {
+                "name": "Versi VFD"
+            },
             "main_video_bits": {
                 "name": "Kedalaman warna video"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Resolusi video"
+            },
+            "source_input": {
+                "name": "Input sumber {source}"
+            },
+            "source_slot": {
+                "name": "Slot sumber {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Nama sumber 10"
+            },
+            "source11_name": {
+                "name": "Nama sumber 11"
+            },
+            "source12_name": {
+                "name": "Nama sumber 12"
+            },
+            "source13_name": {
+                "name": "Nama sumber 13"
+            },
+            "source14_name": {
+                "name": "Nama sumber 14"
+            },
+            "source15_name": {
+                "name": "Nama sumber 15"
+            },
+            "source16_name": {
+                "name": "Nama sumber 16"
             },
             "source1_name": {
                 "name": "Nama sumber 1"

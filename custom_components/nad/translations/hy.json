@@ -306,11 +306,26 @@
                     "7r": "Աջ −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth ռեժիմ",
+                "state": {
+                    "off": "Անջատված",
+                    "sink": "Ընդունիչ",
+                    "source": "Աղբյուր"
+                }
+            },
             "main_display": {
                 "name": "Էկրան",
                 "state": {
                     "on": "Միշտ միացված",
                     "temp": "Ժամանակավոր"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR ուսուցման սարք",
+                "state": {
+                    "amp": "Ուժեղացուցիչ",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Աջ ուժեղարարի ջերմաստիճան"
             },
+            "main_vfd_version": {
+                "name": "VFD տարբերակ"
+            },
             "main_video_bits": {
                 "name": "Տեսանյութի գույնի խորություն"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Տեսանյութի լուծաչափ"
+            },
+            "source_input": {
+                "name": "{source} աղբյուրի մուտք"
+            },
+            "source_slot": {
+                "name": "{source} աղբյուրի բնիկ"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Աղբյուր 10-ի անուն"
+            },
+            "source11_name": {
+                "name": "Աղբյուր 11-ի անուն"
+            },
+            "source12_name": {
+                "name": "Աղբյուր 12-ի անուն"
+            },
+            "source13_name": {
+                "name": "Աղբյուր 13-ի անուն"
+            },
+            "source14_name": {
+                "name": "Աղբյուր 14-ի անուն"
+            },
+            "source15_name": {
+                "name": "Աղբյուր 15-ի անուն"
+            },
+            "source16_name": {
+                "name": "Աղբյուր 16-ի անուն"
             },
             "source1_name": {
                 "name": "Աղբյուր 1-ի անուն"

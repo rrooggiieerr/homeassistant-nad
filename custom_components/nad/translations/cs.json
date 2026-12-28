@@ -306,11 +306,26 @@
                     "7r": "Vpravo −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Režim Bluetooth",
+                "state": {
+                    "off": "Vypnuto",
+                    "sink": "Přijímač",
+                    "source": "Zdroj"
+                }
+            },
             "main_display": {
                 "name": "Zobrazení",
                 "state": {
                     "on": "Vždy zapnuto",
                     "temp": "Dočasně"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Zařízení pro učení IR",
+                "state": {
+                    "amp": "Zesilovač",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Teplota pravého zesilovače"
             },
+            "main_vfd_version": {
+                "name": "Verze VFD"
+            },
             "main_video_bits": {
                 "name": "Barevná hloubka videa"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Rozlišení videa"
+            },
+            "source_input": {
+                "name": "Vstup zdroje {source}"
+            },
+            "source_slot": {
+                "name": "Slot zdroje {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Název zdroje 10"
+            },
+            "source11_name": {
+                "name": "Název zdroje 11"
+            },
+            "source12_name": {
+                "name": "Název zdroje 12"
+            },
+            "source13_name": {
+                "name": "Název zdroje 13"
+            },
+            "source14_name": {
+                "name": "Název zdroje 14"
+            },
+            "source15_name": {
+                "name": "Název zdroje 15"
+            },
+            "source16_name": {
+                "name": "Název zdroje 16"
             },
             "source1_name": {
                 "name": "Název zdroje 1"

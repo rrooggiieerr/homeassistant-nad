@@ -306,11 +306,26 @@
                     "7r": "Desno −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth režim",
+                "state": {
+                    "off": "Isključeno",
+                    "sink": "Prijemnik",
+                    "source": "Izvor"
+                }
+            },
             "main_display": {
                 "name": "Prikaz",
                 "state": {
                     "on": "Uvek uključeno",
                     "temp": "Privremeno"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Uređaj za IR učenje",
+                "state": {
+                    "amp": "Pojačalo",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Temperatura desnog pojačala"
             },
+            "main_vfd_version": {
+                "name": "VFD verzija"
+            },
             "main_video_bits": {
                 "name": "Dubina boja videa"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Video rezolucija"
+            },
+            "source_input": {
+                "name": "Ulaz izvora {source}"
+            },
+            "source_slot": {
+                "name": "Slot izvora {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Naziv izvora 10"
+            },
+            "source11_name": {
+                "name": "Naziv izvora 11"
+            },
+            "source12_name": {
+                "name": "Naziv izvora 12"
+            },
+            "source13_name": {
+                "name": "Naziv izvora 13"
+            },
+            "source14_name": {
+                "name": "Naziv izvora 14"
+            },
+            "source15_name": {
+                "name": "Naziv izvora 15"
+            },
+            "source16_name": {
+                "name": "Naziv izvora 16"
             },
             "source1_name": {
                 "name": "Naziv izvora 1"

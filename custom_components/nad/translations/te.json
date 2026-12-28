@@ -306,11 +306,26 @@
                     "7r": "కుడి −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth మోడ్",
+                "state": {
+                    "off": "ఆఫ్",
+                    "sink": "స్వీకర్త",
+                    "source": "మూలం"
+                }
+            },
             "main_display": {
                 "name": "డిస్‌ప్లే",
                 "state": {
                     "on": "ఎల్లప్పుడూ ఆన్",
                     "temp": "తాత్కాలికం"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR అభ్యాస పరికరం",
+                "state": {
+                    "amp": "యాంప్లిఫైయర్",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "కుడి యాంప్లిఫైయర్ ఉష్ణోగ్రత"
             },
+            "main_vfd_version": {
+                "name": "VFD వెర్షన్"
+            },
             "main_video_bits": {
                 "name": "వీడియో రంగు లోతు"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "వీడియో రిజల్యూషన్"
+            },
+            "source_input": {
+                "name": "మూలం {source} ఇన్‌పుట్"
+            },
+            "source_slot": {
+                "name": "మూలం {source} స్లాట్"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "మూలం 10 పేరు"
+            },
+            "source11_name": {
+                "name": "మూలం 11 పేరు"
+            },
+            "source12_name": {
+                "name": "మూలం 12 పేరు"
+            },
+            "source13_name": {
+                "name": "మూలం 13 పేరు"
+            },
+            "source14_name": {
+                "name": "మూలం 14 పేరు"
+            },
+            "source15_name": {
+                "name": "మూలం 15 పేరు"
+            },
+            "source16_name": {
+                "name": "మూలం 16 పేరు"
             },
             "source1_name": {
                 "name": "మూలం 1 పేరు"

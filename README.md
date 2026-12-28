@@ -110,6 +110,10 @@ Use `socket://IP_ADDRESS:PORT` or `rfc2217://IP_ADDRESS:PORT` as the URL, depend
 Build your own ESPHome Serial Proxy using an ESP32 and a serial to <abbr title="transistor-transistor logic">TTL</abbr> converter.
 Install [ESPHome Serial Proxy](https://esphome.io/components/serial_proxy/) and select the Serial Proxy in the configuration flow.
 
+Connect the device to a hardware <abbr title="universal asynchronous receiver-transmitter">UART</abbr> of the ESP32 and configure it for 115200 baud, 8N1.
+Avoid an ESP8266: it has no spare hardware UART, and a software UART at 115200 baud garbles responses, which makes the device appear unavailable at times.
+If you have to use an ESP8266, use its hardware UART and disable logging over serial with `baud_rate: 0` in the `logger` configuration.
+
 Example Serial Proxy using a Wemos C3 Mini:
 
 <img src="https://raw.githubusercontent.com/rrooggiieerr/homeassistant-nad/main/serial_proxy.png" alt="ESPHome Serial Proxy built with a Wemos C3 Mini" style="width: 25%;"/>
@@ -336,6 +340,7 @@ For example, the RDS text is only polled when the tuner is selected.
 
 - For a serial connection, check that you selected the right serial port, and check the cable and connectors as described in the documentation of your device.
   A serial to Ethernet or Wi-Fi bridge must be configured for 115200 baud, 8N1.
+  An [ESPHome Serial Proxy](#esphome-serial-proxy) must use a hardware UART.
 - For an Ethernet connection, check that the device is connected to your network and use `socket://IP_ADDRESS:23` as the URL.
   The device allows only one telnet connection.
   Close any other program or telnet session that is connected to it.

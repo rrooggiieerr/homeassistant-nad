@@ -1,6 +1,7 @@
 """Tests for the NAD config entry setup and migration."""
 
-from unittest.mock import AsyncMock, MagicMock
+from typing import Any
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from nad_serial.exceptions import NADConnectionError
 import pytest
@@ -8,7 +9,7 @@ from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.nad.const import CONF_BUILD, CONF_SERIAL_PORT, DOMAIN
 from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntryState
-from homeassistant.const import CONF_MODEL
+from homeassistant.const import CONF_MODEL, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import (
     device_registry as dr,
@@ -16,7 +17,32 @@ from homeassistant.helpers import (
     issue_registry as ir,
 )
 
-from . import BUILD, HOST, MODEL, SERIAL_NUMBER, SERIAL_PORT, URL
+from . import (
+    BUILD,
+    HOST,
+    MODEL,
+    SERIAL_NUMBER,
+    SERIAL_PORT,
+    URL,
+    configure_device,
+    setup_integration,
+)
+
+# The settings of each source of a C368, by lowercase name, with their platform
+SOURCE_SETTINGS: dict[str, tuple[Platform, dict[str, Any]]] = {
+    "enabled": (Platform.SWITCH, {"operators": "=+-?", "type": "boolean"}),
+    "input": (Platform.SENSOR, {"operators": "?", "type": "string"}),
+    "name": (Platform.TEXT, {"operators": "=?", "type": "string"}),
+    "slot": (Platform.SENSOR, {"operators": "?", "type": "number"}),
+    "volumecontrol": (
+        Platform.SELECT,
+        {"operators": "=+-?", "type": "enum", "values": ["Variable", "Fixed"]},
+    ),
+    "volumefixed": (
+        Platform.NUMBER,
+        {"max": 12, "min": -80, "operators": "=+-?", "step": 0.5, "type": "number"},
+    ),
+}
 
 
 def _add_v1_config_entry(
@@ -353,3 +379,59 @@ async def test_migrate_v1_zones(
     assert entity_registry.async_get(zone.entity_id).unique_id == (
         f"{SERIAL_NUMBER}_zone2"
     )
+
+
+@pytest.mark.usefixtures("mock_connect")
+async def test_only_own_sources(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_nad_device: MagicMock,
+) -> None:
+    """Test only the sources the device has get entities.
+
+    A C368 without MDC cards reports Main.Sources=8. The library then only has the
+    settings of the first 8 of the 16 sources. The entities of the other sources,
+    added by an earlier version, are removed.
+    """
+
+    def add_sources(sources: int) -> None:
+        """Give the mocked device the settings of a number of sources."""
+        configs = {
+            f"source{i}.{setting}": config
+            for i in range(1, sources + 1)
+            for setting, (_, config) in SOURCE_SETTINGS.items()
+        }
+        configure_device(
+            mock_nad_device,
+            {"main.sources": {"operators": "?", "type": "number"}, **configs},
+            {"main.sources": sources},
+        )
+
+    def entities() -> set[tuple[str, str]]:
+        """Return the domain and unique ID of the entities."""
+        return {
+            (entity.domain, entity.unique_id)
+            for entity in er.async_entries_for_config_entry(
+                entity_registry, mock_rs232_config_entry.entry_id
+            )
+        }
+
+    def expected(sources: int) -> set[tuple[str, str]]:
+        """Return the domain and unique ID of the entities of a number of sources."""
+        return {
+            (platform, f"{SERIAL_NUMBER}-source{i}.{setting}")
+            for i in range(1, sources + 1)
+            for setting, (platform, _) in SOURCE_SETTINGS.items()
+        }
+
+    platforms = sorted({platform for platform, _ in SOURCE_SETTINGS.values()})
+    with patch("custom_components.nad.PLATFORMS", platforms):
+        add_sources(16)
+        await setup_integration(hass, mock_rs232_config_entry)
+        assert entities() == expected(16)
+
+        add_sources(8)
+        assert await hass.config_entries.async_reload(mock_rs232_config_entry.entry_id)
+        await hass.async_block_till_done()
+        assert entities() == expected(8)

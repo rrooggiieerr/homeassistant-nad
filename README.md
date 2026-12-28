@@ -332,6 +332,8 @@ For example, the RDS text is only polled when the tuner is selected.
 - When a zone has a fixed volume, its volume can't be changed in Home Assistant.
 - The tuner sensors are only created for a tuner without amplifier.
   On a receiver, the media player shows what the tuner plays.
+- Some devices don't respond while they start up or shut down.
+  Their entities are unavailable during that time.
 - The T748 doesn't show what the iPod plays.
 
 ## Troubleshooting
@@ -361,6 +363,7 @@ Entities are only created for settings the device model supports.
 ### The entities are unavailable
 
 The device can't be reached, for example because it's disconnected from the mains or the network.
+Some devices also don't respond for a short time while they start up or shut down, for example after you turn them on or off.
 The entities are available again as soon as the device can be reached.
 
 ### Reporting an issue

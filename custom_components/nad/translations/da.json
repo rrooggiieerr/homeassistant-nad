@@ -306,11 +306,26 @@
                     "7r": "Højre −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth-tilstand",
+                "state": {
+                    "off": "Fra",
+                    "sink": "Modtager",
+                    "source": "Kilde"
+                }
+            },
             "main_display": {
                 "name": "Skærm",
                 "state": {
                     "on": "Altid aktiveret",
                     "temp": "Midlertidig"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR-indlæringsenhed",
+                "state": {
+                    "amp": "Forstærker",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Temperatur højre forstærker"
             },
+            "main_vfd_version": {
+                "name": "VFD-version"
+            },
             "main_video_bits": {
                 "name": "Videofarvedybde"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Videoopløsning"
+            },
+            "source_input": {
+                "name": "Kilde {source} indgang"
+            },
+            "source_slot": {
+                "name": "Kilde {source} slot"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Navn kilde 10"
+            },
+            "source11_name": {
+                "name": "Navn kilde 11"
+            },
+            "source12_name": {
+                "name": "Navn kilde 12"
+            },
+            "source13_name": {
+                "name": "Navn kilde 13"
+            },
+            "source14_name": {
+                "name": "Navn kilde 14"
+            },
+            "source15_name": {
+                "name": "Navn kilde 15"
+            },
+            "source16_name": {
+                "name": "Navn kilde 16"
             },
             "source1_name": {
                 "name": "Navn kilde 1"

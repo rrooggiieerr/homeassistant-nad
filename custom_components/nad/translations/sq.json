@@ -306,11 +306,26 @@
                     "7r": "Djathtas −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Modaliteti Bluetooth",
+                "state": {
+                    "off": "Fikur",
+                    "sink": "Marrës",
+                    "source": "Burimi"
+                }
+            },
             "main_display": {
                 "name": "Ekrani",
                 "state": {
                     "on": "Gjithmonë ndezur",
                     "temp": "I përkohshëm"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Pajisja e mësimit IR",
+                "state": {
+                    "amp": "Amplifikator",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Temperatura e amplifikatorit të djathtë"
             },
+            "main_vfd_version": {
+                "name": "Versioni VFD"
+            },
             "main_video_bits": {
                 "name": "Thellësia e ngjyrave të videos"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Rezolucioni i videos"
+            },
+            "source_input": {
+                "name": "Hyrja e burimit {source}"
+            },
+            "source_slot": {
+                "name": "Foleja e burimit {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Emri i burimit 10"
+            },
+            "source11_name": {
+                "name": "Emri i burimit 11"
+            },
+            "source12_name": {
+                "name": "Emri i burimit 12"
+            },
+            "source13_name": {
+                "name": "Emri i burimit 13"
+            },
+            "source14_name": {
+                "name": "Emri i burimit 14"
+            },
+            "source15_name": {
+                "name": "Emri i burimit 15"
+            },
+            "source16_name": {
+                "name": "Emri i burimit 16"
             },
             "source1_name": {
                 "name": "Emri i burimit 1"

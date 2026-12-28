@@ -306,11 +306,26 @@
                     "7r": "ขวา −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "โหมด Bluetooth",
+                "state": {
+                    "off": "ปิด",
+                    "sink": "ตัวรับ",
+                    "source": "แหล่งสัญญาณ"
+                }
+            },
             "main_display": {
                 "name": "จอแสดงผล",
                 "state": {
                     "on": "เปิดตลอดเวลา",
                     "temp": "ชั่วคราว"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "อุปกรณ์เรียนรู้ IR",
+                "state": {
+                    "amp": "แอมพลิฟายเออร์",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "อุณหภูมิแอมพลิฟายเออร์ขวา"
             },
+            "main_vfd_version": {
+                "name": "เวอร์ชัน VFD"
+            },
             "main_video_bits": {
                 "name": "ความลึกสีวิดีโอ"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "ความละเอียดวิดีโอ"
+            },
+            "source_input": {
+                "name": "อินพุตของแหล่ง {source}"
+            },
+            "source_slot": {
+                "name": "ช่องเสียบของแหล่ง {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "ชื่อแหล่งสัญญาณ 10"
+            },
+            "source11_name": {
+                "name": "ชื่อแหล่งสัญญาณ 11"
+            },
+            "source12_name": {
+                "name": "ชื่อแหล่งสัญญาณ 12"
+            },
+            "source13_name": {
+                "name": "ชื่อแหล่งสัญญาณ 13"
+            },
+            "source14_name": {
+                "name": "ชื่อแหล่งสัญญาณ 14"
+            },
+            "source15_name": {
+                "name": "ชื่อแหล่งสัญญาณ 15"
+            },
+            "source16_name": {
+                "name": "ชื่อแหล่งสัญญาณ 16"
             },
             "source1_name": {
                 "name": "ชื่อแหล่งสัญญาณ 1"

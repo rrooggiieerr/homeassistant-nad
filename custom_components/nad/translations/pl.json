@@ -306,11 +306,26 @@
                     "7r": "Prawo −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Tryb Bluetooth",
+                "state": {
+                    "off": "wyłączono",
+                    "sink": "Odbiornik",
+                    "source": "Źródło"
+                }
+            },
             "main_display": {
                 "name": "Wyświetlacz",
                 "state": {
                     "on": "Zawsze włączona",
                     "temp": "Tymczasowo"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Urządzenie do uczenia IR",
+                "state": {
+                    "amp": "Wzmacniacz",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Temperatura prawego wzmacniacza"
             },
+            "main_vfd_version": {
+                "name": "Wersja VFD"
+            },
             "main_video_bits": {
                 "name": "Głębia kolorów wideo"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Rozdzielczość wideo"
+            },
+            "source_input": {
+                "name": "Wejście źródła {source}"
+            },
+            "source_slot": {
+                "name": "Gniazdo źródła {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Nazwa źródła 10"
+            },
+            "source11_name": {
+                "name": "Nazwa źródła 11"
+            },
+            "source12_name": {
+                "name": "Nazwa źródła 12"
+            },
+            "source13_name": {
+                "name": "Nazwa źródła 13"
+            },
+            "source14_name": {
+                "name": "Nazwa źródła 14"
+            },
+            "source15_name": {
+                "name": "Nazwa źródła 15"
+            },
+            "source16_name": {
+                "name": "Nazwa źródła 16"
             },
             "source1_name": {
                 "name": "Nazwa źródła 1"

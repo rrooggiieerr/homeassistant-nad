@@ -161,6 +161,32 @@ _ENTITY_DESCRIPTIONS = [
         entity_registry_enabled_default=False,
     ),
     SensorEntityDescription(
+        key="Main.VFD.Version",
+        translation_key="main_vfd_version",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    *(
+        SensorEntityDescription(
+            key=f"Source{i}.Input",
+            translation_key="source_input",
+            translation_placeholders={"source": str(i)},
+            entity_category=EntityCategory.DIAGNOSTIC,
+            entity_registry_enabled_default=False,
+        )
+        for i in range(1, 17)
+    ),
+    *(
+        SensorEntityDescription(
+            key=f"Source{i}.Slot",
+            translation_key="source_slot",
+            translation_placeholders={"source": str(i)},
+            entity_category=EntityCategory.DIAGNOSTIC,
+            entity_registry_enabled_default=False,
+        )
+        for i in range(1, 17)
+    ),
+    SensorEntityDescription(
         key="UI.IP",
         translation_key="ui_ip",
         entity_category=EntityCategory.DIAGNOSTIC,

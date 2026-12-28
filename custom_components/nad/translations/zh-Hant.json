@@ -306,11 +306,26 @@
                     "7r": "右 −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "藍牙模式",
+                "state": {
+                    "off": "關閉",
+                    "sink": "接收端",
+                    "source": "來源"
+                }
+            },
             "main_display": {
                 "name": "顯示",
                 "state": {
                     "on": "總是開啟",
                     "temp": "暫時"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "紅外線學習裝置",
+                "state": {
+                    "amp": "擴大機",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "右擴大機溫度"
             },
+            "main_vfd_version": {
+                "name": "VFD 版本"
+            },
             "main_video_bits": {
                 "name": "顯示色彩深度"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "影片解析度"
+            },
+            "source_input": {
+                "name": "訊號源 {source} 輸入"
+            },
+            "source_slot": {
+                "name": "訊號源 {source} 插槽"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "訊號源 10 名稱"
+            },
+            "source11_name": {
+                "name": "訊號源 11 名稱"
+            },
+            "source12_name": {
+                "name": "訊號源 12 名稱"
+            },
+            "source13_name": {
+                "name": "訊號源 13 名稱"
+            },
+            "source14_name": {
+                "name": "訊號源 14 名稱"
+            },
+            "source15_name": {
+                "name": "訊號源 15 名稱"
+            },
+            "source16_name": {
+                "name": "訊號源 16 名稱"
             },
             "source1_name": {
                 "name": "訊號源 1 名稱"

@@ -306,11 +306,26 @@
                     "7r": "右 −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth モード",
+                "state": {
+                    "off": "オフ",
+                    "sink": "シンク",
+                    "source": "ソース"
+                }
+            },
             "main_display": {
                 "name": "ディスプレイ",
                 "state": {
                     "on": "常にオン",
                     "temp": "一時的"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR 学習デバイス",
+                "state": {
+                    "amp": "アンプ",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "右アンプの温度"
             },
+            "main_vfd_version": {
+                "name": "VFD バージョン"
+            },
             "main_video_bits": {
                 "name": "ビデオの色深度"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "ビデオ解像度"
+            },
+            "source_input": {
+                "name": "ソース {source} の入力"
+            },
+            "source_slot": {
+                "name": "ソース {source} のスロット"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "ソース 10 の名前"
+            },
+            "source11_name": {
+                "name": "ソース 11 の名前"
+            },
+            "source12_name": {
+                "name": "ソース 12 の名前"
+            },
+            "source13_name": {
+                "name": "ソース 13 の名前"
+            },
+            "source14_name": {
+                "name": "ソース 14 の名前"
+            },
+            "source15_name": {
+                "name": "ソース 15 の名前"
+            },
+            "source16_name": {
+                "name": "ソース 16 の名前"
             },
             "source1_name": {
                 "name": "ソース 1 の名前"

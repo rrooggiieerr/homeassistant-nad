@@ -152,7 +152,7 @@ _ENTITY_DESCRIPTIONS = [
             entity_category=EntityCategory.CONFIG,
             entity_registry_enabled_default=False,
         )
-        for i in range(1, 11)
+        for i in range(1, 17)
     ),
     *(
         SwitchEntityDescription(
@@ -162,7 +162,7 @@ _ENTITY_DESCRIPTIONS = [
             entity_category=EntityCategory.CONFIG,
             entity_registry_enabled_default=False,
         )
-        for i in range(1, 11)
+        for i in range(1, 17)
     ),
     *(
         SwitchEntityDescription(
@@ -172,7 +172,7 @@ _ENTITY_DESCRIPTIONS = [
             entity_category=EntityCategory.CONFIG,
             entity_registry_enabled_default=False,
         )
-        for i in range(1, 11)
+        for i in range(1, 17)
     ),
 ]
 

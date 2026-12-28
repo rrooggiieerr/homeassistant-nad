@@ -24,6 +24,18 @@ _ENTITY_DESCRIPTIONS = [
         entity_registry_enabled_default=False,
     ),
     SelectEntityDescription(
+        key="Main.BT.Mode",
+        translation_key="main_bt_mode",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.IR.LearningDevice",
+        translation_key="main_ir_learning_device",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
         key="Main.ListeningMode.Analog",
         translation_key="main_listening_mode_analog",
         entity_category=EntityCategory.CONFIG,
@@ -182,7 +194,7 @@ _ENTITY_DESCRIPTIONS = [
             entity_category=EntityCategory.CONFIG,
             entity_registry_enabled_default=False,
         )
-        for i in range(1, 11)
+        for i in range(1, 17)
     ),
 ]
 

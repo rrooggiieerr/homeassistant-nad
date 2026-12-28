@@ -306,11 +306,26 @@
                     "7r": "വലത് −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Bluetooth മോഡ്",
+                "state": {
+                    "off": "ഓഫ്",
+                    "sink": "സ്വീകർത്താവ്",
+                    "source": "ഉറവിടം"
+                }
+            },
             "main_display": {
                 "name": "ഡിസ്‌പ്ലേ",
                 "state": {
                     "on": "എപ്പോഴും ഓൺ",
                     "temp": "താൽക്കാലികം"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "IR പഠന ഉപകരണം",
+                "state": {
+                    "amp": "ആംപ്ലിഫയർ",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "വലത് ആംപ്ലിഫയർ താപനില"
             },
+            "main_vfd_version": {
+                "name": "VFD പതിപ്പ്"
+            },
             "main_video_bits": {
                 "name": "വീഡിയോ നിറത്തിന്റെ ആഴം"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "വീഡിയോ റെസല്യൂഷൻ"
+            },
+            "source_input": {
+                "name": "ഉറവിടം {source} ഇൻപുട്ട്"
+            },
+            "source_slot": {
+                "name": "ഉറവിടം {source} സ്ലോട്ട്"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "ഉറവിടം 10 പേര്"
+            },
+            "source11_name": {
+                "name": "ഉറവിടം 11 പേര്"
+            },
+            "source12_name": {
+                "name": "ഉറവിടം 12 പേര്"
+            },
+            "source13_name": {
+                "name": "ഉറവിടം 13 പേര്"
+            },
+            "source14_name": {
+                "name": "ഉറവിടം 14 പേര്"
+            },
+            "source15_name": {
+                "name": "ഉറവിടം 15 പേര്"
+            },
+            "source16_name": {
+                "name": "ഉറവിടം 16 പേര്"
             },
             "source1_name": {
                 "name": "ഉറവിടം 1 പേര്"

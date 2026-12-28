@@ -306,11 +306,26 @@
                     "7r": "Десно −7 dB"
                 }
             },
+            "main_bt_mode": {
+                "name": "Режим на Bluetooth",
+                "state": {
+                    "off": "Исклучено",
+                    "sink": "Приемник",
+                    "source": "Извор"
+                }
+            },
             "main_display": {
                 "name": "Екран",
                 "state": {
                     "on": "Секогаш вклучен",
                     "temp": "Привремено"
+                }
+            },
+            "main_ir_learning_device": {
+                "name": "Уред за ИЦ учење",
+                "state": {
+                    "amp": "Засилувач",
+                    "bls": "BluOS"
                 }
             },
             "main_listening_mode_analog": {
@@ -653,6 +668,9 @@
             "main_temp_amp_right": {
                 "name": "Температура на десниот засилувач"
             },
+            "main_vfd_version": {
+                "name": "Верзија на VFD"
+            },
             "main_video_bits": {
                 "name": "Длабочина на бојата на видеото"
             },
@@ -661,6 +679,12 @@
             },
             "main_video_resolution": {
                 "name": "Резолуција на видеото"
+            },
+            "source_input": {
+                "name": "Влез на изворот {source}"
+            },
+            "source_slot": {
+                "name": "Слот на изворот {source}"
             },
             "tuner_dab_dls": {
                 "name": "DAB DLS"
@@ -785,6 +809,24 @@
             },
             "source10_name": {
                 "name": "Име на изворот 10"
+            },
+            "source11_name": {
+                "name": "Име на изворот 11"
+            },
+            "source12_name": {
+                "name": "Име на изворот 12"
+            },
+            "source13_name": {
+                "name": "Име на изворот 13"
+            },
+            "source14_name": {
+                "name": "Име на изворот 14"
+            },
+            "source15_name": {
+                "name": "Име на изворот 15"
+            },
+            "source16_name": {
+                "name": "Име на изворот 16"
             },
             "source1_name": {
                 "name": "Име на изворот 1"

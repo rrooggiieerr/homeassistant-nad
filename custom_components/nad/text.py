@@ -22,65 +22,14 @@ _ENTITY_DESCRIPTIONS = [
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
     ),
-    TextEntityDescription(
-        key="Source1.Name",
-        translation_key="source1_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source2.Name",
-        translation_key="source2_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source3.Name",
-        translation_key="source3_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source4.Name",
-        translation_key="source4_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source5.Name",
-        translation_key="source5_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source6.Name",
-        translation_key="source6_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source7.Name",
-        translation_key="source7_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source8.Name",
-        translation_key="source8_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source9.Name",
-        translation_key="source9_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
-    ),
-    TextEntityDescription(
-        key="Source10.Name",
-        translation_key="source10_name",
-        entity_category=EntityCategory.CONFIG,
-        entity_registry_enabled_default=False,
+    *(
+        TextEntityDescription(
+            key=f"Source{i}.Name",
+            translation_key=f"source{i}_name",
+            entity_category=EntityCategory.CONFIG,
+            entity_registry_enabled_default=False,
+        )
+        for i in range(1, 17)
     ),
 ]
 

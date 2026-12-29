@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} 不支援以 {setting} 傳送紅外線碼。"
         },
+        "model_not_reported": {
+            "message": "裝置有回應，但未回報其型號。"
+        },
         "not_same_device": {
             "message": "你連線的裝置與先前設定的 NAD 裝置不是同一台。"
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "此自訂整合不支援使用 YAML 設定 NAD。匯入你的 YAML 設定時，無法連線至 {url} 上的裝置。\n\n請確認裝置可以連線並重新啟動 Home Assistant 以重試，或從 configuration.yaml 中移除 `nad` 設定並透過介面設定整合。",
             "title": "不支援 NAD 的 YAML 設定"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "型號"
+                        },
+                        "data_description": {
+                            "model": "NAD 裝置的型號，例如 T755。"
+                        },
+                        "description": "裝置有回應，但未回報其型號。",
+                        "title": "未知型號"
+                    }
+                }
+            },
+            "title": "{title}: 未知型號"
         },
         "yaml_tcp_not_supported": {
             "description": "你的 NAD YAML 設定使用了 `type: TCP`，此自訂整合不支援該類型。此自訂整合取代了內建的 NAD 整合，因此該裝置已無法使用。\n\n請解除安裝 NAD 自訂整合並重新啟動 Home Assistant，以再次使用內建整合。",

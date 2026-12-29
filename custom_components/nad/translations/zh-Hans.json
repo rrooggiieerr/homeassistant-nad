@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} 不支持通过 {setting} 发送红外码。"
         },
+        "model_not_reported": {
+            "message": "设备有响应，但未报告其型号。"
+        },
         "not_same_device": {
             "message": "你连接的设备与之前配置的 NAD 设备不是同一台。"
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "此自定义集成不支持使用 YAML 配置 NAD。导入你的 YAML 配置时，无法访问 {url} 上的设备。\n\n请确保设备可访问并重启 Home Assistant 以重试，或从 configuration.yaml 中删除 `nad` 配置并通过界面设置集成。",
             "title": "不支持 NAD 的 YAML 配置"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "型号"
+                        },
+                        "data_description": {
+                            "model": "NAD 设备的型号，例如 T755。"
+                        },
+                        "description": "设备有响应，但未报告其型号。",
+                        "title": "未知型号"
+                    }
+                }
+            },
+            "title": "{title}: 未知型号"
         },
         "yaml_tcp_not_supported": {
             "description": "你的 NAD YAML 配置使用了 `type: TCP`，此自定义集成不支持该类型。此自定义集成替代了内置的 NAD 集成，因此该设备已不再可用。\n\n请卸载 NAD 自定义集成并重启 Home Assistant，以再次使用内置集成。",

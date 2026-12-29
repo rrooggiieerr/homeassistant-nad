@@ -39,7 +39,7 @@ MODEL_SCHEMA = probatio.Schema(
 )
 
 
-def _normalize_model(model: str) -> str:
+def normalize_model(model: str) -> str:
     """Return the model the way devices report it, e.g. C356BEE for NAD C 356BEE."""
     return "".join(model.upper().split()).removeprefix("NAD")
 
@@ -48,6 +48,7 @@ class NADConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for NAD."""
 
     VERSION = 2
+    MINOR_VERSION = 2
 
     _host: str
     _url: str
@@ -227,7 +228,7 @@ class NADConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None and (
-            model := _normalize_model(user_input[CONF_MODEL])
+            model := normalize_model(user_input[CONF_MODEL])
         ):
             device = None
             try:

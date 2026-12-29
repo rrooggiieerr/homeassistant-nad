@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} nuk mbështet dërgimin e kodeve IR me {setting}."
         },
+        "model_not_reported": {
+            "message": "Pajisja përgjigjet, por nuk e raporton modelin e saj."
+        },
         "not_same_device": {
             "message": "Pajisja me të cilën u lidhët nuk është e njëjta pajisje NAD që u konfigurua më parë."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Konfigurimi i NAD me YAML nuk mbështetet nga ky integrim i personalizuar. Gjatë importimit të konfigurimit tuaj YAML, pajisja në {url} nuk ishte e arritshme.\n\nSigurohuni që pajisja është e arritshme dhe rinisni Home Assistant për të provuar përsëri, ose hiqni konfigurimin `nad` nga configuration.yaml dhe konfiguroni integrimin përmes ndërfaqes së përdoruesit.",
             "title": "Konfigurimi YAML i NAD nuk mbështetet"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modeli"
+                        },
+                        "data_description": {
+                            "model": "Modeli i pajisjes NAD, p.sh. T755."
+                        },
+                        "description": "Pajisja përgjigjet, por nuk e raporton modelin e saj.",
+                        "title": "Model i panjohur"
+                    }
+                }
+            },
+            "title": "{title}: Model i panjohur"
         },
         "yaml_tcp_not_supported": {
             "description": "Konfigurimi juaj YAML i NAD përdor `type: TCP`, i cili nuk mbështetet nga ky integrim i personalizuar. Ky integrim i personalizuar zëvendëson integrimin e integruar NAD, prandaj kjo pajisje nuk është më e disponueshme.\n\nÇinstaloni integrimin e personalizuar NAD dhe rinisni Home Assistant për të përdorur përsëri integrimin e integruar.",

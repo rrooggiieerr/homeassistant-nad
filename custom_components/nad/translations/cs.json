@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} nepodporuje odesílání IR kódů pomocí {setting}."
         },
+        "model_not_reported": {
+            "message": "Zařízení odpovídá, ale nehlásí svůj model."
+        },
         "not_same_device": {
             "message": "Zařízení, ke kterému jste se připojili, není stejné zařízení NAD, které bylo dříve nastaveno."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Nastavení NAD pomocí YAML tato vlastní integrace nepodporuje. Při importu vaší konfigurace YAML nebylo zařízení na {url} dostupné.\n\nUjistěte se, že je zařízení dostupné, a restartujte Home Assistant pro nový pokus, nebo odeberte konfiguraci `nad` ze souboru configuration.yaml a nastavte integraci přes uživatelské rozhraní.",
             "title": "Konfigurace NAD v YAML není podporována"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "Model zařízení NAD, např. T755."
+                        },
+                        "description": "Zařízení odpovídá, ale nehlásí svůj model.",
+                        "title": "Neznámý model"
+                    }
+                }
+            },
+            "title": "{title}: Neznámý model"
         },
         "yaml_tcp_not_supported": {
             "description": "Vaše konfigurace NAD v YAML používá `type: TCP`, který tato vlastní integrace nepodporuje. Tato vlastní integrace nahrazuje vestavěnou integraci NAD, proto toto zařízení již není k dispozici.\n\nOdinstalujte vlastní integraci NAD a restartujte Home Assistant, abyste znovu používali vestavěnou integraci.",

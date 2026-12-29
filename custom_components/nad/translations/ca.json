@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} no admet l'enviament de codis IR amb {setting}."
         },
+        "model_not_reported": {
+            "message": "El dispositiu respon, però no informa del seu model."
+        },
         "not_same_device": {
             "message": "El dispositiu al qual t'has connectat no és el mateix dispositiu NAD que es va configurar anteriorment."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Aquesta integració personalitzada no admet la configuració de NAD mitjançant YAML. En importar la teva configuració YAML, no s'ha pogut accedir al dispositiu a {url}.\n\nAssegura't que el dispositiu és accessible i reinicia Home Assistant per tornar-ho a provar, o elimina la configuració `nad` del configuration.yaml i configura la integració mitjançant la interfície.",
             "title": "La configuració YAML de NAD no és compatible"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "El model del dispositiu NAD, p. ex. T755."
+                        },
+                        "description": "El dispositiu respon, però no informa del seu model.",
+                        "title": "Model desconegut"
+                    }
+                }
+            },
+            "title": "{title}: Model desconegut"
         },
         "yaml_tcp_not_supported": {
             "description": "La teva configuració YAML de NAD utilitza `type: TCP`, que aquesta integració personalitzada no admet. Aquesta integració personalitzada substitueix la integració NAD integrada, per tant aquest dispositiu ja no està disponible.\n\nDesinstal·la la integració personalitzada NAD i reinicia Home Assistant per tornar a utilitzar la integració integrada.",

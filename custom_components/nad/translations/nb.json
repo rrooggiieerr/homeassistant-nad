@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} støtter ikke sending av IR-koder med {setting}."
         },
+        "model_not_reported": {
+            "message": "Enheten svarer, men oppgir ikke modellen sin."
+        },
         "not_same_device": {
             "message": "Enheten du koblet til, er ikke den samme NAD-enheten som ble konfigurert tidligere."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Konfigurering av NAD med YAML støttes ikke av denne tilpassede integrasjonen. Under importen av YAML-konfigurasjonen din kunne ikke enheten på {url} nås.\n\nSørg for at enheten er tilgjengelig og start Home Assistant på nytt for å prøve igjen, eller fjern `nad`-konfigurasjonen fra configuration.yaml og sett opp integrasjonen via brukergrensesnittet.",
             "title": "NAD YAML-konfigurasjonen støttes ikke"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modell"
+                        },
+                        "data_description": {
+                            "model": "Modellen til NAD-enheten, f.eks. T755."
+                        },
+                        "description": "Enheten svarer, men oppgir ikke modellen sin.",
+                        "title": "Ukjent modell"
+                    }
+                }
+            },
+            "title": "{title}: Ukjent modell"
         },
         "yaml_tcp_not_supported": {
             "description": "NAD YAML-konfigurasjonen din bruker `type: TCP`, som ikke støttes av denne tilpassede integrasjonen. Denne tilpassede integrasjonen erstatter den innebygde NAD-integrasjonen, så denne enheten er ikke lenger tilgjengelig.\n\nAvinstaller den tilpassede NAD-integrasjonen og start Home Assistant på nytt for å bruke den innebygde integrasjonen igjen.",

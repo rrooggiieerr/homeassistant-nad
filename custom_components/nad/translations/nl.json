@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} ondersteunt het versturen van IR-codes met {setting} niet."
         },
+        "model_not_reported": {
+            "message": "Het apparaat reageert, maar geeft zijn model niet door."
+        },
         "not_same_device": {
             "message": "Het apparaat waarmee je verbonden bent is niet hetzelfde NAD-apparaat dat eerder is geconfigureerd."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Het configureren van NAD met YAML wordt niet ondersteund door deze aangepaste integratie. Bij het importeren van je YAML-configuratie kon het apparaat op {url} niet worden bereikt.\n\nZorg ervoor dat het apparaat bereikbaar is en herstart Home Assistant om het opnieuw te proberen, of verwijder de `nad`-configuratie uit je configuration.yaml en stel de integratie in via de gebruikersinterface.",
             "title": "De NAD YAML-configuratie wordt niet ondersteund"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "Het model van het NAD-apparaat, bijv. T755."
+                        },
+                        "description": "Het apparaat reageert, maar geeft zijn model niet door.",
+                        "title": "Onbekend model"
+                    }
+                }
+            },
+            "title": "{title}: Onbekend model"
         },
         "yaml_tcp_not_supported": {
             "description": "Je NAD YAML-configuratie gebruikt `type: TCP`, wat niet wordt ondersteund door deze aangepaste integratie. Deze aangepaste integratie vervangt de ingebouwde NAD-integratie, daarom is dit apparaat niet meer beschikbaar.\n\nVerwijder de aangepaste NAD-integratie en herstart Home Assistant om de ingebouwde integratie weer te gebruiken.",

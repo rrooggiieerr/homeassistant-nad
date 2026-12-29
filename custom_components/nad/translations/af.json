@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} ondersteun nie die stuur van IR-kodes met {setting} nie."
         },
+        "model_not_reported": {
+            "message": "Die toestel reageer, maar rapporteer nie sy model nie."
+        },
         "not_same_device": {
             "message": "Die toestel waaraan jy gekoppel het, is nie dieselfde NAD-toestel wat voorheen opgestel is nie."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Die opstel van NAD met YAML word nie deur hierdie pasgemaakte integrasie ondersteun nie. Tydens die invoer van jou YAML-opstelling kon die toestel by {url} nie bereik word nie.\n\nMaak seker die toestel is bereikbaar en herbegin Home Assistant om weer te probeer, of verwyder die `nad`-opstelling uit jou configuration.yaml en stel die integrasie via die gebruikerskoppelvlak op.",
             "title": "Die NAD YAML-opstelling word nie ondersteun nie"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "Die model van die NAD-toestel, bv. T755."
+                        },
+                        "description": "Die toestel reageer, maar rapporteer nie sy model nie.",
+                        "title": "Onbekende model"
+                    }
+                }
+            },
+            "title": "{title}: Onbekende model"
         },
         "yaml_tcp_not_supported": {
             "description": "Jou NAD YAML-opstelling gebruik `type: TCP`, wat nie deur hierdie pasgemaakte integrasie ondersteun word nie. Hierdie pasgemaakte integrasie vervang die ingeboude NAD-integrasie, dus is hierdie toestel nie meer beskikbaar nie.\n\nDeïnstalleer die pasgemaakte NAD-integrasie en herbegin Home Assistant om die ingeboude integrasie weer te gebruik.",

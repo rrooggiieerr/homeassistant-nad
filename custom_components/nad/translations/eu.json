@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} gailuak ez du onartzen IR kodeak {setting} bidez bidaltzea."
         },
+        "model_not_reported": {
+            "message": "Gailuak erantzuten du, baina ez du bere modeloa jakinarazten."
+        },
         "not_same_device": {
             "message": "Konektatu zaren gailua ez da lehenago konfiguratutako NAD gailu bera."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Integrazio pertsonalizatu honek ez du onartzen NAD YAML bidez konfiguratzea. Zure YAML konfigurazioa inportatzean, ezin izan da {url} helbideko gailura iritsi.\n\nZiurtatu gailua eskuragarri dagoela eta berrabiarazi Home Assistant berriro saiatzeko, edo kendu `nad` konfigurazioa configuration.yaml fitxategitik eta konfiguratu integrazioa erabiltzaile-interfazearen bidez.",
             "title": "NAD YAML konfigurazioa ez da onartzen"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modeloa"
+                        },
+                        "data_description": {
+                            "model": "NAD gailuaren modeloa, adib. T755."
+                        },
+                        "description": "Gailuak erantzuten du, baina ez du bere modeloa jakinarazten.",
+                        "title": "Modelo ezezaguna"
+                    }
+                }
+            },
+            "title": "{title}: Modelo ezezaguna"
         },
         "yaml_tcp_not_supported": {
             "description": "Zure NAD YAML konfigurazioak `type: TCP` erabiltzen du, eta integrazio pertsonalizatu honek ez du hori onartzen. Integrazio pertsonalizatu honek integratutako NAD integrazioa ordezkatzen du, beraz gailu hau ez dago erabilgarri jada.\n\nDesinstalatu NAD integrazio pertsonalizatua eta berrabiarazi Home Assistant integratutako integrazioa berriro erabiltzeko.",

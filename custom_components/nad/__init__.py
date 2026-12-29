@@ -4,7 +4,7 @@ import logging
 from typing import Any
 
 from nad_serial import NADDevice
-from nad_serial.exceptions import NADBaseError
+from nad_serial.exceptions import NADBaseError, NADModelNotReportedError
 
 from homeassistant.config_entries import SOURCE_IMPORT
 from homeassistant.const import CONF_HOST, CONF_MODEL, CONF_PORT, CONF_TYPE, Platform
@@ -106,14 +106,36 @@ async def async_setup_entry(hass: HomeAssistant, entry: NADConfigEntry) -> None:
     build = entry.data.get(CONF_BUILD)
     model = entry.data.get(CONF_MODEL)
 
+    model_issue_id = f"model_not_reported_{entry.entry_id}"
+
     try:
         device = await NADDevice.async_connect(url, build_hint=build or model)
+    except NADModelNotReportedError as ex:
+        # The model isn't known either, let the user enter it
+        ir.async_create_issue(
+            hass,
+            DOMAIN,
+            model_issue_id,
+            config_entry_id=entry.entry_id,
+            data={"entry_id": entry.entry_id},
+            is_fixable=True,
+            issue_domain=DOMAIN,
+            severity=ir.IssueSeverity.ERROR,
+            translation_key="model_not_reported",
+            translation_placeholders={"title": entry.title or "NAD"},
+        )
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN,
+            translation_key="model_not_reported",
+        ) from ex
     except NADBaseError as ex:
         raise ConfigEntryNotReady(
             translation_domain=DOMAIN,
             translation_key="cannot_connect",
             translation_placeholders={"url": url},
         ) from ex
+
+    ir.async_delete_issue(hass, DOMAIN, model_issue_id)
 
     if (
         (
@@ -136,6 +158,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: NADConfigEntry) -> None:
     if build is None or model is None:
         hass.config_entries.async_update_entry(
             entry,
+            title=entry.title or device.name,
             data={**entry.data, CONF_BUILD: device.build, CONF_MODEL: device.model},
         )
 
@@ -209,7 +232,7 @@ async def async_migrate_entry(hass: HomeAssistant, entry: NADConfigEntry) -> Non
 
         if conf_type is None:
             # Data is already in the current format
-            hass.config_entries.async_update_entry(entry, version=2, minor_version=1)
+            hass.config_entries.async_update_entry(entry, version=2, minor_version=2)
             return
 
         entry_id = entry.entry_id
@@ -247,5 +270,21 @@ async def async_migrate_entry(hass: HomeAssistant, entry: NADConfigEntry) -> Non
             options={},
             unique_id=None,
             version=2,
-            minor_version=1,
+            minor_version=2,
+        )
+        return
+
+    if entry.minor_version < 2:
+        # Some devices, e.g. the T747, report Unknown as their build. Remove it, also
+        # from the title. The setup stores the real build and model, and the title.
+        data = {
+            key: value
+            for key, value in entry.data.items()
+            if key not in (CONF_BUILD, CONF_MODEL) or value != "Unknown"
+        }
+        hass.config_entries.async_update_entry(
+            entry,
+            title="" if entry.title == "NAD Unknown" else entry.title,
+            data=data,
+            minor_version=2,
         )

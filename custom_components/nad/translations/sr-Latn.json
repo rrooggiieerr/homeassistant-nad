@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} ne podržava slanje IR kodova pomoću {setting}."
         },
+        "model_not_reported": {
+            "message": "Uređaj odgovara, ali ne prijavljuje svoj model."
+        },
         "not_same_device": {
             "message": "Uređaj sa kojim ste se povezali nije isti NAD uređaj koji je ranije podešen."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Ova prilagođena integracija ne podržava podešavanje NAD-a pomoću YAML-a. Tokom uvoza vaše YAML konfiguracije uređaj na {url} nije bio dostupan.\n\nUverite se da je uređaj dostupan i ponovo pokrenite Home Assistant da biste pokušali ponovo, ili uklonite `nad` konfiguraciju iz configuration.yaml i podesite integraciju preko korisničkog interfejsa.",
             "title": "NAD YAML konfiguracija nije podržana"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "Model NAD uređaja, npr. T755."
+                        },
+                        "description": "Uređaj odgovara, ali ne prijavljuje svoj model.",
+                        "title": "Nepoznat model"
+                    }
+                }
+            },
+            "title": "{title}: Nepoznat model"
         },
         "yaml_tcp_not_supported": {
             "description": "Vaša NAD YAML konfiguracija koristi `type: TCP`, koji ova prilagođena integracija ne podržava. Ova prilagođena integracija zamenjuje ugrađenu NAD integraciju, pa ovaj uređaj više nije dostupan.\n\nDeinstalirajte prilagođenu NAD integraciju i ponovo pokrenite Home Assistant da biste ponovo koristili ugrađenu integraciju.",

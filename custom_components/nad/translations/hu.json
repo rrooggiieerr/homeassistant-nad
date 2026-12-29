@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} nem támogatja IR-kódok küldését a(z) {setting} beállítással."
         },
+        "model_not_reported": {
+            "message": "Az eszköz válaszol, de nem közli a modelljét."
+        },
         "not_same_device": {
             "message": "Az eszköz, amelyhez csatlakozott, nem ugyanaz a NAD-eszköz, amelyet korábban konfiguráltak."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "A NAD YAML-lel történő konfigurálását ez az egyéni integráció nem támogatja. A YAML-konfiguráció importálása során a(z) {url} címen lévő eszköz nem volt elérhető.\n\nGyőződjön meg róla, hogy az eszköz elérhető, és indítsa újra a Home Assistantot az újrapróbálkozáshoz, vagy távolítsa el a `nad` konfigurációt a configuration.yaml fájlból, és állítsa be az integrációt a felhasználói felületen.",
             "title": "A NAD YAML-konfiguráció nem támogatott"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modell"
+                        },
+                        "data_description": {
+                            "model": "A NAD-eszköz modellje, pl. T755."
+                        },
+                        "description": "Az eszköz válaszol, de nem közli a modelljét.",
+                        "title": "Ismeretlen modell"
+                    }
+                }
+            },
+            "title": "{title}: Ismeretlen modell"
         },
         "yaml_tcp_not_supported": {
             "description": "A NAD YAML-konfigurációja a `type: TCP` beállítást használja, amelyet ez az egyéni integráció nem támogat. Ez az egyéni integráció a beépített NAD-integrációt helyettesíti, így ez az eszköz már nem érhető el.\n\nTávolítsa el a NAD egyéni integrációt, és indítsa újra a Home Assistantot a beépített integráció ismételt használatához.",

@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "Ní thacaíonn {name} le cóid IR a sheoladh le {setting}."
         },
+        "model_not_reported": {
+            "message": "Freagraíonn an gléas, ach ní thuairiscíonn sé a mhúnla."
+        },
         "not_same_device": {
             "message": "Ní hé an gléas lenar cheangail tú an gléas NAD céanna a cumraíodh roimhe seo."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Ní thacaíonn an comhtháthú saincheaptha seo le NAD a chumrú le YAML. Agus do chumraíocht YAML á hiompórtáil, níorbh fhéidir an gléas ag {url} a shroicheadh.\n\nDéan cinnte go bhfuil an gléas inrochtana agus atosaigh Home Assistant chun triail eile a bhaint as, nó bain an chumraíocht `nad` den configuration.yaml agus socraigh an comhtháthú tríd an gcomhéadan úsáideora.",
             "title": "Ní thacaítear le cumraíocht YAML NAD"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Múnla"
+                        },
+                        "data_description": {
+                            "model": "Múnla an ghléis NAD, m.sh. T755."
+                        },
+                        "description": "Freagraíonn an gléas, ach ní thuairiscíonn sé a mhúnla.",
+                        "title": "Múnla anaithnid"
+                    }
+                }
+            },
+            "title": "{title}: Múnla anaithnid"
         },
         "yaml_tcp_not_supported": {
             "description": "Úsáideann do chumraíocht YAML NAD `type: TCP`, nach dtacaíonn an comhtháthú saincheaptha seo leis. Cuireann an comhtháthú saincheaptha seo an comhtháthú NAD ionsuite in ionad, mar sin níl an gléas seo ar fáil a thuilleadh.\n\nDíshuiteáil an comhtháthú saincheaptha NAD agus atosaigh Home Assistant chun an comhtháthú ionsuite a úsáid arís.",

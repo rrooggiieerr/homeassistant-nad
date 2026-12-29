@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} ei toeta IR-koodide saatmist sättega {setting}."
         },
+        "model_not_reported": {
+            "message": "Seade vastab, kuid ei teata oma mudelit."
+        },
         "not_same_device": {
             "message": "Seade, millega ühendusite, ei ole sama NAD-seade, mis varem seadistati."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "See kohandatud sidumine ei toeta NAD-i seadistamist YAML-iga. YAML-i seadistuse importimisel ei olnud seade aadressil {url} kättesaadav.\n\nVeendu, et seade on kättesaadav, ja taaskäivita Home Assistant, et uuesti proovida, või eemalda `nad`-seadistus failist configuration.yaml ja seadista sidumine kasutajaliidese kaudu.",
             "title": "NAD-i YAML-seadistust ei toetata"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Mudel"
+                        },
+                        "data_description": {
+                            "model": "NAD-seadme mudel, nt T755."
+                        },
+                        "description": "Seade vastab, kuid ei teata oma mudelit.",
+                        "title": "Tundmatu mudel"
+                    }
+                }
+            },
+            "title": "{title}: Tundmatu mudel"
         },
         "yaml_tcp_not_supported": {
             "description": "Sinu NAD-i YAML-seadistus kasutab `type: TCP`, mida see kohandatud sidumine ei toeta. See kohandatud sidumine asendab sisseehitatud NAD-i sidumise, seega pole see seade enam saadaval.\n\nSisseehitatud sidumise uuesti kasutamiseks desinstalli NAD-i kohandatud sidumine ja taaskäivita Home Assistant.",

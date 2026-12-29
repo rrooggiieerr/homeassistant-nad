@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} non admite o envío de códigos IR con {setting}."
         },
+        "model_not_reported": {
+            "message": "O dispositivo responde, pero non informa do seu modelo."
+        },
         "not_same_device": {
             "message": "O dispositivo ao que te conectaches non é o mesmo dispositivo NAD que se configurou anteriormente."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Esta integración personalizada non admite a configuración de NAD mediante YAML. Ao importar a túa configuración YAML non se puido acceder ao dispositivo en {url}.\n\nAsegúrate de que o dispositivo é accesible e reinicia Home Assistant para tentalo de novo, ou elimina a configuración `nad` do configuration.yaml e configura a integración a través da interface.",
             "title": "A configuración YAML de NAD non é compatible"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modelo"
+                        },
+                        "data_description": {
+                            "model": "O modelo do dispositivo NAD, p. ex. T755."
+                        },
+                        "description": "O dispositivo responde, pero non informa do seu modelo.",
+                        "title": "Modelo descoñecido"
+                    }
+                }
+            },
+            "title": "{title}: Modelo descoñecido"
         },
         "yaml_tcp_not_supported": {
             "description": "A túa configuración YAML de NAD usa `type: TCP`, que esta integración personalizada non admite. Esta integración personalizada substitúe a integración NAD integrada, polo que este dispositivo xa non está dispoñible.\n\nDesinstala a integración personalizada NAD e reinicia Home Assistant para volver usar a integración integrada.",

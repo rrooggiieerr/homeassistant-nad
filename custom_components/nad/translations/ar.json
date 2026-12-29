@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} لا يدعم إرسال رموز الأشعة تحت الحمراء باستخدام {setting}."
         },
+        "model_not_reported": {
+            "message": "يستجيب الجهاز، لكنه لا يُبلغ عن طرازه."
+        },
         "not_same_device": {
             "message": "الجهاز الذي اتصلت به ليس نفس جهاز NAD الذي تمت تهيئته سابقًا."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "تهيئة NAD باستخدام YAML غير مدعومة من هذا التكامل المخصص. أثناء استيراد تهيئة YAML، تعذر الوصول إلى الجهاز على {url}.\n\nتأكد من إمكانية الوصول إلى الجهاز وأعد تشغيل Home Assistant لإعادة المحاولة، أو أزل تهيئة `nad` من configuration.yaml وقم بإعداد التكامل عبر واجهة المستخدم.",
             "title": "تهيئة YAML لـ NAD غير مدعومة"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "الطراز"
+                        },
+                        "data_description": {
+                            "model": "طراز جهاز NAD، مثل T755."
+                        },
+                        "description": "يستجيب الجهاز، لكنه لا يُبلغ عن طرازه.",
+                        "title": "طراز غير معروف"
+                    }
+                }
+            },
+            "title": "{title}: طراز غير معروف"
         },
         "yaml_tcp_not_supported": {
             "description": "تستخدم تهيئة YAML لـ NAD لديك `type: TCP`، وهو غير مدعوم من هذا التكامل المخصص. يحل هذا التكامل المخصص محل تكامل NAD المدمج، لذا لم يعد هذا الجهاز متاحًا.\n\nألغِ تثبيت تكامل NAD المخصص وأعد تشغيل Home Assistant لاستخدام التكامل المدمج مرة أخرى.",

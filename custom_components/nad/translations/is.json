@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} styður ekki sendingu IR-kóða með {setting}."
         },
+        "model_not_reported": {
+            "message": "Tækið svarar en gefur ekki upp gerð sína."
+        },
         "not_same_device": {
             "message": "Tækið sem þú tengdist er ekki sama NAD-tækið og var stillt áður."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Þessi sérsniðna samþætting styður ekki að NAD sé stillt með YAML. Við innflutning YAML-stillinganna þinna náðist ekki í tækið á {url}.\n\nGakktu úr skugga um að hægt sé að ná í tækið og endurræstu Home Assistant til að reyna aftur, eða fjarlægðu `nad`-stillinguna úr configuration.yaml og settu samþættinguna upp í gegnum notendaviðmótið.",
             "title": "YAML-stillingar fyrir NAD eru ekki studdar"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Gerð"
+                        },
+                        "data_description": {
+                            "model": "Gerð NAD-tækisins, t.d. T755."
+                        },
+                        "description": "Tækið svarar en gefur ekki upp gerð sína.",
+                        "title": "Óþekkt gerð"
+                    }
+                }
+            },
+            "title": "{title}: Óþekkt gerð"
         },
         "yaml_tcp_not_supported": {
             "description": "YAML-stillingar þínar fyrir NAD nota `type: TCP`, sem þessi sérsniðna samþætting styður ekki. Þessi sérsniðna samþætting kemur í stað innbyggðu NAD-samþættingarinnar, svo þetta tæki er ekki lengur tiltækt.\n\nFjarlægðu sérsniðnu NAD-samþættinguna og endurræstu Home Assistant til að nota innbyggðu samþættinguna aftur.",

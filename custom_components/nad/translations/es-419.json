@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} no admite el envío de códigos IR con {setting}."
         },
+        "model_not_reported": {
+            "message": "El dispositivo responde, pero no informa su modelo."
+        },
         "not_same_device": {
             "message": "El dispositivo al que te has conectado no es el mismo dispositivo NAD que se configuró anteriormente."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "La configuración de NAD mediante YAML no es compatible con esta integración personalizada. Al importar tu configuración YAML, no se pudo acceder al dispositivo en {url}.\n\nAsegúrate de que el dispositivo es accesible y reinicia Home Assistant para volver a intentarlo, o elimina la configuración `nad` de tu configuration.yaml y configura la integración a través de la interfaz.",
             "title": "La configuración YAML de NAD no es compatible"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modelo"
+                        },
+                        "data_description": {
+                            "model": "El modelo del dispositivo NAD, p. ej. T755."
+                        },
+                        "description": "El dispositivo responde, pero no informa su modelo.",
+                        "title": "Modelo desconocido"
+                    }
+                }
+            },
+            "title": "{title}: Modelo desconocido"
         },
         "yaml_tcp_not_supported": {
             "description": "Tu configuración YAML de NAD utiliza `type: TCP`, que no es compatible con esta integración personalizada. Esta integración personalizada reemplaza la integración NAD incorporada, por lo que este dispositivo ya no está disponible.\n\nDesinstala la integración personalizada NAD y reinicia Home Assistant para volver a usar la integración incorporada.",

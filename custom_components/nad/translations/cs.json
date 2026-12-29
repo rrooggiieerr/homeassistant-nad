@@ -15,6 +15,16 @@
                 "description": "Chcete nastavit {name}?\n\nDo vývoje a údržby této integrace jsem vložil spoustu času a úsilí. Pokud je pro vás užitečná, zvažte prosím podporu jejího dalšího vývoje tím, že [mě budete sponzorovat na GitHubu]({github_sponsors_url}) nebo [mi koupíte kávu ☕️]({buymeacoffee_url}).\n\nVaší podpory si velmi vážím a pomáhá mi zůstat motivovaný k dalšímu vývoji a údržbě této integrace!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "Model zařízení NAD, např. T755."
+                },
+                "description": "Zařízení odpovídá, ale nehlásí svůj model.",
+                "title": "Neznámý model"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Sériový port"

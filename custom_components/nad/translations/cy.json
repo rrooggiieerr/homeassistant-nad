@@ -15,6 +15,16 @@
                 "description": "Ydych chi am osod {name}?\n\nRydw i wedi rhoi llawer o amser ac ymdrech i ddatblygu a chynnal yr integreiddiad hwn. Os yw'n ddefnyddiol i chi, ystyriwch gefnogi ei ddatblygiad parhaus drwy [fy noddi ar GitHub]({github_sponsors_url}) neu [brynu coffi i mi ☕️]({buymeacoffee_url}).\n\nMae eich cefnogaeth yn cael ei gwerthfawrogi'n fawr ac yn fy helpu i aros yn llawn cymhelliant i barhau i ddatblygu a chynnal yr integreiddiad hwn!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "Model y ddyfais NAD, e.e. T755."
+                },
+                "description": "Mae'r ddyfais yn ymateb, ond nid yw'n adrodd ei model.",
+                "title": "Model anhysbys"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Porth cyfresol"

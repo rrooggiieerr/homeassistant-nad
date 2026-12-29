@@ -15,6 +15,16 @@
                 "description": "Möchtest du {name} einrichten?\n\nIch ha vill Ziit und Ufwand i d Entwicklig und Pflääg vo dere Integration gsteckt. Wenn du sie nützlich findsch, unterstütz bitte ihri Wiiterentwicklig, indem du [mich uf GitHub sponsersch]({github_sponsors_url}) oder [mir es Kafi spendiersch ☕️]({buymeacoffee_url}).\n\nDini Unterstützig wird sehr gschätzt und hilft mir, motiviert z bliibe, die Integration wiiter z entwickle und z pflääge!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Modell"
+                },
+                "data_description": {
+                    "model": "Das Modell vom NAD-Gerät, z. B. T755."
+                },
+                "description": "Das Gerät antwortet, meldet aber sis Modell nöd.",
+                "title": "Unbekannts Modell"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Serielle Schnittstelle"

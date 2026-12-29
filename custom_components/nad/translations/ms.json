@@ -15,6 +15,16 @@
                 "description": "Adakah anda mahu menyediakan {name}?\n\nSaya telah meluangkan banyak masa dan usaha untuk membangunkan dan menyelenggara integrasi ini. Jika anda mendapati ia berguna, sila pertimbangkan untuk menyokong pembangunannya yang berterusan dengan [menaja saya di GitHub]({github_sponsors_url}) atau [membelanja saya secawan kopi ☕️]({buymeacoffee_url}).\n\nSokongan anda amat dihargai dan membantu saya kekal bermotivasi untuk terus membangunkan dan menyelenggara integrasi ini!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "Model peranti NAD, cth. T755."
+                },
+                "description": "Peranti bertindak balas, tetapi tidak melaporkan modelnya.",
+                "title": "Model tidak diketahui"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Port bersiri"

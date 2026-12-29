@@ -15,6 +15,16 @@
                 "description": "Haluatko määrittää laitteen {name}?\n\nOlen käyttänyt paljon aikaa ja vaivaa tämän integraation kehittämiseen ja ylläpitoon. Jos koet sen hyödylliseksi, harkitse sen jatkokehityksen tukemista [sponsoroimalla minua GitHubissa]({github_sponsors_url}) tai [tarjoamalla minulle kahvin ☕️]({buymeacoffee_url}).\n\nArvostan tukeasi suuresti, ja se auttaa minua pysymään motivoituneena jatkamaan tämän integraation kehittämistä ja ylläpitoa!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Malli"
+                },
+                "data_description": {
+                    "model": "NAD-laitteen malli, esim. T755."
+                },
+                "description": "Laite vastaa, mutta ei ilmoita malliaan.",
+                "title": "Tuntematon malli"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Sarjaportti"

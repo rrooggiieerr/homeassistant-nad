@@ -15,6 +15,16 @@
                 "description": "Czy chcesz skonfigurować {name}?\n\nWłożyłem dużo czasu i wysiłku w rozwój i utrzymanie tej integracji. Jeśli uważasz ją za przydatną, rozważ wsparcie jej dalszego rozwoju, [sponsorując mnie na GitHubie]({github_sponsors_url}) lub [stawiając mi kawę ☕️]({buymeacoffee_url}).\n\nTwoje wsparcie jest bardzo cenione i pomaga mi zachować motywację do dalszego rozwijania i utrzymywania tej integracji!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "Model urządzenia NAD, np. T755."
+                },
+                "description": "Urządzenie odpowiada, ale nie podaje swojego modelu.",
+                "title": "Nieznany model"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Port szeregowy"

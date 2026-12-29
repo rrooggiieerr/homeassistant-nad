@@ -15,6 +15,16 @@
                 "description": "Vai vēlaties iestatīt {name}?\n\nEsmu ieguldījis daudz laika un pūļu šīs integrācijas izstrādē un uzturēšanā. Ja tā jums ir noderīga, lūdzu, apsveriet iespēju atbalstīt tās turpmāko izstrādi, [kļūstot par manu sponsoru GitHub]({github_sponsors_url}) vai [nopērkot man kafiju ☕️]({buymeacoffee_url}).\n\nJūsu atbalsts tiek ļoti novērtēts un palīdz man saglabāt motivāciju turpināt šīs integrācijas izstrādi un uzturēšanu!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Modelis"
+                },
+                "data_description": {
+                    "model": "NAD ierīces modelis, piem., T755."
+                },
+                "description": "Ierīce atbild, bet nepaziņo savu modeli.",
+                "title": "Nezināms modelis"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Seriālais ports"

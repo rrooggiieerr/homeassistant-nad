@@ -15,6 +15,16 @@
                 "description": "{name} konfiguratu nahi duzu?\n\nDenbora eta ahalegin handia eskaini diot integrazio hau garatzeari eta mantentzeari. Erabilgarria iruditzen bazaizu, kontuan hartu haren garapen jarraitua babestea, [GitHub-en babestuz]({github_sponsors_url}) edo [kafe bat gonbidatuz ☕️]({buymeacoffee_url}).\n\nAsko eskertzen dut zure laguntza, eta integrazio hau garatzen eta mantentzen jarraitzeko motibatuta egoten laguntzen dit!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Modeloa"
+                },
+                "data_description": {
+                    "model": "NAD gailuaren modeloa, adib. T755."
+                },
+                "description": "Gailuak erantzuten du, baina ez du bere modeloa jakinarazten.",
+                "title": "Modelo ezezaguna"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Serie-ataka"

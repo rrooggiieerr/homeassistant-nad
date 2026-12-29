@@ -15,6 +15,16 @@
                 "description": "{name} kurulumunu yapmak istiyor musunuz?\n\nBu entegrasyonu geliştirmek ve sürdürmek için çok zaman ve emek harcadım. Faydalı buluyorsanız, [beni GitHub'da sponsorlayarak]({github_sponsors_url}) ya da [bana bir kahve ısmarlayarak ☕️]({buymeacoffee_url}) gelişimini desteklemeyi düşünebilirsiniz.\n\nDesteğiniz için çok teşekkür ederim; bu entegrasyonu geliştirmeye ve sürdürmeye devam etmem için beni motive ediyor!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "NAD cihazının modeli, ör. T755."
+                },
+                "description": "Cihaz yanıt veriyor ancak modelini bildirmiyor.",
+                "title": "Bilinmeyen model"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Seri bağlantı noktası"

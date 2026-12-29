@@ -15,6 +15,16 @@
                 "description": "{name}을(를) 설정하시겠습니까?\n\n이 통합구성요소를 개발하고 유지 관리하는 데 많은 시간과 노력을 들였습니다. 유용하다고 생각되시면 [GitHub에서 후원하기]({github_sponsors_url}) 또는 [커피 한 잔 사주기 ☕️]({buymeacoffee_url})로 지속적인 개발을 지원해 주세요.\n\n여러분의 지원에 깊이 감사드리며, 이 통합구성요소를 계속 개발하고 유지 관리하는 데 큰 힘이 됩니다!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "모델"
+                },
+                "data_description": {
+                    "model": "NAD 기기의 모델(예: T755)."
+                },
+                "description": "기기가 응답하지만 모델을 알려주지 않습니다.",
+                "title": "알 수 없는 모델"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "직렬 포트"

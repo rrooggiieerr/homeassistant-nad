@@ -15,6 +15,16 @@
                 "description": "是否要設定 {name}？\n\n我在開發與維護此整合上投入了大量時間與心力。如果您覺得它實用，請考慮透過[在 GitHub 上贊助我]({github_sponsors_url})或[請我喝杯咖啡 ☕️]({buymeacoffee_url})來支持它的持續開發。\n\n非常感謝您的支持，這讓我有動力繼續開發與維護此整合！",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "型號"
+                },
+                "data_description": {
+                    "model": "NAD 裝置的型號，例如 T755。"
+                },
+                "description": "裝置有回應，但未回報其型號。",
+                "title": "未知型號"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "序列埠"

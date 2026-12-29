@@ -15,6 +15,16 @@
                 "description": "Viltu setja upp {name}?\n\nÉg hef lagt mikinn tíma og vinnu í að þróa og viðhalda þessari samþættingu. Ef þér finnst hún gagnleg skaltu íhuga að styðja áframhaldandi þróun hennar með því að [styrkja mig á GitHub]({github_sponsors_url}) eða [kaupa handa mér kaffibolla ☕️]({buymeacoffee_url}).\n\nStuðningur þinn er mjög vel þeginn og hvetur mig til að halda áfram að þróa og viðhalda þessari samþættingu!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Gerð"
+                },
+                "data_description": {
+                    "model": "Gerð NAD-tækisins, t.d. T755."
+                },
+                "description": "Tækið svarar en gefur ekki upp gerð sína.",
+                "title": "Óþekkt gerð"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Raðtengi"

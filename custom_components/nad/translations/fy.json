@@ -15,6 +15,16 @@
                 "description": "Wolsto {name} ynstelle?\n\nIk haw in soad tiid en muoite stutsen yn it ûntwikkeljen en ûnderhâlden fan dizze yntegraasje. As do him nuttich fynst, betink dan om de fierdere ûntwikkeling te stypjen troch [my op GitHub te sponsorjen]({github_sponsors_url}) of [in kopke kofje foar my te keapjen ☕️]({buymeacoffee_url}).\n\nDyn stipe wurdt tige wurdearre en helpt my motivearre te bliuwen om dizze yntegraasje fierder te ûntwikkeljen en te ûnderhâlden!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "It model fan it NAD-apparaat, bygelyks T755."
+                },
+                "description": "It apparaat reagearret, mar jout syn model net troch.",
+                "title": "Unbekend model"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Seriële poarte"

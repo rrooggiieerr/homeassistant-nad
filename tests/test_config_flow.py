@@ -3,7 +3,7 @@
 from ipaddress import ip_address
 from unittest.mock import AsyncMock, MagicMock
 
-from nad_serial.exceptions import NADConnectionError
+from nad_serial.exceptions import NADConnectionError, NADModelNotReportedError
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
@@ -204,7 +204,7 @@ async def test_reconfigure(
         CONF_MODEL: MODEL,
     }
     assert mock_rs232_config_entry.title == f"NAD {MODEL}"
-    mock_connect.assert_awaited_once_with(URL)
+    mock_connect.assert_awaited_once_with(URL, build_hint=BUILD)
 
 
 @pytest.mark.usefixtures("mock_setup_entry")
@@ -410,3 +410,113 @@ async def test_zeroconf_ipv6(hass: HomeAssistant, mock_connect: AsyncMock) -> No
     await hass.async_block_till_done()
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"][CONF_SERIAL_PORT] == "socket://[2001:db8::1]:23"
+
+
+@pytest.mark.usefixtures("mock_setup_entry")
+@pytest.mark.parametrize("model", ["T755", " nad t 755 "])
+async def test_user_model_not_reported(
+    hass: HomeAssistant,
+    mock_connect: AsyncMock,
+    mock_nad_device: MagicMock,
+    model: str,
+) -> None:
+    """Test the model is asked for when the device doesn't report it."""
+    mock_connect.side_effect = NADModelNotReportedError
+    mock_nad_device.build = mock_nad_device.model = "T755"
+    mock_nad_device.name = "NAD T755"
+    mock_nad_device.serial_number = None
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SERIAL_PORT: SERIAL_PORT}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "model"
+    assert result["errors"] == {}
+
+    # Without a model it's asked again
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_MODEL: "NAD"}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "model"
+    mock_connect.assert_awaited_once_with(SERIAL_PORT)
+
+    # A connection error can be retried
+    mock_connect.side_effect = NADConnectionError
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_MODEL: model}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "model"
+    assert result["errors"] == {"base": "cannot_connect"}
+
+    mock_connect.side_effect = None
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_MODEL: model}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "NAD T755"
+    assert result["data"] == {
+        CONF_SERIAL_PORT: SERIAL_PORT,
+        CONF_BUILD: "T755",
+        CONF_MODEL: "T755",
+    }
+    mock_connect.assert_awaited_with(SERIAL_PORT, build_hint="T755")
+    mock_nad_device.async_disconnect.assert_awaited_once()
+
+
+async def test_user_model_not_reported_already_configured(
+    hass: HomeAssistant,
+    mock_network_config_entry: MockConfigEntry,
+    mock_connect: AsyncMock,
+    mock_nad_device: MagicMock,
+) -> None:
+    """Test a device without a model that is configured on another port aborts."""
+    mock_network_config_entry.add_to_hass(hass)
+    mock_connect.side_effect = [NADModelNotReportedError, mock_nad_device]
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_SERIAL_PORT: SERIAL_PORT}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_MODEL: MODEL}
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    mock_nad_device.async_disconnect.assert_awaited_once()
+
+
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_dhcp_model_not_reported(
+    hass: HomeAssistant, mock_connect: AsyncMock, mock_nad_device: MagicMock
+) -> None:
+    """Test the model of a discovered device is asked for."""
+    mock_connect.side_effect = [NADModelNotReportedError, mock_nad_device]
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_SERVICE_INFO
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "model"
+    flow = hass.config_entries.flow.async_get(result["flow_id"])
+    assert flow["context"]["title_placeholders"] == {"name": f"NAD ({HOST})"}
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_MODEL: MODEL}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == {
+        CONF_SERIAL_PORT: URL,
+        CONF_BUILD: BUILD,
+        CONF_MODEL: MODEL,
+        CONF_MAC: MAC_ADDRESS,
+    }
+    mock_connect.assert_awaited_with(URL, build_hint=MODEL)

@@ -15,6 +15,16 @@
                 "description": "要设置 {name} 吗？\n\n我在开发和维护这个集成上投入了大量的时间和精力。如果你觉得它有用，请考虑通过[在 GitHub 上赞助我]({github_sponsors_url})或[请我喝杯咖啡 ☕️]({buymeacoffee_url})来支持它的持续开发。\n\n非常感谢你的支持，这让我有动力继续开发和维护这个集成！",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "型号"
+                },
+                "data_description": {
+                    "model": "NAD 设备的型号，例如 T755。"
+                },
+                "description": "设备有响应，但未报告其型号。",
+                "title": "未知型号"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "串口"

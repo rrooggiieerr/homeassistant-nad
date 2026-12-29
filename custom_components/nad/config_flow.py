@@ -5,7 +5,7 @@ from typing import Any, override
 from urllib.parse import urlsplit
 
 from nad_serial import NADDevice
-from nad_serial.exceptions import NADBaseError
+from nad_serial.exceptions import NADBaseError, NADModelNotReportedError
 import probatio
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
@@ -32,6 +32,16 @@ USER_SCHEMA = probatio.Schema(
     }
 )
 RECONFIGURE_SCHEMA = USER_SCHEMA
+MODEL_SCHEMA = probatio.Schema(
+    {
+        probatio.Required(CONF_MODEL): str,
+    }
+)
+
+
+def _normalize_model(model: str) -> str:
+    """Return the model the way devices report it, e.g. C356BEE for NAD C 356BEE."""
+    return "".join(model.upper().split()).removeprefix("NAD")
 
 
 class NADConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -40,6 +50,7 @@ class NADConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 2
 
     _host: str
+    _url: str
     _device: NADDevice
     _mac: str | None = None
 
@@ -131,6 +142,10 @@ class NADConfigFlow(ConfigFlow, domain=DOMAIN):
             self._device = device
 
             _LOGGER.info("%s available on %s", device.name, url)
+        except NADModelNotReportedError:
+            self.context.update({"title_placeholders": {"name": f"NAD ({self._host})"}})
+            self._url = url
+            return await self.async_step_model()
         except NADBaseError:
             return self.async_abort(reason="cannot_connect")
         finally:
@@ -176,6 +191,9 @@ class NADConfigFlow(ConfigFlow, domain=DOMAIN):
                     self._abort_if_unique_id_configured()
 
                 _LOGGER.info("%s available on %s", device.name, url)
+            except NADModelNotReportedError:
+                self._url = url
+                return await self.async_step_model()
             except NADBaseError:
                 errors["base"] = "cannot_connect"
             finally:
@@ -199,6 +217,47 @@ class NADConfigFlow(ConfigFlow, domain=DOMAIN):
             description_placeholders={
                 **SPONSOR_PLACEHOLDERS,
             },
+            errors=errors,
+        )
+
+    async def async_step_model(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the model of a device that doesn't report it."""
+        errors: dict[str, str] = {}
+
+        if user_input is not None and (
+            model := _normalize_model(user_input[CONF_MODEL])
+        ):
+            device = None
+            try:
+                device = await NADDevice.async_connect(self._url, build_hint=model)
+
+                if device.serial_number:
+                    await self.async_set_unique_id(device.serial_number)
+                    self._abort_if_unique_id_configured()
+
+                _LOGGER.info("%s available on %s", device.name, self._url)
+            except NADBaseError:
+                errors["base"] = "cannot_connect"
+            finally:
+                if device:
+                    await device.async_disconnect()
+
+            if device and not errors:
+                data = {
+                    CONF_SERIAL_PORT: self._url,
+                    CONF_BUILD: device.build,
+                    CONF_MODEL: device.model,
+                }
+                if self._mac:
+                    data[CONF_MAC] = self._mac
+
+                return self.async_create_entry(title=device.name, data=data)
+
+        return self.async_show_form(
+            step_id="model",
+            data_schema=self.add_suggested_values_to_schema(MODEL_SCHEMA, user_input),
             errors=errors,
         )
 
@@ -247,14 +306,14 @@ class NADConfigFlow(ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             url = user_input[CONF_SERIAL_PORT]
+            build = reconfigure_entry.data.get(CONF_BUILD)
+            model = reconfigure_entry.data.get(CONF_MODEL)
 
             device = None
             try:
                 # Test if we can connect to the device
-                device = await NADDevice.async_connect(url)
+                device = await NADDevice.async_connect(url, build_hint=build or model)
 
-                build = reconfigure_entry.data.get(CONF_BUILD)
-                model = reconfigure_entry.data.get(CONF_MODEL)
                 if (
                     (
                         device.serial_number

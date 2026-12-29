@@ -15,6 +15,16 @@
                 "description": "Wil je {name} instellen?\n\nIk heb veel tijd en moeite gestoken in het ontwikkelen en onderhouden van deze integratie. Als je deze nuttig vindt, overweeg dan de verdere ontwikkeling te steunen door [mij te sponsoren op GitHub]({github_sponsors_url}) of [een kopje koffie voor me te kopen ☕️]({buymeacoffee_url}).\n\nJe steun wordt enorm gewaardeerd en houdt me gemotiveerd om deze integratie verder te ontwikkelen en te onderhouden!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "Het model van het NAD-apparaat, bijv. T755."
+                },
+                "description": "Het apparaat reageert, maar geeft zijn model niet door.",
+                "title": "Onbekend model"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Seriële poort"

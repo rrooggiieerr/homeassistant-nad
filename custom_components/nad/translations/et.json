@@ -15,6 +15,16 @@
                 "description": "Kas soovid seadistada seadme {name}?\n\nOlen selle sidumise arendamisse ja hooldamisse panustanud palju aega ja vaeva. Kui pead seda kasulikuks, kaalu selle edasise arenduse toetamist, [sponsoreerides mind GitHubis]({github_sponsors_url}) või [ostes mulle kohvi ☕️]({buymeacoffee_url}).\n\nSinu toetust hinnatakse väga ja see motiveerib mind seda sidumist edasi arendama ja hooldama!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Mudel"
+                },
+                "data_description": {
+                    "model": "NAD-seadme mudel, nt T755."
+                },
+                "description": "Seade vastab, kuid ei teata oma mudelit.",
+                "title": "Tundmatu mudel"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Jadaport"

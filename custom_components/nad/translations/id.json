@@ -15,6 +15,16 @@
                 "description": "Ingin menyiapkan {name}?\n\nSaya telah mencurahkan banyak waktu dan tenaga untuk mengembangkan dan memelihara integrasi ini. Jika menurut Anda integrasi ini bermanfaat, pertimbangkan untuk mendukung pengembangannya dengan [mensponsori saya di GitHub]({github_sponsors_url}) atau [membelikan saya kopi ☕️]({buymeacoffee_url}).\n\nDukungan Anda sangat saya hargai dan membantu saya tetap termotivasi untuk terus mengembangkan dan memelihara integrasi ini!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "Model perangkat NAD, mis. T755."
+                },
+                "description": "Perangkat merespons, tetapi tidak melaporkan modelnya.",
+                "title": "Model tidak dikenal"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Port serial"

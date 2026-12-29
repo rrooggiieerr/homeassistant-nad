@@ -182,6 +182,9 @@ Go to [**Settings** > **Devices & services**](https://my.home-assistant.io/redir
 > [!TIP]
 > To connect to the Ethernet (telnet) interface of your device, use `socket://IP_ADDRESS:23`.
 
+If your device doesn't report its model, you're asked to enter it, for example T755.
+The integration uses it to find out which settings your device supports.
+
 If the connection works, the NAD device is added to **Devices & services**.
 If it doesn't, you get a "Failed to connect" error.
 

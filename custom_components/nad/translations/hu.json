@@ -15,6 +15,16 @@
                 "description": "Szeretné beállítani: {name}?\n\nSok időt és energiát fektettem ennek az integrációnak a fejlesztésébe és karbantartásába. Ha hasznosnak találod, kérlek, fontold meg a további fejlesztés támogatását úgy, hogy [szponzorálsz a GitHubon]({github_sponsors_url}) vagy [meghívsz egy kávéra ☕️]({buymeacoffee_url}).\n\nNagyra értékelem a támogatásodat, és segít motiváltnak maradni az integráció további fejlesztéséhez és karbantartásához!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Modell"
+                },
+                "data_description": {
+                    "model": "A NAD-eszköz modellje, pl. T755."
+                },
+                "description": "Az eszköz válaszol, de nem közli a modelljét.",
+                "title": "Ismeretlen modell"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Soros port"

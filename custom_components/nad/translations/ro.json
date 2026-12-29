@@ -15,6 +15,16 @@
                 "description": "Doriți să configurați {name}?\n\nAm investit mult timp și efort în dezvoltarea și întreținerea acestei integrări. Dacă o găsești utilă, te rog să iei în considerare susținerea dezvoltării ei în continuare [sponsorizându-mă pe GitHub]({github_sponsors_url}) sau [cumpărându-mi o cafea ☕️]({buymeacoffee_url}).\n\nSprijinul tău este foarte apreciat și mă ajută să rămân motivat să continui dezvoltarea și întreținerea acestei integrări!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "Modelul dispozitivului NAD, de ex. T755."
+                },
+                "description": "Dispozitivul răspunde, dar nu își raportează modelul.",
+                "title": "Model necunoscut"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Port serial"

@@ -15,6 +15,16 @@
                 "description": "Da li želite da podesite {name}?\n\nUložio sam mnogo vremena i truda u razvoj i održavanje ove integracije. Ako vam je korisna, razmislite o tome da podržite njen dalji razvoj tako što ćete [me sponzorisati na GitHub-u]({github_sponsors_url}) ili [mi kupiti kafu ☕️]({buymeacoffee_url}).\n\nVaša podrška se veoma ceni i pomaže mi da ostanem motivisan da nastavim sa razvojem i održavanjem ove integracije!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Model"
+                },
+                "data_description": {
+                    "model": "Model NAD uređaja, npr. T755."
+                },
+                "description": "Uređaj odgovara, ali ne prijavljuje svoj model.",
+                "title": "Nepoznat model"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Serijski port"

@@ -15,6 +15,16 @@
                 "description": "Ar mhaith leat {name} a shocrú?\n\nChaith mé go leor ama agus iarrachta ag forbairt agus ag cothabháil an chomhtháthaithe seo. Má tá sé úsáideach duit, smaoinigh le do thoil ar thacú lena fhorbairt leanúnach trí [urraíocht a dhéanamh orm ar GitHub]({github_sponsors_url}) nó trí [chupán caife a cheannach dom ☕️]({buymeacoffee_url}).\n\nIs mór agam do thacaíocht, agus cabhraíonn sí liom fanacht spreagtha chun leanúint ar aghaidh ag forbairt agus ag cothabháil an chomhtháthaithe seo!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Múnla"
+                },
+                "data_description": {
+                    "model": "Múnla an ghléis NAD, m.sh. T755."
+                },
+                "description": "Freagraíonn an gléas, ach ní thuairiscíonn sé a mhúnla.",
+                "title": "Múnla anaithnid"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Port sraitheach"

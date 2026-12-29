@@ -15,6 +15,16 @@
                 "description": "Vil du setje opp {name}?\n\nEg har lagt ned mykje tid og arbeid i å utvikle og halde ved like denne integrasjonen. Om du synest han er nyttig, kan du vurdere å støtte den vidare utviklinga ved å [sponse meg på GitHub]({github_sponsors_url}) eller [spandere ein kaffi på meg ☕️]({buymeacoffee_url}).\n\nStøtta di blir sett stor pris på og hjelper meg å halde motivasjonen oppe for å halde fram med å utvikle og halde ved like denne integrasjonen!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Modell"
+                },
+                "data_description": {
+                    "model": "Modellen til NAD-eininga, t.d. T755."
+                },
+                "description": "Eininga svarar, men oppgjev ikkje modellen sin.",
+                "title": "Ukjend modell"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Seriell port"

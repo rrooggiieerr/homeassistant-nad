@@ -15,6 +15,16 @@
                 "description": "{name} をセットアップしますか？\n\nこの統合の開発とメンテナンスには多くの時間と労力を費やしてきました。役に立つと感じていただけたら、[GitHubでスポンサーになる]({github_sponsors_url})か[コーヒーをおごる ☕️]({buymeacoffee_url})ことで、今後の開発を支援していただけると幸いです。\n\nご支援に心から感謝しています。この統合の開発とメンテナンスを続けるための大きな励みになります！",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "モデル"
+                },
+                "data_description": {
+                    "model": "NAD デバイスのモデル (例: T755)。"
+                },
+                "description": "デバイスは応答しますが、モデルを報告しません。",
+                "title": "不明なモデル"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "シリアルポート"

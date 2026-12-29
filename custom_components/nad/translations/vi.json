@@ -15,6 +15,16 @@
                 "description": "Bạn có muốn thiết lập {name} không?\n\nTôi đã dành rất nhiều thời gian và công sức để phát triển và duy trì tích hợp này. Nếu bạn thấy nó hữu ích, hãy cân nhắc ủng hộ việc tiếp tục phát triển bằng cách [tài trợ cho tôi trên GitHub]({github_sponsors_url}) hoặc [mời tôi một ly cà phê ☕️]({buymeacoffee_url}).\n\nSự ủng hộ của bạn rất đáng quý và giúp tôi có thêm động lực để tiếp tục phát triển và duy trì tích hợp này!",
                 "title": "{name}"
             },
+            "model": {
+                "data": {
+                    "model": "Kiểu máy"
+                },
+                "data_description": {
+                    "model": "Kiểu máy của thiết bị NAD, ví dụ T755."
+                },
+                "description": "Thiết bị phản hồi nhưng không báo kiểu máy.",
+                "title": "Kiểu máy không xác định"
+            },
             "reconfigure": {
                 "data": {
                     "serial_port": "Cổng nối tiếp"

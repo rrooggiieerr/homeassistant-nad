@@ -155,6 +155,12 @@ _ENTITY_DESCRIPTIONS = [
         entity_registry_enabled_default=False,
     ),
     NumberEntityDescription(
+        key="Main.DTS.DialogControl",
+        translation_key="main_dts_dialog_control",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    NumberEntityDescription(
         key="Main.DTS.DRC",
         translation_key="main_dts_drc",
         entity_category=EntityCategory.CONFIG,

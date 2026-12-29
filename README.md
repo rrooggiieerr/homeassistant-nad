@@ -200,17 +200,17 @@ Each zone is a separate device, disabled by default.
 
 ### Switches
 
-Settings that are on or off, like speaker A and B, tone defeat, auto standby, the
+Settings that are on or off, like speaker A and B, tone defeat, bass EQ, Audyssey Dynamic EQ, Dolby Center Spread, auto standby, the
 <abbr title="Consumer Electronics Control">HDMI CEC</abbr> settings, enhanced stereo, and, per
 source, whether the source is enabled.
 
 ### Numbers
 
-Settings with a value, like the speaker levels and distances, bass and treble, the balance from left (negative) to right (positive), lip sync delay, sleep timer, trigger delays, the tuner frequency and preset, and, per source, the analog gain and fixed volume.
+Settings with a value, like the speaker levels and distances, bass and treble, DTS Dialog Control, the balance from left (negative) to right (positive), lip sync delay, sleep timer, trigger delays, the tuner frequency and preset, and, per source, the analog gain and fixed volume.
 
 ### Selects
 
-Settings with a choice, like the listening mode per type of input, the speaker configuration, the trigger outputs, the display, the video settings, the tuner band, the Bluetooth mode, the IR learning device, and, per source, the volume control.
+Settings with a choice, like the listening mode per type of input, the Audyssey curve and Dynamic Volume, the speaker configuration and impedance compensation, the subwoofer crossover frequency, the sample rate of the analog inputs, the main output filter, the subwoofer output, the phono cartridge type, the polarity, the trigger outputs, the display, the video settings, the tuner band, the Bluetooth mode, the IR learning device, and, per source, the volume control.
 
 ### Text
 
@@ -218,7 +218,7 @@ The source names and the Bluetooth name.
 
 ### Sensors
 
-The format of the audio and video, like the codec, channels, sample rate, and resolution, the firmware versions, the Bluetooth status, the amplifier temperature, and, per source, the input and slot.
+The format of the audio and video, like the codec, channels, sample rate, and resolution, the firmware versions, the Bluetooth status, the amplifier temperature, the name and state of the Dirac filters, and, per source, the input and slot.
 A tuner without an amplifier has sensors for the FM RDS name and text, and the
 <abbr title="Digital Audio Broadcasting">DAB</abbr> and XM channel and title. On a receiver, the
 media player shows these.

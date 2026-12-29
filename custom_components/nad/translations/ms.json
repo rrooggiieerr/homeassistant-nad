@@ -152,6 +152,9 @@
             "main_dts_center_gain": {
                 "name": "DTS Center Gain"
             },
+            "main_dts_dialog_control": {
+                "name": "DTS Dialog Control"
+            },
             "main_dts_drc": {
                 "name": "Kawalan julat dinamik DTS"
             },
@@ -265,6 +268,32 @@
             }
         },
         "select": {
+            "main_adc_sample_rate": {
+                "name": "Kadar sampel ADC",
+                "state": {
+                    "48k": "48 kHz",
+                    "96k": "96 kHz",
+                    "192k": "192 kHz"
+                }
+            },
+            "main_audyssey": {
+                "name": "Lengkung Audyssey",
+                "state": {
+                    "audyssey": "Audyssey",
+                    "flat": "Flat",
+                    "nad": "NAD",
+                    "off": "Mati"
+                }
+            },
+            "main_audyssey_adv": {
+                "name": "Audyssey Dynamic Volume",
+                "state": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "off": "Mati"
+                }
+            },
             "main_auto_trigger": {
                 "name": "Input pencetus",
                 "state": {
@@ -275,12 +304,41 @@
                     "zone4": "Zon 4"
                 }
             },
+            "main_balance_sample_rate": {
+                "name": "Kadar sampel input seimbang",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_bt_mode": {
                 "name": "Mod Bluetooth",
                 "state": {
                     "off": "Mati",
                     "sink": "Penerima",
                     "source": "Sumber"
+                }
+            },
+            "main_crossover_frequency": {
+                "name": "Frekuensi silang subwufer",
+                "state": {
+                    "40hz": "40 Hz",
+                    "50hz": "50 Hz",
+                    "60hz": "60 Hz",
+                    "70hz": "70 Hz",
+                    "80hz": "80 Hz",
+                    "90hz": "90 Hz",
+                    "100hz": "100 Hz",
+                    "120hz": "120 Hz",
+                    "140hz": "140 Hz",
+                    "150hz": "150 Hz",
+                    "160hz": "160 Hz",
+                    "170hz": "170 Hz",
+                    "180hz": "180 Hz",
+                    "190hz": "190 Hz",
+                    "200hz": "200 Hz",
+                    "full": "Julat penuh"
                 }
             },
             "main_display": {
@@ -290,11 +348,26 @@
                     "temp": "Sementara"
                 }
             },
+            "main_filters": {
+                "name": "Penapis output utama",
+                "state": {
+                    "full_range": "Julat penuh",
+                    "high_pass": "Laluan tinggi"
+                }
+            },
             "main_ir_learning_device": {
                 "name": "Peranti pembelajaran IR",
                 "state": {
                     "amp": "Penguat",
                     "bls": "BluOS"
+                }
+            },
+            "main_listen_mode": {
+                "name": "Mod pendengaran",
+                "state": {
+                    "mono": "Mono",
+                    "reversed": "Reversed",
+                    "stereo": "Stereo"
                 }
             },
             "main_listening_mode_analog": {
@@ -421,6 +494,35 @@
                     "surroundex": "Dolby Surround EX"
                 }
             },
+            "main_phono_mode": {
+                "name": "Jenis kartrij fono",
+                "state": {
+                    "mc": "MC",
+                    "mm": "MM"
+                }
+            },
+            "main_polarity": {
+                "name": "Kekutuban",
+                "state": {
+                    "positive": "Positif",
+                    "reversed": "Terbalik"
+                }
+            },
+            "main_preout_sub": {
+                "name": "Output subwufer",
+                "state": {
+                    "preout": "Preout",
+                    "subwoofer": "Subwufer"
+                }
+            },
+            "main_single_ended_sample_rate": {
+                "name": "Kadar sampel input tidak seimbang",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_speaker_back_config2": {
                 "name": "Saiz pembesar suara belakang",
                 "state": {
@@ -435,6 +537,18 @@
                     "large": "Besar",
                     "off": "Mati",
                     "small": "Kecil"
+                }
+            },
+            "main_speaker_compensation": {
+                "name": "Pampasan impedans pembesar suara",
+                "state": {
+                    "2ohms": "2 Ω",
+                    "4ohms": "4 Ω",
+                    "5ohms": "5 Ω",
+                    "6ohms": "6 Ω",
+                    "7ohms": "7 Ω",
+                    "8ohms": "8 Ω",
+                    "over_8ohms": "> 8 Ω"
                 }
             },
             "main_speaker_front_config": {
@@ -598,6 +712,12 @@
             }
         },
         "sensor": {
+            "dirac_name": {
+                "name": "Nama penapis Dirac {filter}"
+            },
+            "dirac_state": {
+                "name": "Keadaan penapis Dirac {filter}"
+            },
             "dsp_version": {
                 "name": "Versi DSP"
             },
@@ -716,11 +836,17 @@
             }
         },
         "switch": {
+            "main_audyssey_deq": {
+                "name": "Audyssey Dynamic EQ"
+            },
             "main_auto_sense": {
                 "name": "Pengesanan automatik"
             },
             "main_auto_standby": {
                 "name": "Siap sedia automatik"
+            },
+            "main_bass": {
+                "name": "Bass EQ"
             },
             "main_cec_audio": {
                 "name": "Audio sistem HDMI CEC"
@@ -736,6 +862,9 @@
             },
             "main_dimmer": {
                 "name": "Pemalap VFD hadapan"
+            },
+            "main_dolby_center_spread": {
+                "name": "Dolby Center Spread"
             },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
@@ -754,6 +883,9 @@
             },
             "main_enhanced_stereo_surround": {
                 "name": "Enhanced stereo sekeliling"
+            },
+            "main_eq": {
+                "name": "Bass EQ"
             },
             "main_lcd_display": {
                 "name": "Paparan LCD"

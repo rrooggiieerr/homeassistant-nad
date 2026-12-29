@@ -152,6 +152,9 @@
             "main_dts_center_gain": {
                 "name": "DTS Center Gain"
             },
+            "main_dts_dialog_control": {
+                "name": "DTS Dialog Control"
+            },
             "main_dts_drc": {
                 "name": "Riadenie dynamického rozsahu DTS"
             },
@@ -265,6 +268,32 @@
             }
         },
         "select": {
+            "main_adc_sample_rate": {
+                "name": "Vzorkovacia frekvencia ADC",
+                "state": {
+                    "48k": "48 kHz",
+                    "96k": "96 kHz",
+                    "192k": "192 kHz"
+                }
+            },
+            "main_audyssey": {
+                "name": "Krivka Audyssey",
+                "state": {
+                    "audyssey": "Audyssey",
+                    "flat": "Flat",
+                    "nad": "NAD",
+                    "off": "Neaktívny"
+                }
+            },
+            "main_audyssey_adv": {
+                "name": "Audyssey Dynamic Volume",
+                "state": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "off": "Neaktívny"
+                }
+            },
             "main_auto_trigger": {
                 "name": "Vstup spúšťača",
                 "state": {
@@ -275,12 +304,41 @@
                     "zone4": "Zóna 4"
                 }
             },
+            "main_balance_sample_rate": {
+                "name": "Vzorkovacia frekvencia symetrického vstupu",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_bt_mode": {
                 "name": "Režim Bluetooth",
                 "state": {
                     "off": "Neaktívny",
                     "sink": "Prijímač",
                     "source": "Zdroj"
+                }
+            },
+            "main_crossover_frequency": {
+                "name": "Deliaca frekvencia subwoofera",
+                "state": {
+                    "40hz": "40 Hz",
+                    "50hz": "50 Hz",
+                    "60hz": "60 Hz",
+                    "70hz": "70 Hz",
+                    "80hz": "80 Hz",
+                    "90hz": "90 Hz",
+                    "100hz": "100 Hz",
+                    "120hz": "120 Hz",
+                    "140hz": "140 Hz",
+                    "150hz": "150 Hz",
+                    "160hz": "160 Hz",
+                    "170hz": "170 Hz",
+                    "180hz": "180 Hz",
+                    "190hz": "190 Hz",
+                    "200hz": "200 Hz",
+                    "full": "Plný rozsah"
                 }
             },
             "main_display": {
@@ -290,11 +348,26 @@
                     "temp": "Dočasne"
                 }
             },
+            "main_filters": {
+                "name": "Filter hlavného výstupu",
+                "state": {
+                    "full_range": "Plný rozsah",
+                    "high_pass": "Horný priepust"
+                }
+            },
             "main_ir_learning_device": {
                 "name": "Zariadenie na učenie IR",
                 "state": {
                     "amp": "Zosilňovač",
                     "bls": "BluOS"
+                }
+            },
+            "main_listen_mode": {
+                "name": "Režim počúvania",
+                "state": {
+                    "mono": "Mono",
+                    "reversed": "Reversed",
+                    "stereo": "Stereo"
                 }
             },
             "main_listening_mode_analog": {
@@ -421,6 +494,35 @@
                     "surroundex": "Dolby Surround EX"
                 }
             },
+            "main_phono_mode": {
+                "name": "Typ gramofónovej prenosky",
+                "state": {
+                    "mc": "MC",
+                    "mm": "MM"
+                }
+            },
+            "main_polarity": {
+                "name": "Polarita",
+                "state": {
+                    "positive": "Kladná",
+                    "reversed": "Obrátená"
+                }
+            },
+            "main_preout_sub": {
+                "name": "Výstup pre subwoofer",
+                "state": {
+                    "preout": "Preout",
+                    "subwoofer": "Subwoofer"
+                }
+            },
+            "main_single_ended_sample_rate": {
+                "name": "Vzorkovacia frekvencia nesymetrického vstupu",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_speaker_back_config2": {
                 "name": "Veľkosť zadných reproduktorov",
                 "state": {
@@ -435,6 +537,18 @@
                     "large": "Veľký",
                     "off": "Neaktívny",
                     "small": "Malý"
+                }
+            },
+            "main_speaker_compensation": {
+                "name": "Kompenzácia impedancie reproduktorov",
+                "state": {
+                    "2ohms": "2 Ω",
+                    "4ohms": "4 Ω",
+                    "5ohms": "5 Ω",
+                    "6ohms": "6 Ω",
+                    "7ohms": "7 Ω",
+                    "8ohms": "8 Ω",
+                    "over_8ohms": "> 8 Ω"
                 }
             },
             "main_speaker_front_config": {
@@ -598,6 +712,12 @@
             }
         },
         "sensor": {
+            "dirac_name": {
+                "name": "Názov filtra Dirac {filter}"
+            },
+            "dirac_state": {
+                "name": "Stav filtra Dirac {filter}"
+            },
             "dsp_version": {
                 "name": "Verzia DSP"
             },
@@ -716,11 +836,17 @@
             }
         },
         "switch": {
+            "main_audyssey_deq": {
+                "name": "Audyssey Dynamic EQ"
+            },
             "main_auto_sense": {
                 "name": "Automatické snímanie"
             },
             "main_auto_standby": {
                 "name": "Automatický pohotovostný režim"
+            },
+            "main_bass": {
+                "name": "Bass EQ"
             },
             "main_cec_audio": {
                 "name": "Systémový zvuk HDMI CEC"
@@ -736,6 +862,9 @@
             },
             "main_dimmer": {
                 "name": "Stmievač predného VFD"
+            },
+            "main_dolby_center_spread": {
+                "name": "Dolby Center Spread"
             },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
@@ -754,6 +883,9 @@
             },
             "main_enhanced_stereo_surround": {
                 "name": "Enhanced stereo priestorové"
+            },
+            "main_eq": {
+                "name": "Bass EQ"
             },
             "main_lcd_display": {
                 "name": "Displej LCD"

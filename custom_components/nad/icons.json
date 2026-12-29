@@ -60,6 +60,9 @@
       "main_dts_center_gain": {
         "default": "mdi:surround-sound"
       },
+      "main_dts_dialog_control": {
+        "default": "mdi:account-voice"
+      },
       "main_dts_drc": {
         "default": "mdi:surround-sound"
       },
@@ -152,8 +155,20 @@
       }
     },
     "select": {
+      "main_adc_sample_rate": {
+        "default": "mdi:waveform"
+      },
+      "main_audyssey": {
+        "default": "mdi:chart-bell-curve"
+      },
+      "main_audyssey_adv": {
+        "default": "mdi:volume-equal"
+      },
       "main_auto_trigger": {
         "default": "mdi:import"
+      },
+      "main_balance_sample_rate": {
+        "default": "mdi:waveform"
       },
       "main_bt_mode": {
         "default": "mdi:bluetooth-settings",
@@ -161,11 +176,20 @@
           "off": "mdi:bluetooth-off"
         }
       },
+      "main_crossover_frequency": {
+        "default": "mdi:sine-wave"
+      },
       "main_display": {
         "default": "mdi:monitor"
       },
+      "main_filters": {
+        "default": "mdi:filter"
+      },
       "main_ir_learning_device": {
         "default": "mdi:remote"
+      },
+      "main_listen_mode": {
+        "default": "mdi:surround-sound"
       },
       "main_listening_mode_analog": {
         "default": "mdi:surround-sound"
@@ -188,11 +212,26 @@
       "main_listening_mode_pcm_surround": {
         "default": "mdi:surround-sound"
       },
+      "main_phono_mode": {
+        "default": "mdi:record-player"
+      },
+      "main_polarity": {
+        "default": "mdi:plus-minus"
+      },
+      "main_preout_sub": {
+        "default": "mdi:speaker"
+      },
+      "main_single_ended_sample_rate": {
+        "default": "mdi:waveform"
+      },
       "main_speaker_back_config2": {
         "default": "mdi:speaker"
       },
       "main_speaker_center_config": {
         "default": "mdi:speaker"
+      },
+      "main_speaker_compensation": {
+        "default": "mdi:omega"
       },
       "main_speaker_front_config": {
         "default": "mdi:speaker"
@@ -249,6 +288,12 @@
       }
     },
     "sensor": {
+      "dirac_name": {
+        "default": "mdi:chart-bell-curve"
+      },
+      "dirac_state": {
+        "default": "mdi:chart-bell-curve"
+      },
       "dsp_version": {
         "default": "mdi:chip"
       },
@@ -338,11 +383,17 @@
       }
     },
     "switch": {
+      "main_audyssey_deq": {
+        "default": "mdi:equalizer"
+      },
       "main_auto_sense": {
         "default": "mdi:auto-fix"
       },
       "main_auto_standby": {
         "default": "mdi:power-standby"
+      },
+      "main_bass": {
+        "default": "mdi:music-clef-bass"
       },
       "main_cec_audio": {
         "default": "mdi:hdmi-port"
@@ -358,6 +409,9 @@
       },
       "main_dimmer": {
         "default": "mdi:text-short"
+      },
+      "main_dolby_center_spread": {
+        "default": "mdi:dolby"
       },
       "main_dolby_panorama": {
         "default": "mdi:dolby"
@@ -376,6 +430,9 @@
       },
       "main_enhanced_stereo_surround": {
         "default": "mdi:surround-sound"
+      },
+      "main_eq": {
+        "default": "mdi:music-clef-bass"
       },
       "main_lcd_display": {
         "default": "mdi:monitor-off",

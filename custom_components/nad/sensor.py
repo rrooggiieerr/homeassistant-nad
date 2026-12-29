@@ -29,6 +29,26 @@ SCAN_INTERVAL = timedelta(seconds=5)
 PARALLEL_UPDATES = 1
 
 _ENTITY_DESCRIPTIONS = [
+    *(
+        SensorEntityDescription(
+            key=f"Dirac{i}.Name",
+            translation_key="dirac_name",
+            translation_placeholders={"filter": str(i)},
+            entity_category=EntityCategory.DIAGNOSTIC,
+            entity_registry_enabled_default=False,
+        )
+        for i in range(1, 6)
+    ),
+    *(
+        SensorEntityDescription(
+            key=f"Dirac{i}.State",
+            translation_key="dirac_state",
+            translation_placeholders={"filter": str(i)},
+            entity_category=EntityCategory.DIAGNOSTIC,
+            entity_registry_enabled_default=False,
+        )
+        for i in range(1, 6)
+    ),
     SensorEntityDescription(
         key="DSP.Version",
         translation_key="dsp_version",

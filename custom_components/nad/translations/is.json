@@ -152,6 +152,9 @@
             "main_dts_center_gain": {
                 "name": "DTS Center Gain"
             },
+            "main_dts_dialog_control": {
+                "name": "DTS Dialog Control"
+            },
             "main_dts_drc": {
                 "name": "Stjórnun kraftsviðs DTS"
             },
@@ -265,6 +268,32 @@
             }
         },
         "select": {
+            "main_adc_sample_rate": {
+                "name": "Sýnatökutíðni ADC",
+                "state": {
+                    "48k": "48 kHz",
+                    "96k": "96 kHz",
+                    "192k": "192 kHz"
+                }
+            },
+            "main_audyssey": {
+                "name": "Audyssey-ferill",
+                "state": {
+                    "audyssey": "Audyssey",
+                    "flat": "Flat",
+                    "nad": "NAD",
+                    "off": "Slökkt"
+                }
+            },
+            "main_audyssey_adv": {
+                "name": "Audyssey Dynamic Volume",
+                "state": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "off": "Slökkt"
+                }
+            },
             "main_auto_trigger": {
                 "name": "Gikkinntak",
                 "state": {
@@ -275,12 +304,41 @@
                     "zone4": "Svæði 4"
                 }
             },
+            "main_balance_sample_rate": {
+                "name": "Sýnatökutíðni jafnvægðs inntaks",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_bt_mode": {
                 "name": "Bluetooth-stilling",
                 "state": {
                     "off": "Slökkt",
                     "sink": "Móttakari",
                     "source": "Uppruni"
+                }
+            },
+            "main_crossover_frequency": {
+                "name": "Skiptitíðni bassahátalara",
+                "state": {
+                    "40hz": "40 Hz",
+                    "50hz": "50 Hz",
+                    "60hz": "60 Hz",
+                    "70hz": "70 Hz",
+                    "80hz": "80 Hz",
+                    "90hz": "90 Hz",
+                    "100hz": "100 Hz",
+                    "120hz": "120 Hz",
+                    "140hz": "140 Hz",
+                    "150hz": "150 Hz",
+                    "160hz": "160 Hz",
+                    "170hz": "170 Hz",
+                    "180hz": "180 Hz",
+                    "190hz": "190 Hz",
+                    "200hz": "200 Hz",
+                    "full": "Fullt svið"
                 }
             },
             "main_display": {
@@ -290,11 +348,26 @@
                     "temp": "Tímabundið"
                 }
             },
+            "main_filters": {
+                "name": "Sía aðalúttaks",
+                "state": {
+                    "full_range": "Fullt svið",
+                    "high_pass": "Háhleypisía"
+                }
+            },
             "main_ir_learning_device": {
                 "name": "IR-námstæki",
                 "state": {
                     "amp": "Magnari",
                     "bls": "BluOS"
+                }
+            },
+            "main_listen_mode": {
+                "name": "Hlustunarstilling",
+                "state": {
+                    "mono": "Mono",
+                    "reversed": "Reversed",
+                    "stereo": "Stereo"
                 }
             },
             "main_listening_mode_analog": {
@@ -421,6 +494,35 @@
                     "surroundex": "Dolby Surround EX"
                 }
             },
+            "main_phono_mode": {
+                "name": "Gerð hljóðdósar",
+                "state": {
+                    "mc": "MC",
+                    "mm": "MM"
+                }
+            },
+            "main_polarity": {
+                "name": "Skautun",
+                "state": {
+                    "positive": "Jákvæð",
+                    "reversed": "Umsnúin"
+                }
+            },
+            "main_preout_sub": {
+                "name": "Úttak bassahátalara",
+                "state": {
+                    "preout": "Preout",
+                    "subwoofer": "Bassahátalari"
+                }
+            },
+            "main_single_ended_sample_rate": {
+                "name": "Sýnatökutíðni ójafnvægðs inntaks",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_speaker_back_config2": {
                 "name": "Stærð afturhátalara",
                 "state": {
@@ -435,6 +537,18 @@
                     "large": "Stór",
                     "off": "Slökkt",
                     "small": "Lítill"
+                }
+            },
+            "main_speaker_compensation": {
+                "name": "Leiðrétting fyrir samviðnám hátalara",
+                "state": {
+                    "2ohms": "2 Ω",
+                    "4ohms": "4 Ω",
+                    "5ohms": "5 Ω",
+                    "6ohms": "6 Ω",
+                    "7ohms": "7 Ω",
+                    "8ohms": "8 Ω",
+                    "over_8ohms": "> 8 Ω"
                 }
             },
             "main_speaker_front_config": {
@@ -598,6 +712,12 @@
             }
         },
         "sensor": {
+            "dirac_name": {
+                "name": "Heiti Dirac-síu {filter}"
+            },
+            "dirac_state": {
+                "name": "Staða Dirac-síu {filter}"
+            },
             "dsp_version": {
                 "name": "DSP-útgáfa"
             },
@@ -716,11 +836,17 @@
             }
         },
         "switch": {
+            "main_audyssey_deq": {
+                "name": "Audyssey Dynamic EQ"
+            },
             "main_auto_sense": {
                 "name": "Sjálfvirk greining"
             },
             "main_auto_standby": {
                 "name": "Sjálfvirk biðstaða"
+            },
+            "main_bass": {
+                "name": "Bass EQ"
             },
             "main_cec_audio": {
                 "name": "HDMI CEC kerfishljóð"
@@ -736,6 +862,9 @@
             },
             "main_dimmer": {
                 "name": "Ljósdeyfir fram-VFD"
+            },
+            "main_dolby_center_spread": {
+                "name": "Dolby Center Spread"
             },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
@@ -754,6 +883,9 @@
             },
             "main_enhanced_stereo_surround": {
                 "name": "Enhanced stereo umhverfis"
+            },
+            "main_eq": {
+                "name": "Bass EQ"
             },
             "main_lcd_display": {
                 "name": "LCD-skjár"

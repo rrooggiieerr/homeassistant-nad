@@ -18,8 +18,32 @@ PARALLEL_UPDATES = 1
 
 _ENTITY_DESCRIPTIONS = [
     SelectEntityDescription(
+        key="Main.ADCSampleRate",
+        translation_key="main_adc_sample_rate",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.Audyssey",
+        translation_key="main_audyssey",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.Audyssey.ADV",
+        translation_key="main_audyssey_adv",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
         key="Main.AutoTrigger",
         translation_key="main_auto_trigger",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.Balance.Samplerate",
+        translation_key="main_balance_sample_rate",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
     ),
@@ -30,11 +54,24 @@ _ENTITY_DESCRIPTIONS = [
         entity_registry_enabled_default=False,
     ),
     SelectEntityDescription(
+        key="Main.CrossoverFrequency",
+        translation_key="main_crossover_frequency",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.Filters",
+        translation_key="main_filters",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
         key="Main.IR.LearningDevice",
         translation_key="main_ir_learning_device",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
     ),
+    SelectEntityDescription(key="Main.ListenMode", translation_key="main_listen_mode"),
     SelectEntityDescription(
         key="Main.ListeningMode.Analog",
         translation_key="main_listening_mode_analog",
@@ -78,6 +115,30 @@ _ENTITY_DESCRIPTIONS = [
         entity_registry_enabled_default=False,
     ),
     SelectEntityDescription(
+        key="Main.Phono.Mode",
+        translation_key="main_phono_mode",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.Polarity",
+        translation_key="main_polarity",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.PreoutSub",
+        translation_key="main_preout_sub",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.Single_ended.Samplerate",
+        translation_key="main_single_ended_sample_rate",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
         key="Main.Speaker.Back.Config2",
         translation_key="main_speaker_back_config2",
         entity_category=EntityCategory.CONFIG,
@@ -98,6 +159,12 @@ _ENTITY_DESCRIPTIONS = [
     SelectEntityDescription(
         key="Main.Speaker.Surround.Config",
         translation_key="main_speaker_surround_config",
+        entity_category=EntityCategory.CONFIG,
+        entity_registry_enabled_default=False,
+    ),
+    SelectEntityDescription(
+        key="Main.SpeakerCompensation",
+        translation_key="main_speaker_compensation",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
     ),
@@ -193,6 +260,12 @@ _ENTITY_DESCRIPTIONS = [
 ]
 
 
+def _slugify_value(value: str) -> str:
+    """Return the option of a value, slugified so it can be translated."""
+    # Keep e.g. >8ohms apart from 8ohms
+    return slugify(value.replace(">", "over "))
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     config_entry: ConfigEntry,
@@ -238,8 +311,10 @@ class NADSelect(NADEntity, SelectEntity):
 
         self.entity_description = entity_description
 
-        # Options are slugified so they can be translated, map them to the values
-        self._values = {slugify(value): value for value in config.get("values", [])}
+        # Map the options to the values
+        self._values = {
+            _slugify_value(value): value for value in config.get("values", [])
+        }
         self._attr_options = list(self._values)
 
     @property
@@ -247,7 +322,7 @@ class NADSelect(NADEntity, SelectEntity):
     def current_option(self) -> str | None:
         """Return the selected entity option to represent the entity state."""
         value = self._device.get_setting_value(self.entity_description.key)
-        return slugify(str(value)) if value else None
+        return _slugify_value(str(value)) if value else None
 
     @override
     @handle_nad_action_errors

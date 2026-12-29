@@ -152,6 +152,9 @@
             "main_dts_center_gain": {
                 "name": "DTS Center Gain"
             },
+            "main_dts_dialog_control": {
+                "name": "DTS Dialog Control"
+            },
             "main_dts_drc": {
                 "name": "DTS ڈائنامک رینج کنٹرول"
             },
@@ -265,6 +268,32 @@
             }
         },
         "select": {
+            "main_adc_sample_rate": {
+                "name": "ADC سیمپل ریٹ",
+                "state": {
+                    "48k": "48 kHz",
+                    "96k": "96 kHz",
+                    "192k": "192 kHz"
+                }
+            },
+            "main_audyssey": {
+                "name": "Audyssey کرو",
+                "state": {
+                    "audyssey": "Audyssey",
+                    "flat": "Flat",
+                    "nad": "NAD",
+                    "off": "بند"
+                }
+            },
+            "main_audyssey_adv": {
+                "name": "Audyssey Dynamic Volume",
+                "state": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "medium": "Medium",
+                    "off": "بند"
+                }
+            },
             "main_auto_trigger": {
                 "name": "ٹریگر ان پٹ",
                 "state": {
@@ -275,12 +304,41 @@
                     "zone4": "زون 4"
                 }
             },
+            "main_balance_sample_rate": {
+                "name": "بیلنسڈ ان پٹ کا سیمپل ریٹ",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_bt_mode": {
                 "name": "Bluetooth موڈ",
                 "state": {
                     "off": "بند",
                     "sink": "وصول کنندہ",
                     "source": "ماخذ"
+                }
+            },
+            "main_crossover_frequency": {
+                "name": "سب ووفر کراس اوور فریکوئنسی",
+                "state": {
+                    "40hz": "40 Hz",
+                    "50hz": "50 Hz",
+                    "60hz": "60 Hz",
+                    "70hz": "70 Hz",
+                    "80hz": "80 Hz",
+                    "90hz": "90 Hz",
+                    "100hz": "100 Hz",
+                    "120hz": "120 Hz",
+                    "140hz": "140 Hz",
+                    "150hz": "150 Hz",
+                    "160hz": "160 Hz",
+                    "170hz": "170 Hz",
+                    "180hz": "180 Hz",
+                    "190hz": "190 Hz",
+                    "200hz": "200 Hz",
+                    "full": "مکمل رینج"
                 }
             },
             "main_display": {
@@ -290,11 +348,26 @@
                     "temp": "عارضی"
                 }
             },
+            "main_filters": {
+                "name": "مرکزی آؤٹ پٹ فلٹر",
+                "state": {
+                    "full_range": "مکمل رینج",
+                    "high_pass": "ہائی پاس"
+                }
+            },
             "main_ir_learning_device": {
                 "name": "IR لرننگ آلہ",
                 "state": {
                     "amp": "ایمپلیفائر",
                     "bls": "BluOS"
+                }
+            },
+            "main_listen_mode": {
+                "name": "سننے کا موڈ",
+                "state": {
+                    "mono": "Mono",
+                    "reversed": "Reversed",
+                    "stereo": "Stereo"
                 }
             },
             "main_listening_mode_analog": {
@@ -421,6 +494,35 @@
                     "surroundex": "Dolby Surround EX"
                 }
             },
+            "main_phono_mode": {
+                "name": "فونو کارٹریج کی قسم",
+                "state": {
+                    "mc": "MC",
+                    "mm": "MM"
+                }
+            },
+            "main_polarity": {
+                "name": "قطبیت",
+                "state": {
+                    "positive": "مثبت",
+                    "reversed": "الٹی"
+                }
+            },
+            "main_preout_sub": {
+                "name": "سب ووفر آؤٹ پٹ",
+                "state": {
+                    "preout": "Preout",
+                    "subwoofer": "سب ووفر"
+                }
+            },
+            "main_single_ended_sample_rate": {
+                "name": "سنگل اینڈڈ ان پٹ کا سیمپل ریٹ",
+                "state": {
+                    "48khz": "48 kHz",
+                    "96khz": "96 kHz",
+                    "192khz": "192 kHz"
+                }
+            },
             "main_speaker_back_config2": {
                 "name": "پچھلے اسپیکرز کا سائز",
                 "state": {
@@ -435,6 +537,18 @@
                     "large": "بڑا",
                     "off": "بند",
                     "small": "چھوٹا"
+                }
+            },
+            "main_speaker_compensation": {
+                "name": "اسپیکر امپیڈنس کمپنسیشن",
+                "state": {
+                    "2ohms": "2 Ω",
+                    "4ohms": "4 Ω",
+                    "5ohms": "5 Ω",
+                    "6ohms": "6 Ω",
+                    "7ohms": "7 Ω",
+                    "8ohms": "8 Ω",
+                    "over_8ohms": "> 8 Ω"
                 }
             },
             "main_speaker_front_config": {
@@ -598,6 +712,12 @@
             }
         },
         "sensor": {
+            "dirac_name": {
+                "name": "Dirac فلٹر {filter} کا نام"
+            },
+            "dirac_state": {
+                "name": "Dirac فلٹر {filter} کی حالت"
+            },
             "dsp_version": {
                 "name": "DSP ورژن"
             },
@@ -716,11 +836,17 @@
             }
         },
         "switch": {
+            "main_audyssey_deq": {
+                "name": "Audyssey Dynamic EQ"
+            },
             "main_auto_sense": {
                 "name": "خودکار شناخت"
             },
             "main_auto_standby": {
                 "name": "خودکار اسٹینڈ بائی"
+            },
+            "main_bass": {
+                "name": "Bass EQ"
             },
             "main_cec_audio": {
                 "name": "HDMI CEC سسٹم آڈیو"
@@ -736,6 +862,9 @@
             },
             "main_dimmer": {
                 "name": "سامنے کا VFD ڈمر"
+            },
+            "main_dolby_center_spread": {
+                "name": "Dolby Center Spread"
             },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
@@ -754,6 +883,9 @@
             },
             "main_enhanced_stereo_surround": {
                 "name": "Enhanced stereo سراؤنڈ"
+            },
+            "main_eq": {
+                "name": "Bass EQ"
             },
             "main_lcd_display": {
                 "name": "LCD ڈسپلے"

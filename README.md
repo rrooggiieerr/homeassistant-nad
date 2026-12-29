@@ -352,6 +352,11 @@ For example, the RDS text is only polled when the tuner is selected.
 - Check that the device is connected to the mains.
   The device can be in standby.
 
+### Unknown model
+
+Your device responds, but doesn't report its model.
+Go to [**Settings** > **System** > **Repairs**](https://my.home-assistant.io/redirect/repairs), select the issue of your device, and enter its model, for example T755.
+
 ### The device is not discovered
 
 Discovery is experimental and only works for devices with an Ethernet port.

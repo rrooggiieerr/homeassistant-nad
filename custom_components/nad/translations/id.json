@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} tidak mendukung pengiriman kode IR dengan {setting}."
         },
+        "model_not_reported": {
+            "message": "Perangkat merespons, tetapi tidak melaporkan modelnya."
+        },
         "not_same_device": {
             "message": "Perangkat yang Anda hubungkan bukan perangkat NAD yang sama dengan yang dikonfigurasi sebelumnya."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Konfigurasi NAD menggunakan YAML tidak didukung oleh integrasi kustom ini. Saat mengimpor konfigurasi YAML Anda, perangkat di {url} tidak dapat dijangkau.\n\nPastikan perangkat dapat diakses dan mulai ulang Home Assistant untuk mencoba lagi, atau hapus konfigurasi `nad` dari configuration.yaml Anda dan siapkan integrasi melalui antarmuka pengguna.",
             "title": "Konfigurasi YAML NAD tidak didukung"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "Model perangkat NAD, mis. T755."
+                        },
+                        "description": "Perangkat merespons, tetapi tidak melaporkan modelnya.",
+                        "title": "Model tidak dikenal"
+                    }
+                }
+            },
+            "title": "{title}: Model tidak dikenal"
         },
         "yaml_tcp_not_supported": {
             "description": "Konfigurasi YAML NAD Anda menggunakan `type: TCP`, yang tidak didukung oleh integrasi kustom ini. Integrasi kustom ini menggantikan integrasi NAD bawaan, sehingga perangkat ini tidak lagi tersedia.\n\nCopot pemasangan integrasi kustom NAD dan mulai ulang Home Assistant untuk menggunakan integrasi bawaan lagi.",

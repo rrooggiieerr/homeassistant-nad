@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} אינו תומך בשליחת קודי IR עם {setting}."
         },
+        "model_not_reported": {
+            "message": "ההתקן מגיב, אך אינו מדווח על הדגם שלו."
+        },
         "not_same_device": {
             "message": "ההתקן שאליו התחברת אינו אותו התקן NAD שהוגדר קודם לכן."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "הגדרת NAD באמצעות YAML אינה נתמכת על ידי שילוב מותאם אישית זה. בעת ייבוא תצורת ה-YAML שלך, לא ניתן היה להגיע להתקן בכתובת {url}.\n\nודא שההתקן נגיש והפעל מחדש את Home Assistant כדי לנסות שוב, או הסר את תצורת `nad` מ-configuration.yaml והגדר את השילוב דרך ממשק המשתמש.",
             "title": "תצורת YAML של NAD אינה נתמכת"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "דגם"
+                        },
+                        "data_description": {
+                            "model": "הדגם של התקן NAD, למשל T755."
+                        },
+                        "description": "ההתקן מגיב, אך אינו מדווח על הדגם שלו.",
+                        "title": "דגם לא ידוע"
+                    }
+                }
+            },
+            "title": "{title}: דגם לא ידוע"
         },
         "yaml_tcp_not_supported": {
             "description": "תצורת ה-YAML של NAD שלך משתמשת ב-`type: TCP`, שאינו נתמך על ידי שילוב מותאם אישית זה. שילוב מותאם אישית זה מחליף את שילוב NAD המובנה, ולכן התקן זה אינו זמין עוד.\n\nהסר את ההתקנה של שילוב NAD המותאם אישית והפעל מחדש את Home Assistant כדי להשתמש שוב בשילוב המובנה.",

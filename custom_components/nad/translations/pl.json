@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} nie obsługuje wysyłania kodów IR za pomocą {setting}."
         },
+        "model_not_reported": {
+            "message": "Urządzenie odpowiada, ale nie podaje swojego modelu."
+        },
         "not_same_device": {
             "message": "Urządzenie, z którym się połączono, nie jest tym samym urządzeniem NAD, które zostało wcześniej skonfigurowane."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Konfiguracja NAD za pomocą YAML nie jest obsługiwana przez tę niestandardową integrację. Podczas importowania konfiguracji YAML nie można było połączyć się z urządzeniem pod adresem {url}.\n\nUpewnij się, że urządzenie jest dostępne, i uruchom ponownie Home Assistant, aby spróbować ponownie, lub usuń konfigurację `nad` z pliku configuration.yaml i skonfiguruj integrację za pomocą interfejsu użytkownika.",
             "title": "Konfiguracja YAML NAD nie jest obsługiwana"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "Model urządzenia NAD, np. T755."
+                        },
+                        "description": "Urządzenie odpowiada, ale nie podaje swojego modelu.",
+                        "title": "Nieznany model"
+                    }
+                }
+            },
+            "title": "{title}: Nieznany model"
         },
         "yaml_tcp_not_supported": {
             "description": "Twoja konfiguracja YAML NAD używa `type: TCP`, który nie jest obsługiwany przez tę niestandardową integrację. Ta niestandardowa integracja zastępuje wbudowaną integrację NAD, dlatego to urządzenie nie jest już dostępne.\n\nOdinstaluj niestandardową integrację NAD i uruchom ponownie Home Assistant, aby ponownie używać wbudowanej integracji.",

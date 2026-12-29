@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} ei tue IR-koodien lähettämistä asetuksella {setting}."
         },
+        "model_not_reported": {
+            "message": "Laite vastaa, mutta ei ilmoita malliaan."
+        },
         "not_same_device": {
             "message": "Laite, johon yhdistit, ei ole sama NAD-laite, joka määritettiin aiemmin."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "NAD:n määrittämistä YAML:lla ei tueta tässä mukautetussa integraatiossa. YAML-määrityksesi tuonnin aikana laitetta osoitteessa {url} ei tavoitettu.\n\nVarmista, että laite on tavoitettavissa, ja käynnistä Home Assistant uudelleen yrittääksesi uudelleen, tai poista `nad`-määritys configuration.yaml-tiedostosta ja määritä integraatio käyttöliittymän kautta.",
             "title": "NAD:n YAML-määritystä ei tueta"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Malli"
+                        },
+                        "data_description": {
+                            "model": "NAD-laitteen malli, esim. T755."
+                        },
+                        "description": "Laite vastaa, mutta ei ilmoita malliaan.",
+                        "title": "Tuntematon malli"
+                    }
+                }
+            },
+            "title": "{title}: Tuntematon malli"
         },
         "yaml_tcp_not_supported": {
             "description": "NAD:n YAML-määrityksesi käyttää asetusta `type: TCP`, jota tämä mukautettu integraatio ei tue. Tämä mukautettu integraatio korvaa sisäänrakennetun NAD-integraation, joten tämä laite ei ole enää käytettävissä.\n\nPoista mukautettu NAD-integraatio ja käynnistä Home Assistant uudelleen käyttääksesi sisäänrakennettua integraatiota jälleen.",

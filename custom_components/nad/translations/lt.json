@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} nepalaiko IR kodų siuntimo naudojant {setting}."
         },
+        "model_not_reported": {
+            "message": "Įrenginys atsako, bet nepraneša savo modelio."
+        },
         "not_same_device": {
             "message": "Įrenginys, prie kurio prisijungėte, nėra tas pats NAD įrenginys, kuris buvo sukonfigūruotas anksčiau."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Ši pasirinktinė integracija nepalaiko NAD konfigūravimo naudojant YAML. Importuojant jūsų YAML konfigūraciją, įrenginys adresu {url} buvo nepasiekiamas.\n\nĮsitikinkite, kad įrenginys pasiekiamas, ir paleiskite Home Assistant iš naujo, kad bandytumėte dar kartą, arba pašalinkite `nad` konfigūraciją iš configuration.yaml ir nustatykite integraciją per naudotojo sąsają.",
             "title": "NAD YAML konfigūracija nepalaikoma"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modelis"
+                        },
+                        "data_description": {
+                            "model": "NAD įrenginio modelis, pvz., T755."
+                        },
+                        "description": "Įrenginys atsako, bet nepraneša savo modelio.",
+                        "title": "Nežinomas modelis"
+                    }
+                }
+            },
+            "title": "{title}: Nežinomas modelis"
         },
         "yaml_tcp_not_supported": {
             "description": "Jūsų NAD YAML konfigūracija naudoja `type: TCP`, kurio ši pasirinktinė integracija nepalaiko. Ši pasirinktinė integracija pakeičia įtaisytąją NAD integraciją, todėl šis įrenginys nebepasiekiamas.\n\nPašalinkite NAD pasirinktinę integraciją ir paleiskite Home Assistant iš naujo, kad vėl naudotumėte įtaisytąją integraciją.",

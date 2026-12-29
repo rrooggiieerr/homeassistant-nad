@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} ënnerstëtzt d'Schécke vun IR-Coden mat {setting} net."
         },
+        "model_not_reported": {
+            "message": "Den Apparat äntwert, mellt awer säi Modell net."
+        },
         "not_same_device": {
             "message": "Den Apparat, mat deem Dir verbonnen sidd, ass net deeselwechten NAD-Apparat, deen virdru agestallt gouf."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "D'Astellung vun NAD iwwer YAML gëtt vun dëser personaliséierter Integratioun net ënnerstëtzt. Beim Import vun Ärer YAML-Konfiguratioun war den Apparat op {url} net erreechbar.\n\nVergewëssert Iech, datt den Apparat erreechbar ass, a start Home Assistant nei fir et nach eng Kéier ze probéieren, oder huelt d'`nad`-Konfiguratioun aus Ärer configuration.yaml eraus a stellt d'Integratioun iwwer d'Benotzeruewerfläch an.",
             "title": "D'NAD YAML-Konfiguratioun gëtt net ënnerstëtzt"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modell"
+                        },
+                        "data_description": {
+                            "model": "De Modell vum NAD-Apparat, z. B. T755."
+                        },
+                        "description": "Den Apparat äntwert, mellt awer säi Modell net.",
+                        "title": "Onbekannte Modell"
+                    }
+                }
+            },
+            "title": "{title}: Onbekannte Modell"
         },
         "yaml_tcp_not_supported": {
             "description": "Är NAD YAML-Konfiguratioun benotzt `type: TCP`, wat vun dëser personaliséierter Integratioun net ënnerstëtzt gëtt. Dës personaliséiert Integratioun ersetzt déi agebaut NAD-Integratioun, dofir ass dësen Apparat net méi disponibel.\n\nDesinstalléiert déi personaliséiert NAD-Integratioun a start Home Assistant nei, fir déi agebaut Integratioun nees ze benotzen.",

@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} không hỗ trợ gửi mã IR với {setting}."
         },
+        "model_not_reported": {
+            "message": "Thiết bị phản hồi nhưng không báo kiểu máy."
+        },
         "not_same_device": {
             "message": "Thiết bị bạn đã kết nối không phải là thiết bị NAD đã được cấu hình trước đó."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Tích hợp tùy chỉnh này không hỗ trợ cấu hình NAD bằng YAML. Khi nhập cấu hình YAML của bạn, không thể truy cập thiết bị tại {url}.\n\nHãy đảm bảo thiết bị có thể truy cập được và khởi động lại Home Assistant để thử lại, hoặc xóa cấu hình `nad` khỏi configuration.yaml và thiết lập tích hợp qua giao diện người dùng.",
             "title": "Cấu hình YAML của NAD không được hỗ trợ"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Kiểu máy"
+                        },
+                        "data_description": {
+                            "model": "Kiểu máy của thiết bị NAD, ví dụ T755."
+                        },
+                        "description": "Thiết bị phản hồi nhưng không báo kiểu máy.",
+                        "title": "Kiểu máy không xác định"
+                    }
+                }
+            },
+            "title": "{title}: Kiểu máy không xác định"
         },
         "yaml_tcp_not_supported": {
             "description": "Cấu hình YAML của NAD đang sử dụng `type: TCP`, loại không được tích hợp tùy chỉnh này hỗ trợ. Tích hợp tùy chỉnh này thay thế tích hợp NAD tích hợp sẵn, vì vậy thiết bị này không còn khả dụng.\n\nHãy gỡ cài đặt tích hợp tùy chỉnh NAD và khởi động lại Home Assistant để sử dụng lại tích hợp tích hợp sẵn.",

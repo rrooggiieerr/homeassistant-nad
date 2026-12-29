@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name}, {setting} ile IR kodları göndermeyi desteklemiyor."
         },
+        "model_not_reported": {
+            "message": "Cihaz yanıt veriyor ancak modelini bildirmiyor."
+        },
         "not_same_device": {
             "message": "Bağlandığınız cihaz, daha önce yapılandırılan NAD cihazıyla aynı değil."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "NAD'in YAML ile yapılandırılması bu özel entegrasyon tarafından desteklenmiyor. YAML yapılandırmanız içe aktarılırken {url} adresindeki cihaza ulaşılamadı.\n\nCihazın erişilebilir olduğundan emin olun ve yeniden denemek için Home Assistant'ı yeniden başlatın veya `nad` yapılandırmasını configuration.yaml dosyanızdan kaldırıp entegrasyonu arayüz üzerinden kurun.",
             "title": "NAD YAML yapılandırması desteklenmiyor"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "NAD cihazının modeli, ör. T755."
+                        },
+                        "description": "Cihaz yanıt veriyor ancak modelini bildirmiyor.",
+                        "title": "Bilinmeyen model"
+                    }
+                }
+            },
+            "title": "{title}: Bilinmeyen model"
         },
         "yaml_tcp_not_supported": {
             "description": "NAD YAML yapılandırmanız, bu özel entegrasyon tarafından desteklenmeyen `type: TCP` kullanıyor. Bu özel entegrasyon yerleşik NAD entegrasyonunun yerini aldığından bu cihaz artık kullanılamıyor.\n\nYerleşik entegrasyonu yeniden kullanmak için NAD özel entegrasyonunu kaldırın ve Home Assistant'ı yeniden başlatın.",

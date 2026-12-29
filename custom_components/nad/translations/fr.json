@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} ne prend pas en charge l'envoi de codes IR avec {setting}."
         },
+        "model_not_reported": {
+            "message": "L'appareil répond, mais n'indique pas son modèle."
+        },
         "not_same_device": {
             "message": "L'appareil auquel vous êtes connecté n'est pas le même appareil NAD que celui configuré précédemment."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "La configuration de NAD via YAML n'est pas prise en charge par cette intégration personnalisée. Lors de l'importation de votre configuration YAML, l'appareil sur {url} n'a pas pu être joint.\n\nAssurez-vous que l'appareil est accessible et redémarrez Home Assistant pour réessayer, ou supprimez la configuration `nad` de votre configuration.yaml et configurez l'intégration via l'interface.",
             "title": "La configuration YAML de NAD n'est pas prise en charge"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modèle"
+                        },
+                        "data_description": {
+                            "model": "Le modèle de l'appareil NAD, p. ex. T755."
+                        },
+                        "description": "L'appareil répond, mais n'indique pas son modèle.",
+                        "title": "Modèle inconnu"
+                    }
+                }
+            },
+            "title": "{title}: Modèle inconnu"
         },
         "yaml_tcp_not_supported": {
             "description": "Votre configuration YAML de NAD utilise `type: TCP`, qui n'est pas pris en charge par cette intégration personnalisée. Cette intégration personnalisée remplace l'intégration NAD intégrée, cet appareil n'est donc plus disponible.\n\nDésinstallez l'intégration personnalisée NAD et redémarrez Home Assistant pour utiliser à nouveau l'intégration intégrée.",

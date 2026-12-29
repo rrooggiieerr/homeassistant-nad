@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} ne subtenas sendi IR-kodojn per {setting}."
         },
+        "model_not_reported": {
+            "message": "La aparato respondas, sed ne raportas sian modelon."
+        },
         "not_same_device": {
             "message": "La aparato, al kiu vi konektiĝis, ne estas la sama NAD-aparato, kiu estis antaŭe agordita."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Agordi NAD per YAML ne estas subtenata de ĉi tiu propra integraĵo. Dum importo de via YAML-agordo, la aparato ĉe {url} ne estis atingebla.\n\nCertigu, ke la aparato estas atingebla, kaj restartigu Home Assistant por reprovi, aŭ forigu la `nad`-agordon el via configuration.yaml kaj agordu la integraĵon per la uzantinterfaco.",
             "title": "La NAD YAML-agordo ne estas subtenata"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modelo"
+                        },
+                        "data_description": {
+                            "model": "La modelo de la NAD-aparato, ekz. T755."
+                        },
+                        "description": "La aparato respondas, sed ne raportas sian modelon.",
+                        "title": "Nekonata modelo"
+                    }
+                }
+            },
+            "title": "{title}: Nekonata modelo"
         },
         "yaml_tcp_not_supported": {
             "description": "Via NAD YAML-agordo uzas `type: TCP`, kiu ne estas subtenata de ĉi tiu propra integraĵo. Ĉi tiu propra integraĵo anstataŭas la enkonstruitan NAD-integraĵon, do ĉi tiu aparato ne plu estas disponebla.\n\nMalinstalu la propran NAD-integraĵon kaj restartigu Home Assistant por denove uzi la enkonstruitan integraĵon.",

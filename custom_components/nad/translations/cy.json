@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "Nid yw {name} yn cefnogi anfon codau IR gyda {setting}."
         },
+        "model_not_reported": {
+            "message": "Mae'r ddyfais yn ymateb, ond nid yw'n adrodd ei model."
+        },
         "not_same_device": {
             "message": "Nid y ddyfais rydych wedi cysylltu â hi yw'r un ddyfais NAD a ffurfweddwyd yn flaenorol."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Nid yw'r integreiddiad personol hwn yn cefnogi ffurfweddu NAD gyda YAML. Wrth fewnforio eich ffurfweddiad YAML, nid oedd modd cyrraedd y ddyfais yn {url}.\n\nSicrhewch fod modd cyrraedd y ddyfais ac ailgychwynnwch Home Assistant i roi cynnig arall arni, neu tynnwch y ffurfweddiad `nad` o'ch configuration.yaml a gosodwch yr integreiddiad drwy'r rhyngwyneb defnyddiwr.",
             "title": "Nid yw ffurfweddiad YAML NAD yn cael ei gefnogi"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "Model y ddyfais NAD, e.e. T755."
+                        },
+                        "description": "Mae'r ddyfais yn ymateb, ond nid yw'n adrodd ei model.",
+                        "title": "Model anhysbys"
+                    }
+                }
+            },
+            "title": "{title}: Model anhysbys"
         },
         "yaml_tcp_not_supported": {
             "description": "Mae eich ffurfweddiad YAML NAD yn defnyddio `type: TCP`, nad yw'n cael ei gefnogi gan yr integreiddiad personol hwn. Mae'r integreiddiad personol hwn yn disodli'r integreiddiad NAD adeiledig, felly nid yw'r ddyfais hon ar gael mwyach.\n\nDadosodwch integreiddiad personol NAD ac ailgychwynnwch Home Assistant i ddefnyddio'r integreiddiad adeiledig eto.",

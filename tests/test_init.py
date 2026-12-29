@@ -113,7 +113,7 @@ async def test_migrate_v1(
 
     assert entry.state is ConfigEntryState.LOADED
     assert entry.version == 2
-    assert entry.minor_version == 1
+    assert entry.minor_version == 2
     assert entry.unique_id == SERIAL_NUMBER
     assert entry.data == {
         CONF_SERIAL_PORT: expected_url,
@@ -156,7 +156,7 @@ async def test_migrate_v1_no_serial_number(
     await hass.async_block_till_done()
 
     assert entry.version == 2
-    assert entry.minor_version == 1
+    assert entry.minor_version == 2
     assert entry.unique_id is None
     assert entity_registry.async_get(media_player_id).unique_id == entry.entry_id
     assert (
@@ -348,7 +348,7 @@ async def test_migrate_v1_current_format(hass: HomeAssistant) -> None:
 
     assert entry.state is ConfigEntryState.LOADED
     assert entry.version == 2
-    assert entry.minor_version == 1
+    assert entry.minor_version == 2
     assert entry.data == data
 
 
@@ -435,3 +435,80 @@ async def test_only_own_sources(
         assert await hass.config_entries.async_reload(mock_rs232_config_entry.entry_id)
         await hass.async_block_till_done()
         assert entities() == expected(8)
+
+
+@pytest.mark.usefixtures("mock_connect", "mock_no_platforms")
+@pytest.mark.parametrize(
+    ("title", "new_title"),
+    [("NAD Unknown", f"NAD {MODEL}"), ("Living room", "Living room")],
+)
+async def test_migrate_unknown_build(
+    hass: HomeAssistant, title: str, new_title: str
+) -> None:
+    """Test a saved Unknown build is replaced with the real build and model."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        version=2,
+        minor_version=1,
+        title=title,
+        data={
+            CONF_SERIAL_PORT: SERIAL_PORT,
+            CONF_BUILD: "Unknown",
+            CONF_MODEL: "Unknown",
+        },
+    )
+
+    await setup_integration(hass, entry)
+
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.minor_version == 2
+    assert entry.title == new_title
+    assert entry.data == {
+        CONF_SERIAL_PORT: SERIAL_PORT,
+        CONF_BUILD: BUILD,
+        CONF_MODEL: MODEL,
+    }
+
+
+@pytest.mark.usefixtures("mock_no_platforms")
+async def test_migrate_keeps_build(
+    hass: HomeAssistant,
+    mock_connect: AsyncMock,
+    mock_rs232_config_entry: MockConfigEntry,
+) -> None:
+    """Test migrating keeps a known build and model."""
+    data = dict(mock_rs232_config_entry.data)
+
+    await setup_integration(hass, mock_rs232_config_entry)
+
+    assert mock_rs232_config_entry.state is ConfigEntryState.LOADED
+    assert mock_rs232_config_entry.minor_version == 2
+    assert mock_rs232_config_entry.data == data
+    mock_connect.assert_awaited_once_with(SERIAL_PORT, build_hint=BUILD)
+
+
+@pytest.mark.usefixtures("mock_no_platforms")
+async def test_migrate_unknown_build_keeps_model(
+    hass: HomeAssistant, mock_connect: AsyncMock
+) -> None:
+    """Test a known model is kept, and used as hint, when only the build is Unknown."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        version=2,
+        minor_version=1,
+        data={
+            CONF_SERIAL_PORT: SERIAL_PORT,
+            CONF_BUILD: "Unknown",
+            CONF_MODEL: MODEL,
+        },
+    )
+
+    await setup_integration(hass, entry)
+
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.data == {
+        CONF_SERIAL_PORT: SERIAL_PORT,
+        CONF_BUILD: BUILD,
+        CONF_MODEL: MODEL,
+    }
+    mock_connect.assert_awaited_once_with(SERIAL_PORT, build_hint=MODEL)

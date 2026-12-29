@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name}은(는) {setting}(으)로 IR 코드를 보내는 것을 지원하지 않습니다."
         },
+        "model_not_reported": {
+            "message": "기기가 응답하지만 모델을 알려주지 않습니다."
+        },
         "not_same_device": {
             "message": "연결한 기기가 이전에 구성된 NAD 기기와 다릅니다."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "YAML을 사용한 NAD 구성은 이 사용자 지정 통합구성요소에서 지원되지 않습니다. YAML 구성을 가져오는 동안 {url}의 기기에 연결할 수 없었습니다.\n\n기기에 접근할 수 있는지 확인하고 Home Assistant를 다시 시작하여 다시 시도하거나, configuration.yaml에서 `nad` 구성을 제거하고 UI를 통해 통합구성요소를 설정하세요.",
             "title": "NAD YAML 구성은 지원되지 않습니다"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "모델"
+                        },
+                        "data_description": {
+                            "model": "NAD 기기의 모델(예: T755)."
+                        },
+                        "description": "기기가 응답하지만 모델을 알려주지 않습니다.",
+                        "title": "알 수 없는 모델"
+                    }
+                }
+            },
+            "title": "{title}: 알 수 없는 모델"
         },
         "yaml_tcp_not_supported": {
             "description": "NAD YAML 구성에서 `type: TCP`를 사용하고 있으며, 이는 이 사용자 지정 통합구성요소에서 지원되지 않습니다. 이 사용자 지정 통합구성요소는 기본 제공 NAD 통합구성요소를 대체하므로 이 기기는 더 이상 사용할 수 없습니다.\n\n기본 제공 통합구성요소를 다시 사용하려면 NAD 사용자 지정 통합구성요소를 제거하고 Home Assistant를 다시 시작하세요.",

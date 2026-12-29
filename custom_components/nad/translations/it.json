@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} non supporta l'invio di codici IR con {setting}."
         },
+        "model_not_reported": {
+            "message": "Il dispositivo risponde, ma non comunica il suo modello."
+        },
         "not_same_device": {
             "message": "Il dispositivo a cui ti sei connesso non è lo stesso dispositivo NAD configurato in precedenza."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "La configurazione di NAD tramite YAML non è supportata da questa integrazione personalizzata. Durante l'importazione della tua configurazione YAML, il dispositivo su {url} non era raggiungibile.\n\nAssicurati che il dispositivo sia accessibile e riavvia Home Assistant per riprovare, oppure rimuovi la configurazione `nad` dal file configuration.yaml e configura l'integrazione tramite l'interfaccia.",
             "title": "La configurazione YAML di NAD non è supportata"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Modello"
+                        },
+                        "data_description": {
+                            "model": "Il modello del dispositivo NAD, ad es. T755."
+                        },
+                        "description": "Il dispositivo risponde, ma non comunica il suo modello.",
+                        "title": "Modello sconosciuto"
+                    }
+                }
+            },
+            "title": "{title}: Modello sconosciuto"
         },
         "yaml_tcp_not_supported": {
             "description": "La tua configurazione YAML di NAD utilizza `type: TCP`, che non è supportato da questa integrazione personalizzata. Questa integrazione personalizzata sostituisce l'integrazione NAD integrata, quindi questo dispositivo non è più disponibile.\n\nDisinstalla l'integrazione personalizzata NAD e riavvia Home Assistant per utilizzare di nuovo l'integrazione integrata.",

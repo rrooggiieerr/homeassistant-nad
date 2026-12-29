@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} tidak menyokong penghantaran kod IR dengan {setting}."
         },
+        "model_not_reported": {
+            "message": "Peranti bertindak balas, tetapi tidak melaporkan modelnya."
+        },
         "not_same_device": {
             "message": "Peranti yang anda sambungkan bukan peranti NAD yang sama yang telah dikonfigurasikan sebelum ini."
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "Mengkonfigurasi NAD menggunakan YAML tidak disokong oleh integrasi tersuai ini. Semasa mengimport konfigurasi YAML anda, peranti di {url} tidak dapat dicapai.\n\nPastikan peranti boleh dicapai dan mulakan semula Home Assistant untuk mencuba lagi, atau alih keluar konfigurasi `nad` daripada configuration.yaml anda dan sediakan integrasi melalui antara muka pengguna.",
             "title": "Konfigurasi YAML NAD tidak disokong"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "Model"
+                        },
+                        "data_description": {
+                            "model": "Model peranti NAD, cth. T755."
+                        },
+                        "description": "Peranti bertindak balas, tetapi tidak melaporkan modelnya.",
+                        "title": "Model tidak diketahui"
+                    }
+                }
+            },
+            "title": "{title}: Model tidak diketahui"
         },
         "yaml_tcp_not_supported": {
             "description": "Konfigurasi YAML NAD anda menggunakan `type: TCP`, yang tidak disokong oleh integrasi tersuai ini. Integrasi tersuai ini menggantikan integrasi NAD terbina dalam, jadi peranti ini tidak lagi tersedia.\n\nNyahpasang integrasi tersuai NAD dan mulakan semula Home Assistant untuk menggunakan integrasi terbina dalam semula.",

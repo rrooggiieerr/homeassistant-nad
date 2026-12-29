@@ -1013,6 +1013,9 @@
         "ir_not_supported": {
             "message": "{name} は {setting} による IR コードの送信をサポートしていません。"
         },
+        "model_not_reported": {
+            "message": "デバイスは応答しますが、モデルを報告しません。"
+        },
         "not_same_device": {
             "message": "接続したデバイスは、以前に設定された NAD デバイスと同じではありません。"
         },
@@ -1044,6 +1047,23 @@
         "deprecated_yaml_import_issue_cannot_connect": {
             "description": "YAML による NAD の設定は、このカスタム統合ではサポートされていません。YAML 設定のインポート中に、{url} のデバイスに到達できませんでした。\n\nデバイスにアクセスできることを確認して Home Assistant を再起動して再試行するか、configuration.yaml から `nad` の設定を削除して UI から統合をセットアップしてください。",
             "title": "NAD の YAML 設定はサポートされていません"
+        },
+        "model_not_reported": {
+            "fix_flow": {
+                "step": {
+                    "model": {
+                        "data": {
+                            "model": "モデル"
+                        },
+                        "data_description": {
+                            "model": "NAD デバイスのモデル (例: T755)。"
+                        },
+                        "description": "デバイスは応答しますが、モデルを報告しません。",
+                        "title": "不明なモデル"
+                    }
+                }
+            },
+            "title": "{title}: 不明なモデル"
         },
         "yaml_tcp_not_supported": {
             "description": "NAD の YAML 設定で `type: TCP` が使用されていますが、これはこのカスタム統合ではサポートされていません。このカスタム統合は組み込みの NAD 統合を置き換えるため、このデバイスは利用できなくなりました。\n\n組み込みの統合を再び使用するには、NAD カスタム統合をアンインストールし、Home Assistant を再起動してください。",

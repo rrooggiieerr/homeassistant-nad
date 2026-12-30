@@ -1002,7 +1002,7 @@
             "message": "কমান্ড পাঠাতে ব্যর্থ: {error}"
         },
         "communication_error": {
-            "message": "NAD {name}-এর সাথে যোগাযোগে ত্রুটি।"
+            "message": "{name}-এর সাথে যোগাযোগে ত্রুটি।"
         },
         "device_not_found": {
             "message": "ডিভাইস {device_id} পাওয়া যায়নি।"
@@ -1023,7 +1023,7 @@
             "message": "আপনি যে ডিভাইসে সংযোগ করেছেন সেটি আগে কনফিগার করা NAD ডিভাইস নয়।"
         },
         "timeout_error": {
-            "message": "NAD {name}-এর সাথে যোগাযোগের সময় শেষ হয়েছে।"
+            "message": "{name}-এর সাথে যোগাযোগের সময় শেষ হয়েছে।"
         },
         "unknown_error": {
             "message": "অজানা ত্রুটি: {error}"
@@ -1032,7 +1032,7 @@
             "message": "অজানা উৎস {source}।"
         },
         "unreachable": {
-            "message": "NAD {name}-এ পৌঁছানো যাচ্ছে না।"
+            "message": "{name}-এ পৌঁছানো যাচ্ছে না।"
         },
         "volume_range_unknown": {
             "message": "ডিভাইসের ভলিউম পরিসর অজানা, ভলিউম সেট করা যাবে না।"

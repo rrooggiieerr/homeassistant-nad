@@ -1002,7 +1002,7 @@
             "message": "Ezin izan da komandoa bidali: {error}"
         },
         "communication_error": {
-            "message": "Errorea NAD {name} gailuarekin komunikatzean."
+            "message": "Errorea {name} gailuarekin komunikatzean."
         },
         "device_not_found": {
             "message": "Ez da {device_id} gailua aurkitu."
@@ -1023,7 +1023,7 @@
             "message": "Konektatu zaren gailua ez da lehenago konfiguratutako NAD gailu bera."
         },
         "timeout_error": {
-            "message": "NAD {name} gailuarekiko komunikazioaren denbora-muga gainditu da."
+            "message": "{name} gailuarekiko komunikazioaren denbora-muga gainditu da."
         },
         "unknown_error": {
             "message": "Errore ezezaguna: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Iturri ezezaguna {source}."
         },
         "unreachable": {
-            "message": "Ezin da NAD {name} gailura iritsi."
+            "message": "Ezin da {name} gailura iritsi."
         },
         "volume_range_unknown": {
             "message": "Gailuaren bolumen-barrutia ezezaguna da, ezin da bolumena ezarri."

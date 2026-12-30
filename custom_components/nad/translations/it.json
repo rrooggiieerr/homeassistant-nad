@@ -1002,7 +1002,7 @@
             "message": "Invio del comando non riuscito: {error}"
         },
         "communication_error": {
-            "message": "Errore di comunicazione con NAD {name}."
+            "message": "Errore di comunicazione con {name}."
         },
         "device_not_found": {
             "message": "Dispositivo {device_id} non trovato."
@@ -1023,7 +1023,7 @@
             "message": "Il dispositivo a cui ti sei connesso non è lo stesso dispositivo NAD configurato in precedenza."
         },
         "timeout_error": {
-            "message": "Timeout della comunicazione con NAD {name}."
+            "message": "Timeout della comunicazione con {name}."
         },
         "unknown_error": {
             "message": "Errore sconosciuto: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Sorgente sconosciuta {source}."
         },
         "unreachable": {
-            "message": "NAD {name} non è raggiungibile."
+            "message": "{name} non è raggiungibile."
         },
         "volume_range_unknown": {
             "message": "La gamma di volume del dispositivo è sconosciuta, il volume non può essere impostato."

@@ -1002,7 +1002,7 @@
             "message": "Dërgimi i komandës dështoi: {error}"
         },
         "communication_error": {
-            "message": "Gabim në komunikimin me NAD {name}."
+            "message": "Gabim në komunikimin me {name}."
         },
         "device_not_found": {
             "message": "Pajisja {device_id} nuk u gjet."
@@ -1023,7 +1023,7 @@
             "message": "Pajisja me të cilën u lidhët nuk është e njëjta pajisje NAD që u konfigurua më parë."
         },
         "timeout_error": {
-            "message": "Komunikimi me NAD {name} skadoi."
+            "message": "Komunikimi me {name} skadoi."
         },
         "unknown_error": {
             "message": "Gabim i panjohur: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Burim i panjohur {source}."
         },
         "unreachable": {
-            "message": "NAD {name} nuk është i arritshëm."
+            "message": "{name} nuk është i arritshëm."
         },
         "volume_range_unknown": {
             "message": "Diapazoni i volumit të pajisjes është i panjohur, volumi nuk mund të vendoset."

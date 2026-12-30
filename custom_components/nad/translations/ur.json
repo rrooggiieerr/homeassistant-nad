@@ -1002,7 +1002,7 @@
             "message": "کمانڈ بھیجنے میں ناکامی: {error}"
         },
         "communication_error": {
-            "message": "NAD {name} سے رابطے میں خرابی۔"
+            "message": "{name} سے رابطے میں خرابی۔"
         },
         "device_not_found": {
             "message": "آلہ {device_id} نہیں ملا۔"
@@ -1023,7 +1023,7 @@
             "message": "جس آلے سے آپ نے کنیکٹ کیا ہے وہ وہی NAD آلہ نہیں ہے جو پہلے کنفیگر کیا گیا تھا۔"
         },
         "timeout_error": {
-            "message": "NAD {name} سے رابطے کا وقت ختم ہو گیا۔"
+            "message": "{name} سے رابطے کا وقت ختم ہو گیا۔"
         },
         "unknown_error": {
             "message": "نامعلوم خرابی: {error}"
@@ -1032,7 +1032,7 @@
             "message": "نامعلوم ماخذ {source}۔"
         },
         "unreachable": {
-            "message": "NAD {name} تک رسائی ممکن نہیں۔"
+            "message": "{name} تک رسائی ممکن نہیں۔"
         },
         "volume_range_unknown": {
             "message": "آلے کی والیوم رینج نامعلوم ہے، والیوم سیٹ نہیں کیا جا سکتا۔"

@@ -1002,7 +1002,7 @@
             "message": "Det gick inte att skicka kommandot: {error}"
         },
         "communication_error": {
-            "message": "Fel vid kommunikation med NAD {name}."
+            "message": "Fel vid kommunikation med {name}."
         },
         "device_not_found": {
             "message": "Enheten {device_id} hittades inte."
@@ -1023,7 +1023,7 @@
             "message": "Enheten du anslöt till är inte samma NAD-enhet som konfigurerades tidigare."
         },
         "timeout_error": {
-            "message": "Tidsgränsen för kommunikation med NAD {name} överskreds."
+            "message": "Tidsgränsen för kommunikation med {name} överskreds."
         },
         "unknown_error": {
             "message": "Okänt fel: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Okänd källa {source}."
         },
         "unreachable": {
-            "message": "NAD {name} går inte att nå."
+            "message": "{name} går inte att nå."
         },
         "volume_range_unknown": {
             "message": "Enhetens volymområde är okänt, volymen kan inte ställas in."

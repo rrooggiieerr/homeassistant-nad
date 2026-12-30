@@ -1002,7 +1002,7 @@
             "message": "Kon nie die opdrag stuur nie: {error}"
         },
         "communication_error": {
-            "message": "Fout met kommunikasie met NAD {name}."
+            "message": "Fout met kommunikasie met {name}."
         },
         "device_not_found": {
             "message": "Toestel {device_id} nie gevind nie."
@@ -1023,7 +1023,7 @@
             "message": "Die toestel waaraan jy gekoppel het, is nie dieselfde NAD-toestel wat voorheen opgestel is nie."
         },
         "timeout_error": {
-            "message": "Kommunikasie met NAD {name} het uitgetel."
+            "message": "Kommunikasie met {name} het uitgetel."
         },
         "unknown_error": {
             "message": "Onbekende fout: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Onbekende bron {source}."
         },
         "unreachable": {
-            "message": "NAD {name} is onbereikbaar."
+            "message": "{name} is onbereikbaar."
         },
         "volume_range_unknown": {
             "message": "Die volumebereik van die toestel is onbekend, die volume kan nie gestel word nie."

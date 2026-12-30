@@ -1002,7 +1002,7 @@
             "message": "Neizdevās nosūtīt komandu: {error}"
         },
         "communication_error": {
-            "message": "Kļūda saziņā ar NAD {name}."
+            "message": "Kļūda saziņā ar {name}."
         },
         "device_not_found": {
             "message": "Ierīce {device_id} netika atrasta."
@@ -1023,7 +1023,7 @@
             "message": "Ierīce, ar kuru izveidojāt savienojumu, nav tā pati NAD ierīce, kas tika konfigurēta iepriekš."
         },
         "timeout_error": {
-            "message": "Beidzās saziņas ar NAD {name} laiks."
+            "message": "Beidzās saziņas ar {name} laiks."
         },
         "unknown_error": {
             "message": "Nezināma kļūda: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Nezināms avots {source}."
         },
         "unreachable": {
-            "message": "NAD {name} nav sasniedzams."
+            "message": "{name} nav sasniedzams."
         },
         "volume_range_unknown": {
             "message": "Ierīces skaļuma diapazons nav zināms, skaļumu nevar iestatīt."

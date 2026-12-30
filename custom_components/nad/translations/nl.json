@@ -1002,7 +1002,7 @@
             "message": "Versturen van het commando mislukt: {error}"
         },
         "communication_error": {
-            "message": "Fout bij communicatie met NAD {name}."
+            "message": "Fout bij communicatie met {name}."
         },
         "device_not_found": {
             "message": "Apparaat {device_id} niet gevonden."
@@ -1023,7 +1023,7 @@
             "message": "Het apparaat waarmee je verbonden bent is niet hetzelfde NAD-apparaat dat eerder is geconfigureerd."
         },
         "timeout_error": {
-            "message": "Communicatie met NAD {name} is verlopen."
+            "message": "Communicatie met {name} is verlopen."
         },
         "unknown_error": {
             "message": "Onbekende fout: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Onbekende bron {source}."
         },
         "unreachable": {
-            "message": "NAD {name} is onbereikbaar."
+            "message": "{name} is onbereikbaar."
         },
         "volume_range_unknown": {
             "message": "Het volumebereik van het apparaat is onbekend, het volume kan niet worden ingesteld."

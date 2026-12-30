@@ -1002,7 +1002,7 @@
             "message": "കമാൻഡ് അയയ്ക്കാനായില്ല: {error}"
         },
         "communication_error": {
-            "message": "NAD {name}-മായുള്ള ആശയവിനിമയത്തിൽ പിശക്."
+            "message": "{name}-മായുള്ള ആശയവിനിമയത്തിൽ പിശക്."
         },
         "device_not_found": {
             "message": "ഉപകരണം {device_id} കണ്ടെത്തിയില്ല."
@@ -1023,7 +1023,7 @@
             "message": "നിങ്ങൾ കണക്റ്റ് ചെയ്ത ഉപകരണം മുമ്പ് കോൺഫിഗർ ചെയ്ത അതേ NAD ഉപകരണമല്ല."
         },
         "timeout_error": {
-            "message": "NAD {name}-മായുള്ള ആശയവിനിമയത്തിന്റെ സമയം കഴിഞ്ഞു."
+            "message": "{name}-മായുള്ള ആശയവിനിമയത്തിന്റെ സമയം കഴിഞ്ഞു."
         },
         "unknown_error": {
             "message": "അജ്ഞാത പിശക്: {error}"
@@ -1032,7 +1032,7 @@
             "message": "അജ്ഞാത ഉറവിടം {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ലഭ്യമല്ല."
+            "message": "{name} ലഭ്യമല്ല."
         },
         "volume_range_unknown": {
             "message": "ഉപകരണത്തിന്റെ ശബ്ദ പരിധി അജ്ഞാതമാണ്, ശബ്ദം സജ്ജമാക്കാനാകില്ല."

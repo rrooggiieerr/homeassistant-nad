@@ -54,3 +54,9 @@ def test_same_keys_as_english(file: Path) -> None:
     keys = _keys(json.loads(file.read_text(encoding="utf-8")))
     assert not english - keys, f"Missing keys: {', '.join(sorted(english - keys))}"
     assert not keys - english, f"Extra keys: {', '.join(sorted(keys - english))}"
+
+
+@pytest.mark.parametrize("file", FILES, ids=lambda file: file.stem)
+def test_no_brand_before_name(file: Path) -> None:
+    """Test that NAD isn't put before a device name, which begins with it already."""
+    assert "NAD {name}" not in file.read_text(encoding="utf-8")

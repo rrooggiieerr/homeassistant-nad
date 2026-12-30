@@ -1002,7 +1002,7 @@
             "message": "傳送命令失敗：{error}"
         },
         "communication_error": {
-            "message": "與 NAD {name} 通訊時發生錯誤。"
+            "message": "與 {name} 通訊時發生錯誤。"
         },
         "device_not_found": {
             "message": "找不到裝置 {device_id}。"
@@ -1023,7 +1023,7 @@
             "message": "你連線的裝置與先前設定的 NAD 裝置不是同一台。"
         },
         "timeout_error": {
-            "message": "與 NAD {name} 通訊逾時。"
+            "message": "與 {name} 通訊逾時。"
         },
         "unknown_error": {
             "message": "未知錯誤：{error}"
@@ -1032,7 +1032,7 @@
             "message": "未知訊號源 {source}。"
         },
         "unreachable": {
-            "message": "無法連線至 NAD {name}。"
+            "message": "無法連線至 {name}。"
         },
         "volume_range_unknown": {
             "message": "裝置的音量範圍未知，無法設定音量。"

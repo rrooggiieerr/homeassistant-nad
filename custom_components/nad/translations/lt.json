@@ -1002,7 +1002,7 @@
             "message": "Nepavyko išsiųsti komandos: {error}"
         },
         "communication_error": {
-            "message": "Ryšio su NAD {name} klaida."
+            "message": "Ryšio su {name} klaida."
         },
         "device_not_found": {
             "message": "Įrenginys {device_id} nerastas."
@@ -1023,7 +1023,7 @@
             "message": "Įrenginys, prie kurio prisijungėte, nėra tas pats NAD įrenginys, kuris buvo sukonfigūruotas anksčiau."
         },
         "timeout_error": {
-            "message": "Baigėsi ryšio su NAD {name} laikas."
+            "message": "Baigėsi ryšio su {name} laikas."
         },
         "unknown_error": {
             "message": "Nežinoma klaida: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Nežinomas šaltinis {source}."
         },
         "unreachable": {
-            "message": "NAD {name} nepasiekiamas."
+            "message": "{name} nepasiekiamas."
         },
         "volume_range_unknown": {
             "message": "Įrenginio garsumo diapazonas nežinomas, garsumo nustatyti negalima."

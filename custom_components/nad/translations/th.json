@@ -1002,7 +1002,7 @@
             "message": "ส่งคำสั่งไม่สำเร็จ: {error}"
         },
         "communication_error": {
-            "message": "เกิดข้อผิดพลาดในการสื่อสารกับ NAD {name}"
+            "message": "เกิดข้อผิดพลาดในการสื่อสารกับ {name}"
         },
         "device_not_found": {
             "message": "ไม่พบอุปกรณ์ {device_id}"
@@ -1023,7 +1023,7 @@
             "message": "อุปกรณ์ที่คุณเชื่อมต่อไม่ใช่อุปกรณ์ NAD เครื่องเดียวกับที่กำหนดค่าไว้ก่อนหน้านี้"
         },
         "timeout_error": {
-            "message": "การสื่อสารกับ NAD {name} หมดเวลา"
+            "message": "การสื่อสารกับ {name} หมดเวลา"
         },
         "unknown_error": {
             "message": "ข้อผิดพลาดที่ไม่รู้จัก: {error}"
@@ -1032,7 +1032,7 @@
             "message": "แหล่งสัญญาณที่ไม่รู้จัก {source}"
         },
         "unreachable": {
-            "message": "ไม่สามารถเข้าถึง NAD {name}"
+            "message": "ไม่สามารถเข้าถึง {name}"
         },
         "volume_range_unknown": {
             "message": "ไม่ทราบช่วงระดับเสียงของอุปกรณ์ จึงไม่สามารถตั้งค่าระดับเสียงได้"

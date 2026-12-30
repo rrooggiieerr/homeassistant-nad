@@ -1002,7 +1002,7 @@
             "message": "Չհաջողվեց ուղարկել հրամանը՝ {error}"
         },
         "communication_error": {
-            "message": "Սխալ NAD {name}-ի հետ կապի ժամանակ։"
+            "message": "Սխալ {name}-ի հետ կապի ժամանակ։"
         },
         "device_not_found": {
             "message": "{device_id} սարքը չի գտնվել։"
@@ -1023,7 +1023,7 @@
             "message": "Սարքը, որին միացել եք, նույն NAD սարքը չէ, որը նախկինում կարգավորվել էր։"
         },
         "timeout_error": {
-            "message": "NAD {name}-ի հետ կապի ժամանակը սպառվեց։"
+            "message": "{name}-ի հետ կապի ժամանակը սպառվեց։"
         },
         "unknown_error": {
             "message": "Անհայտ սխալ՝ {error}"
@@ -1032,7 +1032,7 @@
             "message": "Անհայտ աղբյուր {source}։"
         },
         "unreachable": {
-            "message": "NAD {name}-ը հասանելի չէ։"
+            "message": "{name}-ը հասանելի չէ։"
         },
         "volume_range_unknown": {
             "message": "Սարքի ձայնի ուժգնության տիրույթն անհայտ է, ձայնի ուժգնությունը հնարավոր չէ սահմանել։"

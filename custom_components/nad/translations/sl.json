@@ -1002,7 +1002,7 @@
             "message": "Pošiljanje ukaza ni uspelo: {error}"
         },
         "communication_error": {
-            "message": "Napaka pri komunikaciji z NAD {name}."
+            "message": "Napaka pri komunikaciji z {name}."
         },
         "device_not_found": {
             "message": "Naprave {device_id} ni mogoče najti."
@@ -1023,7 +1023,7 @@
             "message": "Naprava, s katero ste se povezali, ni ista naprava NAD, ki je bila predhodno nastavljena."
         },
         "timeout_error": {
-            "message": "Časovna omejitev komunikacije z NAD {name} je potekla."
+            "message": "Časovna omejitev komunikacije z {name} je potekla."
         },
         "unknown_error": {
             "message": "Neznana napaka: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Neznan vir {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ni dosegljiv."
+            "message": "{name} ni dosegljiv."
         },
         "volume_range_unknown": {
             "message": "Razpon glasnosti naprave ni znan, glasnosti ni mogoče nastaviti."

@@ -1002,7 +1002,7 @@
             "message": "Sendo de la komando malsukcesis: {error}"
         },
         "communication_error": {
-            "message": "Eraro dum komunikado kun NAD {name}."
+            "message": "Eraro dum komunikado kun {name}."
         },
         "device_not_found": {
             "message": "Aparato {device_id} ne trovita."
@@ -1023,7 +1023,7 @@
             "message": "La aparato, al kiu vi konektiĝis, ne estas la sama NAD-aparato, kiu estis antaŭe agordita."
         },
         "timeout_error": {
-            "message": "Komunikado kun NAD {name} eltempiĝis."
+            "message": "Komunikado kun {name} eltempiĝis."
         },
         "unknown_error": {
             "message": "Nekonata eraro: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Nekonata fonto {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ne estas atingebla."
+            "message": "{name} ne estas atingebla."
         },
         "volume_range_unknown": {
             "message": "La laŭteca amplekso de la aparato estas nekonata, la laŭteco ne povas esti agordita."

@@ -1002,7 +1002,7 @@
             "message": "கட்டளையை அனுப்ப முடியவில்லை: {error}"
         },
         "communication_error": {
-            "message": "NAD {name} உடன் தொடர்புகொள்வதில் பிழை."
+            "message": "{name} உடன் தொடர்புகொள்வதில் பிழை."
         },
         "device_not_found": {
             "message": "சாதனம் {device_id} கண்டறியப்படவில்லை."
@@ -1023,7 +1023,7 @@
             "message": "நீங்கள் இணைத்த சாதனம் முன்பு உள்ளமைக்கப்பட்ட அதே NAD சாதனம் அல்ல."
         },
         "timeout_error": {
-            "message": "NAD {name} உடனான தொடர்பு நேரம் முடிந்தது."
+            "message": "{name} உடனான தொடர்பு நேரம் முடிந்தது."
         },
         "unknown_error": {
             "message": "அறியப்படாத பிழை: {error}"
@@ -1032,7 +1032,7 @@
             "message": "அறியப்படாத மூலம் {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ஐ அணுக முடியவில்லை."
+            "message": "{name} ஐ அணுக முடியவில்லை."
         },
         "volume_range_unknown": {
             "message": "சாதனத்தின் ஒலியளவு வரம்பு தெரியவில்லை, ஒலியளவை அமைக்க முடியாது."

@@ -1002,7 +1002,7 @@
             "message": "Gagal menghantar arahan: {error}"
         },
         "communication_error": {
-            "message": "Ralat semasa berkomunikasi dengan NAD {name}."
+            "message": "Ralat semasa berkomunikasi dengan {name}."
         },
         "device_not_found": {
             "message": "Peranti {device_id} tidak ditemui."
@@ -1023,7 +1023,7 @@
             "message": "Peranti yang anda sambungkan bukan peranti NAD yang sama yang telah dikonfigurasikan sebelum ini."
         },
         "timeout_error": {
-            "message": "Komunikasi dengan NAD {name} tamat masa."
+            "message": "Komunikasi dengan {name} tamat masa."
         },
         "unknown_error": {
             "message": "Ralat tidak diketahui: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Sumber tidak diketahui {source}."
         },
         "unreachable": {
-            "message": "NAD {name} tidak dapat dicapai."
+            "message": "{name} tidak dapat dicapai."
         },
         "volume_range_unknown": {
             "message": "Julat kelantangan peranti tidak diketahui, kelantangan tidak dapat ditetapkan."

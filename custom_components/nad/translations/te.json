@@ -1002,7 +1002,7 @@
             "message": "కమాండ్ పంపడం విఫలమైంది: {error}"
         },
         "communication_error": {
-            "message": "NAD {name} తో కమ్యూనికేషన్‌లో లోపం."
+            "message": "{name} తో కమ్యూనికేషన్‌లో లోపం."
         },
         "device_not_found": {
             "message": "పరికరం {device_id} కనుగొనబడలేదు."
@@ -1023,7 +1023,7 @@
             "message": "మీరు కనెక్ట్ చేసిన పరికరం ఇంతకు ముందు కాన్ఫిగర్ చేసిన NAD పరికరం కాదు."
         },
         "timeout_error": {
-            "message": "NAD {name} తో కమ్యూనికేషన్ సమయం ముగిసింది."
+            "message": "{name} తో కమ్యూనికేషన్ సమయం ముగిసింది."
         },
         "unknown_error": {
             "message": "తెలియని లోపం: {error}"
@@ -1032,7 +1032,7 @@
             "message": "తెలియని మూలం {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ను చేరుకోలేము."
+            "message": "{name} ను చేరుకోలేము."
         },
         "volume_range_unknown": {
             "message": "పరికరం యొక్క వాల్యూమ్ పరిధి తెలియదు, వాల్యూమ్‌ను సెట్ చేయలేము."

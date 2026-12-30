@@ -1002,7 +1002,7 @@
             "message": "Trimiterea comenzii a eșuat: {error}"
         },
         "communication_error": {
-            "message": "Eroare de comunicare cu NAD {name}."
+            "message": "Eroare de comunicare cu {name}."
         },
         "device_not_found": {
             "message": "Dispozitivul {device_id} nu a fost găsit."
@@ -1023,7 +1023,7 @@
             "message": "Dispozitivul la care v-ați conectat nu este același dispozitiv NAD care a fost configurat anterior."
         },
         "timeout_error": {
-            "message": "Comunicarea cu NAD {name} a expirat."
+            "message": "Comunicarea cu {name} a expirat."
         },
         "unknown_error": {
             "message": "Eroare necunoscută: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Sursă necunoscută {source}."
         },
         "unreachable": {
-            "message": "NAD {name} nu poate fi accesat."
+            "message": "{name} nu poate fi accesat."
         },
         "volume_range_unknown": {
             "message": "Intervalul de volum al dispozitivului este necunoscut, volumul nu poate fi setat."

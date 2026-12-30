@@ -1002,7 +1002,7 @@
             "message": "ارسال فرمان ناموفق بود: {error}"
         },
         "communication_error": {
-            "message": "خطا در ارتباط با NAD {name}."
+            "message": "خطا در ارتباط با {name}."
         },
         "device_not_found": {
             "message": "دستگاه {device_id} پیدا نشد."
@@ -1023,7 +1023,7 @@
             "message": "دستگاهی که به آن متصل شدید همان دستگاه NAD که قبلاً پیکربندی شده بود نیست."
         },
         "timeout_error": {
-            "message": "مهلت ارتباط با NAD {name} به پایان رسید."
+            "message": "مهلت ارتباط با {name} به پایان رسید."
         },
         "unknown_error": {
             "message": "خطای ناشناخته: {error}"
@@ -1032,7 +1032,7 @@
             "message": "منبع ناشناخته {source}."
         },
         "unreachable": {
-            "message": "NAD {name} در دسترس نیست."
+            "message": "{name} در دسترس نیست."
         },
         "volume_range_unknown": {
             "message": "محدوده میزان صدای دستگاه ناشناخته است، میزان صدا قابل تنظیم نیست."

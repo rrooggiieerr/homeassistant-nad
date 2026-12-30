@@ -1002,7 +1002,7 @@
             "message": "Ekki tókst að senda skipunina: {error}"
         },
         "communication_error": {
-            "message": "Villa í samskiptum við NAD {name}."
+            "message": "Villa í samskiptum við {name}."
         },
         "device_not_found": {
             "message": "Tækið {device_id} fannst ekki."
@@ -1023,7 +1023,7 @@
             "message": "Tækið sem þú tengdist er ekki sama NAD-tækið og var stillt áður."
         },
         "timeout_error": {
-            "message": "Tímamörk runnu út í samskiptum við NAD {name}."
+            "message": "Tímamörk runnu út í samskiptum við {name}."
         },
         "unknown_error": {
             "message": "Óþekkt villa: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Óþekktur uppruni {source}."
         },
         "unreachable": {
-            "message": "Ekki næst í NAD {name}."
+            "message": "Ekki næst í {name}."
         },
         "volume_range_unknown": {
             "message": "Hljóðstyrkssvið tækisins er óþekkt, ekki er hægt að stilla hljóðstyrkinn."

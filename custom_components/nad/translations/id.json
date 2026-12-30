@@ -1002,7 +1002,7 @@
             "message": "Gagal mengirim perintah: {error}"
         },
         "communication_error": {
-            "message": "Kesalahan saat berkomunikasi dengan NAD {name}."
+            "message": "Kesalahan saat berkomunikasi dengan {name}."
         },
         "device_not_found": {
             "message": "Perangkat {device_id} tidak ditemukan."
@@ -1023,7 +1023,7 @@
             "message": "Perangkat yang Anda hubungkan bukan perangkat NAD yang sama dengan yang dikonfigurasi sebelumnya."
         },
         "timeout_error": {
-            "message": "Waktu komunikasi dengan NAD {name} habis."
+            "message": "Waktu komunikasi dengan {name} habis."
         },
         "unknown_error": {
             "message": "Kesalahan tidak diketahui: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Sumber tidak dikenal {source}."
         },
         "unreachable": {
-            "message": "NAD {name} tidak dapat dijangkau."
+            "message": "{name} tidak dapat dijangkau."
         },
         "volume_range_unknown": {
             "message": "Rentang volume perangkat tidak diketahui, volume tidak dapat diatur."

@@ -1002,7 +1002,7 @@
             "message": "Не удалось отправить команду: {error}"
         },
         "communication_error": {
-            "message": "Ошибка связи с NAD {name}."
+            "message": "Ошибка связи с {name}."
         },
         "device_not_found": {
             "message": "Устройство {device_id} не найдено."
@@ -1023,7 +1023,7 @@
             "message": "Устройство, к которому вы подключились, не является тем же устройством NAD, которое было настроено ранее."
         },
         "timeout_error": {
-            "message": "Истекло время ожидания связи с NAD {name}."
+            "message": "Истекло время ожидания связи с {name}."
         },
         "unknown_error": {
             "message": "Неизвестная ошибка: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Неизвестный источник {source}."
         },
         "unreachable": {
-            "message": "NAD {name} недоступен."
+            "message": "{name} недоступен."
         },
         "volume_range_unknown": {
             "message": "Диапазон громкости устройства неизвестен, громкость нельзя установить."

@@ -1,1 +1,1 @@
-nad_serial==0.0.4rc7
+nad_serial==0.0.4rc8

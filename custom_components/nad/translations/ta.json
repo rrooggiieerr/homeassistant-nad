@@ -876,6 +876,9 @@
             "main_dolby_center_spread": {
                 "name": "Dolby Center Spread"
             },
+            "main_dolby_drc_auto": {
+                "name": "தானியங்கு Dolby டைனமிக் வரம்பு கட்டுப்பாடு"
+            },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
             },

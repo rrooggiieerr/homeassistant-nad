@@ -276,3 +276,76 @@ async def test_entity_id_changed(
     assert hass.states.get(entity_id) is None
     assert (state := hass.states.get("switch.speakers"))
     assert state.state == STATE_ON
+
+
+@pytest.mark.parametrize(
+    ("first_value", "first_state", "number"),
+    [(75, STATE_OFF, 75), ("Auto", STATE_ON, 100), (None, STATE_UNKNOWN, 100)],
+)
+async def test_auto(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_connect: AsyncMock,
+    mock_nad_device: MagicMock,
+    mock_rs232_config_entry: MockConfigEntry,
+    first_value: float | str | None,
+    first_state: str,
+    number: float,
+) -> None:
+    """Test the switch of a number setting that can also be Auto.
+
+    Turning it off sets the last known number, or else the maximum.
+    """
+    setting = "Main.Dolby.DRC"
+    setting_values = {setting.lower(): first_value}
+    configure_device(
+        mock_nad_device,
+        {
+            setting.lower(): {
+                "max": 100,
+                "min": 25,
+                "operators": "=+-?",
+                "step": 25,
+                "type": "number",
+                "values": ["Auto"],
+            }
+        },
+        setting_values,
+    )
+    await setup_integration(hass, mock_rs232_config_entry)
+    entity_id = entity_registry.async_get_entity_id(
+        SWITCH_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-{setting.lower()}"
+    )
+    assert entity_id
+    assert (state := hass.states.get(entity_id))
+    assert state.state == first_state
+
+    await _call(hass, SERVICE_TURN_ON, entity_id)
+    mock_nad_device.async_change_setting.assert_awaited_once_with(setting, "Auto")
+
+    await push_update(hass, mock_nad_device, setting_values, setting, "Auto")
+    assert (state := hass.states.get(entity_id))
+    assert state.state == STATE_ON
+
+    await _call(hass, SERVICE_TURN_OFF, entity_id)
+    mock_nad_device.async_change_setting.assert_awaited_with(setting, number)
+
+
+async def test_no_auto(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_connect: AsyncMock,
+    mock_nad_device: MagicMock,
+    mock_rs232_config_entry: MockConfigEntry,
+) -> None:
+    """Test there is no switch when the setting can't be Auto."""
+    configure_device(
+        mock_nad_device,
+        {"main.dolby.drc": {"operators": "=+-?", "type": "number"}},
+        {"main.dolby.drc": 75},
+    )
+    await setup_integration(hass, mock_rs232_config_entry)
+
+    assert not er.async_entries_for_config_entry(
+        entity_registry, mock_rs232_config_entry.entry_id
+    )

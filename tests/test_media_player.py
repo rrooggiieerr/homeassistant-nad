@@ -45,7 +45,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
-from . import SERIAL_NUMBER, setup_integration
+from . import MODEL, SERIAL_NUMBER, setup_integration
 
 SOURCE_NAMES = {1: "CD", 2: "Tuner"}
 
@@ -355,7 +355,7 @@ async def test_zone_device_disabled_by_default(
     zone = MagicMock()
     zone.__class__ = NADZone
     zone.zone_number = 2
-    zone.name = "Zone 2"
+    zone.name = f"NAD {MODEL} Zone 2"
     _configure_amplifier(
         zone,
         {
@@ -375,11 +375,14 @@ async def test_zone_device_disabled_by_default(
     )
     assert zone_device is not None
     assert zone_device.disabled_by is dr.DeviceEntryDisabler.INTEGRATION
+    assert zone_device.name == "Zone 2"
 
     entity_id = er.async_get(hass).async_get_entity_id(
         MEDIA_PLAYER_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}_zone2"
     )
-    assert entity_id is None or hass.states.get(entity_id) is None
+    # The name of the parent device isn't in it twice
+    assert entity_id == f"media_player.nad_{MODEL.lower()}_zone_2"
+    assert hass.states.get(entity_id) is None
 
 
 VOLUME_FEATURES = (

@@ -301,7 +301,7 @@ automation:
 ```yaml
 action: media_player.volume_set
 target:
-  entity_id: media_player.zone_2
+  entity_id: media_player.nad_t757_zone_2
 data:
   volume_level: 0.4
 ```

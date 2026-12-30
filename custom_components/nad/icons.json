@@ -413,6 +413,9 @@
       "main_dolby_center_spread": {
         "default": "mdi:dolby"
       },
+      "main_dolby_drc_auto": {
+        "default": "mdi:dolby"
+      },
       "main_dolby_panorama": {
         "default": "mdi:dolby"
       },

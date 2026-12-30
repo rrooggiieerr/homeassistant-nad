@@ -16,6 +16,13 @@ from .entity import NADEntity, async_add_nad_entities, handle_nad_action_errors
 SCAN_INTERVAL = timedelta(seconds=5)
 PARALLEL_UPDATES = 1
 
+# A number setting that can also be Auto on some devices
+_DOLBY_DRC_AUTO_DESCRIPTION = SwitchEntityDescription(
+    key="Main.Dolby.DRC",
+    translation_key="main_dolby_drc_auto",
+    entity_category=EntityCategory.CONFIG,
+    entity_registry_enabled_default=False,
+)
 
 _ENTITY_DESCRIPTIONS = [
     SwitchEntityDescription(
@@ -209,19 +216,28 @@ async def async_setup_entry(
     """Set up the NAD Switch entities."""
     coordinator: NADCoordinator = config_entry.runtime_data
 
-    async_add_nad_entities(
-        coordinator,
-        Platform.SWITCH,
-        async_add_entities,
-        [
-            NADSwitch(coordinator, entity_description)
-            for entity_description in _ENTITY_DESCRIPTIONS
-            if (config := coordinator.device.get_setting_config(entity_description.key))
-            and config["type"] == "boolean"
-            and "?" in config["operators"]
-            and "=" in config["operators"]
-        ],
-    )
+    entities = [
+        NADSwitch(coordinator, entity_description)
+        for entity_description in _ENTITY_DESCRIPTIONS
+        if (config := coordinator.device.get_setting_config(entity_description.key))
+        and config["type"] == "boolean"
+        and "?" in config["operators"]
+        and "=" in config["operators"]
+    ]
+    if (
+        (
+            config := coordinator.device.get_setting_config(
+                _DOLBY_DRC_AUTO_DESCRIPTION.key
+            )
+        )
+        and config["type"] == "number"
+        and "Auto" in config.get("values", [])
+        and "?" in config["operators"]
+        and "=" in config["operators"]
+    ):
+        entities.append(NADAutoSwitch(coordinator, _DOLBY_DRC_AUTO_DESCRIPTION))
+
+    async_add_nad_entities(coordinator, Platform.SWITCH, async_add_entities, entities)
 
 
 class NADSwitch(NADEntity, SwitchEntity):
@@ -264,3 +280,37 @@ class NADSwitch(NADEntity, SwitchEntity):
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn the entity off."""
         await self._device.async_change_setting(self.entity_description.key, False)
+
+
+class NADAutoSwitch(NADSwitch):
+    """NAD Switch that sets a number setting to Auto.
+
+    The number entity of the setting is unknown while it's Auto.
+    """
+
+    _last_number: float | None = None
+
+    @property
+    @override
+    def is_on(self) -> bool | None:
+        """Return True if the setting is Auto."""
+        value = self._device.get_setting_value(self.entity_description.key)
+        if isinstance(value, int | float):
+            self._last_number = value
+        return value == "Auto" if value is not None else None
+
+    @override
+    @handle_nad_action_errors
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        """Set the setting to Auto."""
+        await self._device.async_change_setting(self.entity_description.key, "Auto")
+
+    @override
+    @handle_nad_action_errors
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        """Set the setting to the last known number, or else to its maximum."""
+        number = self._last_number
+        if number is None:
+            config = self._device.get_setting_config(self.entity_description.key)
+            number = config["max"] if config else 0
+        await self._device.async_change_setting(self.entity_description.key, number)

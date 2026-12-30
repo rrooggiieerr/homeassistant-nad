@@ -300,6 +300,9 @@ class NADSensor(NADEntity, SensorEntity):
         """Return the value reported by the sensor."""
         value = self._device.get_setting_value(self.entity_description.key)
         if self.options is None:
+            if self.native_unit_of_measurement and not isinstance(value, int | float):
+                # A number setting can also have a text, e.g. Auto
+                return None
             return value
         option = slugify(str(value)) if value else None
         return option if option in self.options else None

@@ -203,7 +203,7 @@ Each zone is a separate device, disabled by default.
 
 ### Switches
 
-Settings that are on or off, like speaker A and B, tone defeat, bass EQ, Audyssey Dynamic EQ, Dolby Center Spread, auto standby, the
+Settings that are on or off, like speaker A and B, tone defeat, bass EQ, Audyssey Dynamic EQ, Dolby Center Spread, automatic Dolby dynamic range control, auto standby, the
 <abbr title="Consumer Electronics Control">HDMI CEC</abbr> settings, enhanced stereo, and, per
 source, whether the source is enabled.
 

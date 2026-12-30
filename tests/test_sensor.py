@@ -177,3 +177,32 @@ async def test_enum_state(
         await push_update(hass, mock_nad_device, setting_values, setting, value)
         assert (state := hass.states.get(entity_id))
         assert state.state == STATE_UNKNOWN
+
+
+@pytest.mark.usefixtures("mock_connect", "entity_registry_enabled_by_default")
+async def test_number_with_text(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_rs232_config_entry: MockConfigEntry,
+    mock_nad_device: MagicMock,
+) -> None:
+    """Test a sensor with a unit is unknown when the number setting has a text."""
+    setting = "Main.Audio.Rate"
+    setting_values: dict[str, Any] = {setting.lower(): 48}
+    configure_device(
+        mock_nad_device,
+        {setting.lower(): {"operators": "?", "type": "number", "values": ["Auto"]}},
+        setting_values,
+    )
+    await setup_integration(hass, mock_rs232_config_entry)
+
+    entity_id = entity_registry.async_get_entity_id(
+        SENSOR_DOMAIN, DOMAIN, f"{SERIAL_NUMBER}-{setting.lower()}"
+    )
+    assert entity_id
+    assert (state := hass.states.get(entity_id))
+    assert state.state == "48"
+
+    await push_update(hass, mock_nad_device, setting_values, setting, "Auto")
+    assert (state := hass.states.get(entity_id))
+    assert state.state == STATE_UNKNOWN

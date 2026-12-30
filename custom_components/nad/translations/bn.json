@@ -876,6 +876,9 @@
             "main_dolby_center_spread": {
                 "name": "Dolby Center Spread"
             },
+            "main_dolby_drc_auto": {
+                "name": "স্বয়ংক্রিয় Dolby ডাইনামিক রেঞ্জ নিয়ন্ত্রণ"
+            },
             "main_dolby_panorama": {
                 "name": "Dolby Panorama"
             },

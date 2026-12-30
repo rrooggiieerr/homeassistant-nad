@@ -1002,7 +1002,7 @@
             "message": "Schécke vum Kommando feelgeschloen: {error}"
         },
         "communication_error": {
-            "message": "Feeler bei der Kommunikatioun mat NAD {name}."
+            "message": "Feeler bei der Kommunikatioun mat {name}."
         },
         "device_not_found": {
             "message": "Apparat {device_id} net fonnt."
@@ -1023,7 +1023,7 @@
             "message": "Den Apparat, mat deem Dir verbonnen sidd, ass net deeselwechten NAD-Apparat, deen virdru agestallt gouf."
         },
         "timeout_error": {
-            "message": "Zäitiwwerschreidung bei der Kommunikatioun mat NAD {name}."
+            "message": "Zäitiwwerschreidung bei der Kommunikatioun mat {name}."
         },
         "unknown_error": {
             "message": "Onbekannte Feeler: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Onbekannt Quell {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ass net erreechbar."
+            "message": "{name} ass net erreechbar."
         },
         "volume_range_unknown": {
             "message": "De Lautstäerktberäich vum Apparat ass onbekannt, d'Lautstäerkt kann net agestallt ginn."

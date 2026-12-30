@@ -1002,7 +1002,7 @@
             "message": "コマンドの送信に失敗しました: {error}"
         },
         "communication_error": {
-            "message": "NAD {name} との通信エラー。"
+            "message": "{name} との通信エラー。"
         },
         "device_not_found": {
             "message": "デバイス {device_id} が見つかりません。"
@@ -1023,7 +1023,7 @@
             "message": "接続したデバイスは、以前に設定された NAD デバイスと同じではありません。"
         },
         "timeout_error": {
-            "message": "NAD {name} との通信がタイムアウトしました。"
+            "message": "{name} との通信がタイムアウトしました。"
         },
         "unknown_error": {
             "message": "不明なエラー: {error}"
@@ -1032,7 +1032,7 @@
             "message": "不明なソース {source}。"
         },
         "unreachable": {
-            "message": "NAD {name} に到達できません。"
+            "message": "{name} に到達できません。"
         },
         "volume_range_unknown": {
             "message": "デバイスの音量範囲が不明なため、音量を設定できません。"

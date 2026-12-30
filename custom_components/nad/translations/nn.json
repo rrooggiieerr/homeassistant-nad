@@ -1002,7 +1002,7 @@
             "message": "Klarte ikkje å sende kommandoen: {error}"
         },
         "communication_error": {
-            "message": "Feil ved kommunikasjon med NAD {name}."
+            "message": "Feil ved kommunikasjon med {name}."
         },
         "device_not_found": {
             "message": "Fann ikkje eininga {device_id}."
@@ -1023,7 +1023,7 @@
             "message": "Eininga du kopla til, er ikkje den same NAD-eininga som vart konfigurert tidlegare."
         },
         "timeout_error": {
-            "message": "Tidsavbrot i kommunikasjonen med NAD {name}."
+            "message": "Tidsavbrot i kommunikasjonen med {name}."
         },
         "unknown_error": {
             "message": "Ukjend feil: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Ukjend kjelde {source}."
         },
         "unreachable": {
-            "message": "NAD {name} kan ikkje nåast."
+            "message": "{name} kan ikkje nåast."
         },
         "volume_range_unknown": {
             "message": "Volumområdet til eininga er ukjent, volumet kan ikkje setjast."

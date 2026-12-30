@@ -1002,7 +1002,7 @@
             "message": "שליחת הפקודה נכשלה: {error}"
         },
         "communication_error": {
-            "message": "שגיאה בתקשורת עם NAD {name}."
+            "message": "שגיאה בתקשורת עם {name}."
         },
         "device_not_found": {
             "message": "ההתקן {device_id} לא נמצא."
@@ -1023,7 +1023,7 @@
             "message": "ההתקן שאליו התחברת אינו אותו התקן NAD שהוגדר קודם לכן."
         },
         "timeout_error": {
-            "message": "תם הזמן הקצוב לתקשורת עם NAD {name}."
+            "message": "תם הזמן הקצוב לתקשורת עם {name}."
         },
         "unknown_error": {
             "message": "שגיאה לא ידועה: {error}"
@@ -1032,7 +1032,7 @@
             "message": "מקור לא ידוע {source}."
         },
         "unreachable": {
-            "message": "לא ניתן להגיע אל NAD {name}."
+            "message": "לא ניתן להגיע אל {name}."
         },
         "volume_range_unknown": {
             "message": "טווח עוצמת השמע של ההתקן אינו ידוע, לא ניתן להגדיר את עוצמת השמע."

@@ -1002,7 +1002,7 @@
             "message": "Komennon lähettäminen epäonnistui: {error}"
         },
         "communication_error": {
-            "message": "Virhe tiedonsiirrossa NAD-laitteen {name} kanssa."
+            "message": "Virhe tiedonsiirrossa laitteen {name} kanssa."
         },
         "device_not_found": {
             "message": "Laitetta {device_id} ei löytynyt."
@@ -1023,7 +1023,7 @@
             "message": "Laite, johon yhdistit, ei ole sama NAD-laite, joka määritettiin aiemmin."
         },
         "timeout_error": {
-            "message": "Tiedonsiirto NAD-laitteen {name} kanssa aikakatkaistiin."
+            "message": "Tiedonsiirto laitteen {name} kanssa aikakatkaistiin."
         },
         "unknown_error": {
             "message": "Tuntematon virhe: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Tuntematon lähde {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ei ole tavoitettavissa."
+            "message": "{name} ei ole tavoitettavissa."
         },
         "volume_range_unknown": {
             "message": "Laitteen äänenvoimakkuusalue on tuntematon, äänenvoimakkuutta ei voi asettaa."

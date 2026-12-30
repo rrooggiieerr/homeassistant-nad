@@ -1002,7 +1002,7 @@
             "message": "Nie udało się wysłać polecenia: {error}"
         },
         "communication_error": {
-            "message": "Błąd komunikacji z NAD {name}."
+            "message": "Błąd komunikacji z {name}."
         },
         "device_not_found": {
             "message": "Nie znaleziono urządzenia {device_id}."
@@ -1023,7 +1023,7 @@
             "message": "Urządzenie, z którym się połączono, nie jest tym samym urządzeniem NAD, które zostało wcześniej skonfigurowane."
         },
         "timeout_error": {
-            "message": "Upłynął limit czasu komunikacji z NAD {name}."
+            "message": "Upłynął limit czasu komunikacji z {name}."
         },
         "unknown_error": {
             "message": "Nieznany błąd: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Nieznane źródło {source}."
         },
         "unreachable": {
-            "message": "NAD {name} jest nieosiągalny."
+            "message": "{name} jest nieosiągalny."
         },
         "volume_range_unknown": {
             "message": "Zakres głośności urządzenia jest nieznany, nie można ustawić głośności."

@@ -1002,7 +1002,7 @@
             "message": "Не вдалося надіслати команду: {error}"
         },
         "communication_error": {
-            "message": "Помилка зв'язку з NAD {name}."
+            "message": "Помилка зв'язку з {name}."
         },
         "device_not_found": {
             "message": "Пристрій {device_id} не знайдено."
@@ -1023,7 +1023,7 @@
             "message": "Пристрій, до якого ви підключилися, не є тим самим пристроєм NAD, який було налаштовано раніше."
         },
         "timeout_error": {
-            "message": "Час очікування зв'язку з NAD {name} вичерпано."
+            "message": "Час очікування зв'язку з {name} вичерпано."
         },
         "unknown_error": {
             "message": "Невідома помилка: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Невідоме джерело {source}."
         },
         "unreachable": {
-            "message": "NAD {name} недоступний."
+            "message": "{name} недоступний."
         },
         "volume_range_unknown": {
             "message": "Діапазон гучності пристрою невідомий, гучність не можна встановити."

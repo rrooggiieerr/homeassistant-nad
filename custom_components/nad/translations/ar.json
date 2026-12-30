@@ -1002,7 +1002,7 @@
             "message": "فشل إرسال الأمر: {error}"
         },
         "communication_error": {
-            "message": "خطأ في الاتصال بـ NAD {name}."
+            "message": "خطأ في الاتصال بـ {name}."
         },
         "device_not_found": {
             "message": "لم يتم العثور على الجهاز {device_id}."
@@ -1023,7 +1023,7 @@
             "message": "الجهاز الذي اتصلت به ليس نفس جهاز NAD الذي تمت تهيئته سابقًا."
         },
         "timeout_error": {
-            "message": "انتهت مهلة الاتصال بـ NAD {name}."
+            "message": "انتهت مهلة الاتصال بـ {name}."
         },
         "unknown_error": {
             "message": "خطأ غير معروف: {error}"
@@ -1032,7 +1032,7 @@
             "message": "مصدر غير معروف {source}."
         },
         "unreachable": {
-            "message": "يتعذر الوصول إلى NAD {name}."
+            "message": "يتعذر الوصول إلى {name}."
         },
         "volume_range_unknown": {
             "message": "نطاق مستوى صوت الجهاز غير معروف، لا يمكن ضبط مستوى الصوت."

@@ -1002,7 +1002,7 @@
             "message": "कमांड भेजने में विफल: {error}"
         },
         "communication_error": {
-            "message": "NAD {name} के साथ संचार में त्रुटि।"
+            "message": "{name} के साथ संचार में त्रुटि।"
         },
         "device_not_found": {
             "message": "डिवाइस {device_id} नहीं मिला।"
@@ -1023,7 +1023,7 @@
             "message": "जिस डिवाइस से आपने कनेक्ट किया है वह वही NAD डिवाइस नहीं है जिसे पहले कॉन्फ़िगर किया गया था।"
         },
         "timeout_error": {
-            "message": "NAD {name} के साथ संचार का समय समाप्त हो गया।"
+            "message": "{name} के साथ संचार का समय समाप्त हो गया।"
         },
         "unknown_error": {
             "message": "अज्ञात त्रुटि: {error}"
@@ -1032,7 +1032,7 @@
             "message": "अज्ञात स्रोत {source}।"
         },
         "unreachable": {
-            "message": "NAD {name} तक नहीं पहुँचा जा सकता।"
+            "message": "{name} तक नहीं पहुँचा जा सकता।"
         },
         "volume_range_unknown": {
             "message": "डिवाइस की वॉल्यूम सीमा अज्ञात है, वॉल्यूम सेट नहीं किया जा सकता।"

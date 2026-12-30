@@ -1002,7 +1002,7 @@
             "message": "Komut gönderilemedi: {error}"
         },
         "communication_error": {
-            "message": "NAD {name} ile iletişim hatası."
+            "message": "{name} ile iletişim hatası."
         },
         "device_not_found": {
             "message": "{device_id} cihazı bulunamadı."
@@ -1023,7 +1023,7 @@
             "message": "Bağlandığınız cihaz, daha önce yapılandırılan NAD cihazıyla aynı değil."
         },
         "timeout_error": {
-            "message": "NAD {name} ile iletişim zaman aşımına uğradı."
+            "message": "{name} ile iletişim zaman aşımına uğradı."
         },
         "unknown_error": {
             "message": "Bilinmeyen hata: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Bilinmeyen kaynak {source}."
         },
         "unreachable": {
-            "message": "NAD {name} erişilemiyor."
+            "message": "{name} erişilemiyor."
         },
         "volume_range_unknown": {
             "message": "Cihazın ses seviyesi aralığı bilinmiyor, ses seviyesi ayarlanamaz."

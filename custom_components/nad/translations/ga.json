@@ -1002,7 +1002,7 @@
             "message": "Theip ar an ordú a sheoladh: {error}"
         },
         "communication_error": {
-            "message": "Earráid ag cumarsáid le NAD {name}."
+            "message": "Earráid ag cumarsáid le {name}."
         },
         "device_not_found": {
             "message": "Níor aimsíodh an gléas {device_id}."
@@ -1023,7 +1023,7 @@
             "message": "Ní hé an gléas lenar cheangail tú an gléas NAD céanna a cumraíodh roimhe seo."
         },
         "timeout_error": {
-            "message": "Chuaigh an chumarsáid le NAD {name} thar am."
+            "message": "Chuaigh an chumarsáid le {name} thar am."
         },
         "unknown_error": {
             "message": "Earráid anaithnid: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Foinse anaithnid {source}."
         },
         "unreachable": {
-            "message": "Níl NAD {name} inrochtana."
+            "message": "Níl {name} inrochtana."
         },
         "volume_range_unknown": {
             "message": "Níl raon airde fuaime an ghléis ar eolas, ní féidir an airde fuaime a shocrú."

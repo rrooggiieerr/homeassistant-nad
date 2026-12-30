@@ -1002,7 +1002,7 @@
             "message": "A parancs küldése sikertelen: {error}"
         },
         "communication_error": {
-            "message": "Hiba a NAD {name} eszközzel való kommunikáció során."
+            "message": "Hiba a {name} eszközzel való kommunikáció során."
         },
         "device_not_found": {
             "message": "A(z) {device_id} eszköz nem található."
@@ -1023,7 +1023,7 @@
             "message": "Az eszköz, amelyhez csatlakozott, nem ugyanaz a NAD-eszköz, amelyet korábban konfiguráltak."
         },
         "timeout_error": {
-            "message": "Időtúllépés a NAD {name} eszközzel való kommunikáció során."
+            "message": "Időtúllépés a {name} eszközzel való kommunikáció során."
         },
         "unknown_error": {
             "message": "Ismeretlen hiba: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Ismeretlen forrás: {source}."
         },
         "unreachable": {
-            "message": "NAD {name} nem érhető el."
+            "message": "{name} nem érhető el."
         },
         "volume_range_unknown": {
             "message": "Az eszköz hangerőtartománya ismeretlen, a hangerő nem állítható be."

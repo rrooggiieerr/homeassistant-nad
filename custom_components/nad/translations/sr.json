@@ -1002,7 +1002,7 @@
             "message": "Слање команде није успело: {error}"
         },
         "communication_error": {
-            "message": "Грешка у комуникацији са NAD {name}."
+            "message": "Грешка у комуникацији са {name}."
         },
         "device_not_found": {
             "message": "Уређај {device_id} није пронађен."
@@ -1023,7 +1023,7 @@
             "message": "Уређај са којим сте се повезали није исти NAD уређај који је раније подешен."
         },
         "timeout_error": {
-            "message": "Истекло је време за комуникацију са NAD {name}."
+            "message": "Истекло је време за комуникацију са {name}."
         },
         "unknown_error": {
             "message": "Непозната грешка: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Непознат извор {source}."
         },
         "unreachable": {
-            "message": "NAD {name} није доступан."
+            "message": "{name} није доступан."
         },
         "volume_range_unknown": {
             "message": "Опсег јачине звука уређаја није познат, јачина звука се не може подесити."

@@ -1002,7 +1002,7 @@
             "message": "Slanje naredbe nije uspjelo: {error}"
         },
         "communication_error": {
-            "message": "Pogreška u komunikaciji s NAD {name}."
+            "message": "Pogreška u komunikaciji s {name}."
         },
         "device_not_found": {
             "message": "Uređaj {device_id} nije pronađen."
@@ -1023,7 +1023,7 @@
             "message": "Uređaj s kojim ste se povezali nije isti NAD uređaj koji je prethodno konfiguriran."
         },
         "timeout_error": {
-            "message": "Isteklo je vrijeme za komunikaciju s NAD {name}."
+            "message": "Isteklo je vrijeme za komunikaciju s {name}."
         },
         "unknown_error": {
             "message": "Nepoznata pogreška: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Nepoznat izvor {source}."
         },
         "unreachable": {
-            "message": "NAD {name} nije dostupan."
+            "message": "{name} nije dostupan."
         },
         "volume_range_unknown": {
             "message": "Raspon glasnoće uređaja nije poznat, glasnoća se ne može postaviti."

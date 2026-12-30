@@ -1002,7 +1002,7 @@
             "message": "Senden des Befehls fehlgeschlagen: {error}"
         },
         "communication_error": {
-            "message": "Fehler bei der Kommunikation mit NAD {name}."
+            "message": "Fehler bei der Kommunikation mit {name}."
         },
         "device_not_found": {
             "message": "Gerät {device_id} nicht gefunden."
@@ -1023,7 +1023,7 @@
             "message": "Das verbundene Gerät ist nicht dasselbe NAD-Gerät, das zuvor konfiguriert wurde."
         },
         "timeout_error": {
-            "message": "Zeitüberschreitung bei der Kommunikation mit NAD {name}."
+            "message": "Zeitüberschreitung bei der Kommunikation mit {name}."
         },
         "unknown_error": {
             "message": "Unbekannter Fehler: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Unbekannte Quelle {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ist nicht erreichbar."
+            "message": "{name} ist nicht erreichbar."
         },
         "volume_range_unknown": {
             "message": "Der Lautstärkebereich des Geräts ist unbekannt, die Lautstärke kann nicht eingestellt werden."

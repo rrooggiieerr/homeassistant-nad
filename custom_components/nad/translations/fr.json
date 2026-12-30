@@ -1002,7 +1002,7 @@
             "message": "Échec de l'envoi de la commande : {error}"
         },
         "communication_error": {
-            "message": "Erreur de communication avec NAD {name}."
+            "message": "Erreur de communication avec {name}."
         },
         "device_not_found": {
             "message": "Appareil {device_id} introuvable."
@@ -1023,7 +1023,7 @@
             "message": "L'appareil auquel vous êtes connecté n'est pas le même appareil NAD que celui configuré précédemment."
         },
         "timeout_error": {
-            "message": "La communication avec NAD {name} a expiré."
+            "message": "La communication avec {name} a expiré."
         },
         "unknown_error": {
             "message": "Erreur inconnue : {error}"
@@ -1032,7 +1032,7 @@
             "message": "Source inconnue {source}."
         },
         "unreachable": {
-            "message": "NAD {name} est injoignable."
+            "message": "{name} est injoignable."
         },
         "volume_range_unknown": {
             "message": "La plage de volume de l'appareil est inconnue, le volume ne peut pas être réglé."

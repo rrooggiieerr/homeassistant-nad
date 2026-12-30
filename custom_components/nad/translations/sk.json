@@ -1002,7 +1002,7 @@
             "message": "Odoslanie príkazu zlyhalo: {error}"
         },
         "communication_error": {
-            "message": "Chyba komunikácie s NAD {name}."
+            "message": "Chyba komunikácie s {name}."
         },
         "device_not_found": {
             "message": "Zariadenie {device_id} sa nenašlo."
@@ -1023,7 +1023,7 @@
             "message": "Zariadenie, ku ktorému ste sa pripojili, nie je to isté zariadenie NAD, ktoré bolo predtým nakonfigurované."
         },
         "timeout_error": {
-            "message": "Vypršal časový limit komunikácie s NAD {name}."
+            "message": "Vypršal časový limit komunikácie s {name}."
         },
         "unknown_error": {
             "message": "Neznáma chyba: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Neznámy zdroj {source}."
         },
         "unreachable": {
-            "message": "NAD {name} je nedostupné."
+            "message": "{name} je nedostupné."
         },
         "volume_range_unknown": {
             "message": "Rozsah hlasitosti zariadenia nie je známy, hlasitosť sa nedá nastaviť."

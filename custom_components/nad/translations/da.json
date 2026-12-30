@@ -1002,7 +1002,7 @@
             "message": "Kunne ikke sende kommandoen: {error}"
         },
         "communication_error": {
-            "message": "Fejl i kommunikationen med NAD {name}."
+            "message": "Fejl i kommunikationen med {name}."
         },
         "device_not_found": {
             "message": "Enheden {device_id} blev ikke fundet."
@@ -1023,7 +1023,7 @@
             "message": "Den enhed, du har oprettet forbindelse til, er ikke den samme NAD-enhed, som tidligere blev konfigureret."
         },
         "timeout_error": {
-            "message": "Tidsgrænsen for kommunikation med NAD {name} blev overskredet."
+            "message": "Tidsgrænsen for kommunikation med {name} blev overskredet."
         },
         "unknown_error": {
             "message": "Ukendt fejl: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Ukendt kilde {source}."
         },
         "unreachable": {
-            "message": "NAD {name} kan ikke nås."
+            "message": "{name} kan ikke nås."
         },
         "volume_range_unknown": {
             "message": "Enhedens lydstyrkeområde er ukendt, lydstyrken kan ikke indstilles."

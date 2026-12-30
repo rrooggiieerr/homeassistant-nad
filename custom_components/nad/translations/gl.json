@@ -1002,7 +1002,7 @@
             "message": "Non se puido enviar o comando: {error}"
         },
         "communication_error": {
-            "message": "Erro ao comunicarse con NAD {name}."
+            "message": "Erro ao comunicarse con {name}."
         },
         "device_not_found": {
             "message": "Non se atopou o dispositivo {device_id}."
@@ -1023,7 +1023,7 @@
             "message": "O dispositivo ao que te conectaches non é o mesmo dispositivo NAD que se configurou anteriormente."
         },
         "timeout_error": {
-            "message": "Esgotouse o tempo de comunicación con NAD {name}."
+            "message": "Esgotouse o tempo de comunicación con {name}."
         },
         "unknown_error": {
             "message": "Erro descoñecido: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Fonte descoñecida {source}."
         },
         "unreachable": {
-            "message": "Non se pode acceder a NAD {name}."
+            "message": "Non se pode acceder a {name}."
         },
         "volume_range_unknown": {
             "message": "Descoñécese o rango de volume do dispositivo, non se pode axustar o volume."

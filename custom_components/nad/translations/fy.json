@@ -1002,7 +1002,7 @@
             "message": "Stjoeren fan it kommando mislearre: {error}"
         },
         "communication_error": {
-            "message": "Flater by kommunikaasje mei NAD {name}."
+            "message": "Flater by kommunikaasje mei {name}."
         },
         "device_not_found": {
             "message": "Apparaat {device_id} net fûn."
@@ -1023,7 +1023,7 @@
             "message": "It apparaat dêr't do mei ferbûn bist is net itselde NAD-apparaat dat earder ynsteld is."
         },
         "timeout_error": {
-            "message": "Kommunikaasje mei NAD {name} is ferrûn."
+            "message": "Kommunikaasje mei {name} is ferrûn."
         },
         "unknown_error": {
             "message": "Unbekende flater: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Unbekende boarne {source}."
         },
         "unreachable": {
-            "message": "NAD {name} is net te berikken."
+            "message": "{name} is net te berikken."
         },
         "volume_range_unknown": {
             "message": "It folumeberik fan it apparaat is ûnbekend, it folume kin net ynsteld wurde."

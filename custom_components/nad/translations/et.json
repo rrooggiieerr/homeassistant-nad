@@ -1002,7 +1002,7 @@
             "message": "Käsu saatmine ebaõnnestus: {error}"
         },
         "communication_error": {
-            "message": "Viga sideühenduses NAD {name} seadmega."
+            "message": "Viga sideühenduses {name} seadmega."
         },
         "device_not_found": {
             "message": "Seadet {device_id} ei leitud."
@@ -1023,7 +1023,7 @@
             "message": "Seade, millega ühendusite, ei ole sama NAD-seade, mis varem seadistati."
         },
         "timeout_error": {
-            "message": "Side NAD {name} seadmega aegus."
+            "message": "Side {name} seadmega aegus."
         },
         "unknown_error": {
             "message": "Tundmatu viga: {error}"
@@ -1032,7 +1032,7 @@
             "message": "Tundmatu allikas {source}."
         },
         "unreachable": {
-            "message": "NAD {name} ei ole kättesaadav."
+            "message": "{name} ei ole kättesaadav."
         },
         "volume_range_unknown": {
             "message": "Seadme helitugevuse vahemik on teadmata, helitugevust ei saa määrata."
